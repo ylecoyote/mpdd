@@ -1,6 +1,6 @@
 # MPDD
 
-Multi-Perspective Deep Dive (MPDD) is a Kimi skill for evidence-calibrated analysis through independent perspectives, informed adversarial critique, and prioritized remediation.
+Multi-Perspective Deep Dive (MPDD) is an agent-agnostic set of Markdown skill and persona instructions for evidence-calibrated analysis through independent perspectives, informed adversarial critique, and prioritized remediation. It does not require Kimi or any specific agent runtime.
 
 Current version: **v3.1.3**
 
@@ -15,13 +15,15 @@ The orchestration uses blind independent analysis, informed critique, explicit e
 
 ## Use
 
-Invoke the skill as `multi-perspective-deep-dive-v3` in an agent environment that supports Kimi skills. Ask for Shempomatic explicitly when you need greenfield exploration, premise challenges, or new architecture options.
+Load the instructions in any agent environment that can read Markdown and follow the orchestration model. The skill invocation name is `multi-perspective-deep-dive-v3`; adapt instruction loading and worker spawning to the host environment. Parallel subagents are preferred, with a single-context fallback provided. Ask for Shempomatic explicitly when you need greenfield exploration, premise challenges, or new architecture options.
 
-The canonical installed repository is:
+This checkout currently serves as the canonical installed copy at:
 
 ```text
 ~/.agents/skills/multi-perspective-deep-dive-v3
 ```
+
+That path is an installation example, not a runtime requirement.
 
 ## Repository layout
 
