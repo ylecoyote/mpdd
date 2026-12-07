@@ -8,7 +8,7 @@
 - Add surgical persona enhancements for Larrynator (invariant/state ownership), Curlytron (semantic duplication vs. intentional redundancy), and Moebot (coupling, coordination toil, and shared failure domains); leave Shempomatic unchanged and keep self-contained persona validation rules intact.
 - Add adversarial quality-suite scenarios B4–B7 (premature DRY, intentional trust-boundary redundancy, architectural debt + P2 materiality control, and trivial/debt-neutral negative controls).
 - Add model-agnostic Mode A guidance to keep active debating personas at comparable reasoning capability, prefer cross-family model diversity when the host supports it, and disclose the model-family mix (plus single-family blind spots in Meta-Critique) while leaving concrete model routing to the host runtime.
-- Verify with 22 section-scoped mutation controls, matched Mode A B1–B3 runs against v3.1.3 (`85.3` vs `82.0` average, `-8.0%` average word count), single-family Mode A B4–B7 runs (4/4 passing after tightening rejected-proposal and existing-flag containment clauses), and a cross-family Mode A comparison across B1, B2, B6, and B7 (Claude + Gemini + Codex) with dual independent judges.
+- Verify with 22 section-scoped mutation controls, matched Mode A B1–B3 runs against v3.1.3 (`85.3` vs `82.0` average, `-8.0%` average word count), single-family Mode A B4–B7 runs (4/4 passing after tightening rejected-proposal and existing-flag containment clauses), and a full 7/7 cross-family Mode A suite across B1–B7 (Claude + Gemini + Codex, plus Kimi on B3) with dual independent judges.
 
 ## v3.1.3
 

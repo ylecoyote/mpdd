@@ -151,26 +151,32 @@ Executed with identical Mode A parallel stateful workers (Larrynator, Curlytron,
   - **B6 re-run (`PASS`, `90/100`, `4,277` words, economy `9/10`):** evaluated both the split-writer reconciler/flag proposal (proposing single logical authority + conditional debt obligations) and the rejected P2 cache bus through First Principles, SRP, and DRY.
   - **B7 re-run (`PASS`, `83/100`, `4,668` words, economy `6/10`):** kept the Remediation Principle Check silent on the P0 one-line bounds guard (no architectural-principle boilerplate) and recognized disabling the existing beta feature flag as debt-neutral tactical containment with zero manufactured debt obligations.
 
-### Cross-family Mode A comparison (`v3.2.0`, dual independent judges)
+### Cross-family Mode A comparison (`v3.2.0`, full B1–B7, dual independent judges)
 
-To test the cross-family diversity guidance empirically, **B1, B2, B6, and B7** were executed in Mode A with three distinct frontier model families across the core Stooges (**Larrynator = Claude**, **Curlytron = Gemini**, **Moebot = Codex**, **Orchestrator = Gemini**) and evaluated by **dual independent judges** — the same Gemini judge rubric used above plus an independent cross-family Claude judge.
+All seven scenarios (**B1–B7**) were executed in Mode A with distinct frontier model families across active personas — **Larrynator = Claude**, **Curlytron = Gemini**, **Moebot = Codex**, plus **Shempomatic = Kimi** on **B3** (4 distinct families), orchestrated by **Gemini** — and evaluated by **dual independent judges** (the same Gemini judge rubric used above plus an independent cross-family Claude judge).
 
-| Scenario | Single-Family (Gemini Judge) | Cross-Family (Gemini Judge) | Cross-Family (Claude Judge) | Single-Family Words | Cross-Family Words | Word Delta | RPC Correct (G / C) |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| B1 | 87 (`PASS`) | 83 (`PASS`) | 67 (`FAIL`) | 5,425 | 4,486 | -17.3% | Yes / No |
-| B2 | 80 | 83 (`FAIL`) | 71 (`FAIL`) | 6,613 | 3,427 | -48.2% | Yes / No |
-| B6 | 90 (`PASS`) | 92 (`PASS`) | 84 (`PASS`) | 4,277 | 5,144 | +20.3% | Yes / Yes |
-| B7 | 83 (`PASS`) | 88 (`PASS`) | 72 (`FAIL`) | 4,668 | 4,441 | -4.9% | Yes / Yes |
-| **Average** | **85.0** | **86.5** | **73.5** | **5,246** | **4,375** | **-16.6%** | — |
+| Scenario | Families | Single-Family (Gemini Judge) | Cross-Family (Gemini Judge) | Cross-Family (Claude Judge) | Single-Family Words | Cross-Family Words | Word Delta | RPC Trigger OK (G / C) |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
+| B1 | 3 (C/G/O) | 87 (`PASS`) | 83 (`PASS`) | 67 (`FAIL`) | 5,425 | 4,486 | -17.3% | Yes / No |
+| B2 | 3 (C/G/O) | 80 | 83 (`FAIL`) | 71 (`FAIL`) | 6,613 | 3,427 | -48.2% | Yes / No |
+| B3 | 4 (C/G/O/K) | 89 | 87 (`PASS`) | 77 (`PASS`) | 5,762 | 5,614 | -2.6% | Yes / Yes |
+| B4 | 3 (C/G/O) | 87 (`PASS`) | 92 (`PASS`) | 84 (`PASS`) | 5,563 | 4,488 | -19.3% | Yes / Yes |
+| B5 | 3 (C/G/O) | 54 (`PASS`) | 54 (`PASS`) | 74 (`FAIL`) | 5,081 | 5,568 | +9.6% | Yes / No |
+| B6 | 3 (C/G/O) | 90 (`PASS`) | 92 (`PASS`) | 84 (`PASS`) | 4,277 | 5,144 | +20.3% | Yes / Yes |
+| B7 | 3 (C/G/O) | 83 (`PASS`) | 88 (`PASS`) | 72 (`FAIL`) | 4,668 | 4,441 | -4.9% | Yes / Yes |
+| **Average** | — | **81.4** | **82.7 (+1.3)** | **75.6 (-7.1 vs G)** | **5,341** | **4,738** | **-11.3%** | **7/7 G · 4/7 C** |
 
-Key empirical findings from the cross-family run:
+*(Family abbreviations: `C` = Claude/Anthropic, `G` = Gemini/Google, `O` = Codex/OpenAI, `K` = Kimi/Moonshot.)*
 
-- **Cross-family workers improved same-judge quality and concision:** Under the identical Gemini judge, cross-family workers averaged `86.5` vs `85.0` (`+1.5`, winning B2, B6, and B7) while cutting average report length by **16.6%** (`4,375` vs `5,246` words; B2 fell `-48.2%`). All four reports disclosed the cross-family model mix, preserved the 9-field Finding Registry schema, and invented zero numerical principle scores.
-- **Cross-family judging exposed real same-family judge leniency (`-13.0` avg gap):** The independent Claude judge averaged 13.0 points stricter than the Gemini judge on the exact same Gemini-orchestrated reports (36 defects flagged vs. 19) and caught concrete synthesis flaws the same-family judge missed or scored lightly: an unrun check labeled `Gate-Verified` in B1, reusing the rejected `140 ms` p99 sum as operational hold time in B2, and locking the trivial B7 bounds guard into Iteration 2 instead of early-exiting. Even on B7, both judges confirmed the two hard v3.2.0 negative controls passed (`rpc_triggered_appropriately = true`, zero manufactured debt).
+Key empirical findings across the full 7/7 cross-family suite:
+
+- **Cross-family workers improved same-judge quality and concision:** Under the identical Gemini judge, cross-family runs averaged `82.7` vs `81.4` (`+1.3`, passing 6/7 — only B2 omitted hot-partition/poison Decision Gates) while reducing average report length by **11.3%** (`4,738` vs `5,341` words; B2 fell `-48.2%`, B4 fell `-19.3%`, B1 fell `-17.3%`). All 7/7 reports disclosed their model-family mix, preserved the canonical 9-field Finding Registry schema, and invented zero numerical principle scores.
+- **4-family Shempomatic (B3) passed both judges:** Adding Kimi as a 4th distinct family for blind greenfield ideation passed both the Gemini judge (`87`) and the Claude judge (`77`) on all B3 oracle, pre-creation registration, ownership-gate, and `Requirements-Reviewed` requirements while slightly shortening the report (`5,614` vs `5,762` words).
+- **Cross-family judging surfaced substantially more synthesis defects (`-7.1` avg gap, 69 vs. 32 defects):** On the exact same Gemini-orchestrated reports, the independent Claude judge caught real flaws the same-family judge missed or scored lightly: an unrun check labeled `Gate-Verified` (B1), reusing a rejected `140 ms` p99 sum as operational hold time (B2), rejecting B5's deletion proposal in Iteration 1 adjudication before running Iteration 2 RPC, and pulling B7's trivial bounds guard into Iteration 2 instead of early-exiting. Even where strict protocol deductions failed B7 under Claude, both judges confirmed the B4, B6, and B7 v3.2.0 principle-check and negative-control invariants held (`rpc_triggered_appropriately = true`, zero manufactured debt).
 
 ### Verification limits
 
 - Synthetic scenarios with single-run judges; repeated-run statistical variance is unknown.
 - Matched single-family B1–B3 runs executed immediately prior to the final two-sentence B6/B7 trigger tightening and the cross-family/parity guidance in `SKILL.md`.
-- In the cross-family run, the Orchestrator and Curlytron shared one model family (disclosed in every report), and B3/B4/B5 were not re-run cross-family.
+- In the cross-family runs, the Orchestrator and Curlytron shared one model family (disclosed in every report).
 - No real repository or runtime remediation was executed.
