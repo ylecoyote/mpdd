@@ -90,6 +90,7 @@ Initialize an empty registry before Iteration 1A and canonicalize findings when 
 4. Validate decisive evidence anchors and explicitly adjudicate unsupported or conflicting claims before establishing the Materiality Lock. Record **No Material Friction** when appropriate.
 5. Resume the original workers for Iteration 2 with their own outputs, the complete Iteration 1A/1B/1C transcript, current registry, and Materiality Lock. If workers must be recreated, provide all of that context explicitly. Register late findings with the next unused IDs.
 6. Run Iteration 3 when triggered, deduplicate its artifacts and checks, then validate registry continuity and produce the evidence-labeled synthesis.
+7. Keep active debating personas at comparable reasoning capability so a stronger model tier does not dominate cross-critique. When the host supports multiple model families, prefer assigning distinct model families across active personas (and, where practical, an independent judge) to reduce shared-family blind spots. Leave concrete model routing and tier selection to the host runtime rather than prescribing vendor names or tiers.
 
 #### Mode B: Single-Context Orthogonal Fallback
 
@@ -252,7 +253,7 @@ For comprehensive code and security reviews, the debate caps limit only the disc
 
 Order the final response for decision-makers:
 
-1. `## Executive Verdict & Scope`: Lead with the answer, execution mode, active personas, artifact/version, intended breadth, coverage limits, and highest evidence or verification state achieved.
+1. `## Executive Verdict & Scope`: Lead with the answer, execution mode, active personas, model-family mix (cross-family or single-family), artifact/version, intended breadth, coverage limits, and highest evidence or verification state achieved.
 2. Full-width dialectical iterations, necessary patch details, and the consolidated validation plan.
 3. The complete findings appendix with registry dispositions, plus the coverage ledger for comprehensive reviews.
 4. `## Executive Synthesis & Prioritized Action Plan`.
@@ -296,6 +297,7 @@ Under `## Meta-Critique: Remaining Blind Spots`, include:
 
 - Two to three environmental, operational, evidential, or unstated assumptions requiring live validation.
 - Coverage exclusions and unresolved disagreements not already made explicit.
+- Shared-family blind spots when all active workers ran on a single model family.
 - **First Strike:** The single highest-priority command, patch, experiment, or verification check to execute next, labeled with its expected decision value.
 
 ## Gotchas
@@ -322,3 +324,4 @@ Under `## Meta-Critique: Remaining Blind Spots`, include:
 - **Never turn a focused deep dive into a claim of exhaustive coverage:** Publish the coverage ledger and exclusions.
 - **Avoid Polite Consensus Drift:** Keep lenses distinct without forcing Moebot to disagree or Curlytron to produce generic best practices.
 - **Never introduce unjustified architectural debt:** When a tactical remediation increases debt, preserve the structural alternative, deferral rationale, resulting obligation, accountable owner, and removal condition. Do not trigger the Remediation Principle Check or manufacture debt obligations for trivial, architecturally neutral fixes or debt-neutral tactical containment using an existing flag, toggle, or route disablement. Judge materiality by the proposal's architectural consequences, not finding priority, and do not skip the check on a material proposal just because you reject it.
+- **Never mix asymmetric model tiers across debating personas:** Keep active workers at comparable reasoning capability; prefer cross-family diversity when the host supports it, and disclose single-family runs as a residual blind spot.
