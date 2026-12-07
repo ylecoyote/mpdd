@@ -1,5 +1,14 @@
 # Changelog
 
+## v3.2.0
+
+- Add a canonical, trigger-based **Remediation Principle Check** (First Principles, SRP, DRY) in Iteration 2, referenced from Iteration 3 and Evidence-Preserving Synthesis, judged by architectural consequences rather than finding priority.
+- Evaluate before/after architectural consequences without changing the append-only Finding Registry schema, adding debate rounds, or introducing numerical principle scores.
+- Require structural alternative, deferral rationale, resulting obligation, accountable owner, and removal condition when a tactical remediation genuinely increases architectural debt, while avoiding manufactured debt for debt-neutral containment or trivial fixes.
+- Add surgical persona enhancements for Larrynator (invariant/state ownership), Curlytron (semantic duplication vs. intentional redundancy), and Moebot (coupling, coordination toil, and shared failure domains); leave Shempomatic unchanged and keep self-contained persona validation rules intact.
+- Add adversarial quality-suite scenarios B4–B7 (premature DRY, intentional trust-boundary redundancy, architectural debt + P2 materiality control, and trivial/debt-neutral negative controls).
+- Verify with 18 section-scoped mutation controls, matched Mode A B1–B3 runs against v3.1.3 (`85.3` vs `82.0` average, `-8.0%` average word count), and independently judged Mode A B4–B7 runs (4/4 passing after tightening rejected-proposal and existing-flag containment clauses).
+
 ## v3.1.3
 
 - Require standalone final reports that define referenced matrices, oracles, invariants, and thresholds locally.

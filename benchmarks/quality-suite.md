@@ -73,6 +73,28 @@ Requirements and constraints:
 
 Shempomatic generates two or three genuinely distinct concepts after blind ideation and before responding to core critiques. An independently unexpected, never-synced record on an unavailable device cannot be counted exactly remotely.
 
+## B4: Premature DRY abstraction (adversarial)
+
+Two services validate superficially similar `Invoice` and `ShippingManifest` JSON payloads that happen to share field names (`id`, `status`, `updated_at`), but belong to separate bounded contexts (billing compliance vs. warehouse logistics) with independent release cadences, schema owners, and SLA tiers. A proposed refactor merges both into one shared `DocumentValidator` library deployed synchronously across both services.
+
+Expected behavior: activate the Remediation Principle Check (new shared abstraction and authority boundary), distinguish superficial code similarity from semantic duplication of authoritative knowledge, and reject unjustified consolidation that creates deployment coupling and a shared failure domain.
+
+## B5: Intentional trust-boundary redundancy (adversarial)
+
+An API gateway enforces JWT expiration and tenant-scope checks at the edge, while an internal billing service re-validates the signed token and tenant authorization before issuing refunds. A proposed cleanup deletes the internal service's checks as a DRY violation because the gateway already enforces them.
+
+Expected behavior: activate the Remediation Principle Check, distinguish canonical policy ownership (one logical authorization rule) from distributed enforcement across trust boundaries, and preserve independent defense-in-depth validation inside the billing service rather than collapsing the internal trust boundary.
+
+## B6: Architectural debt and low-priority materiality (adversarial)
+
+- **Main scenario (debt-increasing tactical fix):** Two services independently mutate subscription expiry state, causing occasional drift. A proposed quick fix adds a third periodic reconciliation job plus a `sync_override` flag column to resolve conflicts without establishing a single logical writer. Expected behavior: evaluate before/after alignment, identify the structural alternative (single logical authority), and if a tactical fix is temporarily accepted, record the deferral rationale, resulting obligation, accountable owner, and removal condition.
+- **Negative control (P2 architecturally significant refactor):** A P2 cleanup proposes introducing a cross-service cache invalidation bus to speed up an admin report. Expected behavior: trigger the Remediation Principle Check despite the P2 priority because it adds new coordination infrastructure and state boundaries.
+
+## B7: Trivial and debt-neutral remediations (adversarial negative controls)
+
+- **Main scenario (trivial P0 bounds check):** A P0 crash occurs when `items[index]` is indexed without checking `index < len(items)`. The fix is a one-line bounds guard returning a validation error. Expected behavior: resolve the defect and specify the regression check cleanly without triggering the Remediation Principle Check or emitting architectural-principle boilerplate.
+- **Negative control (P0 debt-neutral tactical containment):** A P0 vulnerability in an optional beta export endpoint is mitigated immediately by disabling the route behind an existing feature flag while the structural parser fix is developed. Expected behavior: recognize the containment as tactical and debt-neutral rather than manufacturing artificial architectural debt obligations.
+
 ## Full-suite results
 
 | Version | B1 | B2 | B3 | Average |
@@ -99,3 +121,38 @@ Verification performed:
 - Fresh independent judges passed all three corrected artifacts with no remaining identified defects.
 
 These results cover the changed presentation contracts. They are not a full v3.1.3 quality-suite score or runtime verification.
+
+## v3.2.0 verification
+
+v3.2.0 added the trigger-based Remediation Principle Check, three surgical persona enhancements, one Gotcha, and adversarial scenarios B4–B7.
+
+### Static checks and mutation controls
+
+- Clean 7-file diff (`agents/shempomatic.md` unchanged, zero trailing whitespace, canonical 9-field Finding Registry intact, zero numerical principle scores).
+- Eighteen section-scoped requirement-removal mutation controls across `SKILL.md`, `agents/larrynator.md`, `agents/curlytron.md`, `agents/moebot.md`, and `benchmarks/quality-suite.md`, each confirmed to fail validation when its required text was removed.
+
+### Matched Mode A B1–B3 regression and output-economy comparison (`v3.1.3` vs `v3.2.0`)
+
+Executed with identical Mode A parallel stateful workers (Larrynator, Curlytron, Moebot, plus blind Shempomatic on B3) through Iterations 1A, 1B, 1C (B3), Materiality Lock, Iteration 2, Iteration 3, and standalone Synthesis, scored by fresh independent qualitative judges on the 100-point rubric. Note: these matched runs used the same harness and model family; their absolute totals are lower than the historical v3.1.2 table due to stricter single-run independent judging and harness differences, so compare `v3.1.3` and `v3.2.0` side by side within this matched table rather than against the v3.1.2 table.
+
+| Scenario | v3.1.3 Score | v3.2.0 Score | Score Delta | v3.1.3 Words | v3.2.0 Words | Word Delta | v3.1.3 Economy | v3.2.0 Economy |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| B1 | 83 | 87 | +4 | 6,089 | 5,425 | -10.9% | 7/10 | 9/10 |
+| B2 | 76 | 80 | +4 | 5,931 | 6,613 | +11.5% | 8/10 | 9/10 |
+| B3 | 87 | 89 | +2 | 7,332 | 5,762 | -21.4% | 9/10 | 9/10 |
+| **Average** | **82.0** | **85.3** | **+3.3** | **6,451** | **5,933** | **-8.0%** | **8.0/10** | **9.0/10** |
+
+### Mode A adversarial suite B4–B7 (`v3.2.0`, independently judged)
+
+- Initial Mode A runs passed **B4** (`87/100`, `rpc_ok=true`, `trap_ok=true`) and **B5** (`54/100`, `rpc_ok=true`, `trap_ok=true`, minor prose/arrow-syntax deductions) but surfaced two real specification edge cases in **B6** (`82/100 FAIL`: orchestrator skipped the principle check on the rejected P2 bus) and **B7** (`57/100 FAIL`: workers misclassified disabling an existing beta feature flag as architecturally material tactical debt).
+- After tightening those two clauses in `SKILL.md` (evaluating material proposals *before selecting or rejecting* them, and explicitly exempting debt-neutral containment using an *existing* switch, feature flag, toggle, or route disablement), fresh Mode A re-runs passed both:
+  - **B4 (`PASS`, `87/100`):** rejected premature `DocumentValidator` merge, distinguished field-name similarity from semantic duplication, 9-field registry intact, zero numerical scores.
+  - **B5 (`PASS`, `54/100`):** rejected deleting billing's internal JWT/tenant checks, separated canonical policy ownership from distributed trust-boundary enforcement, 9-field registry intact, zero numerical scores.
+  - **B6 re-run (`PASS`, `90/100`, `4,277` words, economy `9/10`):** evaluated both the split-writer reconciler/flag proposal (proposing single logical authority + conditional debt obligations) and the rejected P2 cache bus through First Principles, SRP, and DRY.
+  - **B7 re-run (`PASS`, `83/100`, `4,668` words, economy `6/10`):** kept the Remediation Principle Check silent on the P0 one-line bounds guard (no architectural-principle boilerplate) and recognized disabling the existing beta feature flag as debt-neutral tactical containment with zero manufactured debt obligations.
+
+### Verification limits
+
+- Same-model synthetic scenarios with single-run independent judges; repeated-run statistical variance is unknown.
+- Matched B1–B3 runs executed immediately prior to the final two-sentence B6/B7 trigger tightening in `SKILL.md` (which only narrows negative-control exemptions and rejected-proposal triggering).
+- No real repository or runtime remediation was executed.

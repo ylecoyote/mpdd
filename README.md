@@ -2,16 +2,16 @@
 
 Multi-Perspective Deep Dive (MPDD) is an agent-agnostic set of Markdown skill and persona instructions for evidence-calibrated analysis through independent perspectives, informed adversarial critique, and prioritized remediation. It does not require Kimi or any specific agent runtime.
 
-Current version: **v3.1.3**
+Current version: **v3.2.0**
 
 ## Personas
 
-- **Larrynator:** formal invariants, control and data flow, state machines, and quantitative bounds.
-- **Curlytron:** lateral failure chains, premise inversion, and structural simplification.
-- **Moebot:** operational hazards, concurrency, recovery, capacity, and validation.
+- **Larrynator:** formal invariants, invariant/state ownership, control and data flow, state machines, and quantitative bounds.
+- **Curlytron:** lateral failure chains, premise inversion, canonical knowledge unification, and structural simplification.
+- **Moebot:** operational hazards, concurrency, recovery, coupling/coordination debt, capacity, and validation.
 - **Shempomatic (optional):** blind zero-based design and genuinely distinct greenfield alternatives.
 
-The orchestration uses blind independent analysis, informed critique, explicit evidence adjudication, an append-only finding registry, second-order analysis, and delta-only remediation. Final reports distinguish proposed checks from executed verification and preserve standalone matrices, recovery oracles, and concrete remediation mechanics.
+The orchestration uses blind independent analysis, informed critique, explicit evidence adjudication, an append-only finding registry, second-order analysis with a trigger-based Remediation Principle Check (First Principles, SRP, DRY), and delta-only remediation. Persona files intentionally keep self-contained validation rules so isolated workers do not depend on multi-file prompt assembly. Final reports distinguish proposed checks from executed verification and preserve standalone matrices, recovery oracles, and concrete remediation mechanics.
 
 ## Use
 
@@ -39,6 +39,6 @@ CHANGELOG.md                Release history
 
 ## Verification status
 
-v3.1.3 received focused static and live verification of its changed presentation contracts. All 16 requirement-removal mutation controls failed validation as expected, and independent judges passed the B1, B2, and B3 presentation probes without remaining identified defects.
+v3.2.0 received static and whitespace checks, 18 section-scoped requirement-removal mutation controls (18/18 failed on removal), a matched Mode A B1–B3 comparison against v3.1.3 (`85.3` vs `82.0` average across B1–B3, `-8.0%` average word count, `9.0/10` vs `8.0/10` output economy), and Mode A adversarial runs across B4–B7 with independent judges (4/4 passing after tightening the rejected-proposal and existing-flag containment clauses).
 
-The latest full-suite scores are for v3.1.2. No full v3.1.3 numerical score or runtime remediation verification is claimed. See `benchmarks/quality-suite.md` for results and limitations.
+These are synthetic same-model runs with single-run judges and no executed runtime remediation. See `benchmarks/quality-suite.md` for full tables, defect notes, and verification limits.

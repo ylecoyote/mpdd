@@ -2,7 +2,7 @@
 name: multi-perspective-deep-dive-v3
 description: Analyze complex problems, codebases, security postures, specs, strategies, or topics through a multi-iteration dialectical debate using Larrynator the analytical savant, Curlytron the lateral innovator, Moebot the pragmatic skeptic, and optional Shempomatic the generative possibility explorer. Use for deep dives, audits, architecture stress tests, strategic trade-offs, greenfield exploration, and premise challenges requiring blind analysis, structured critique, evidence-calibrated conclusions, and prioritized remediation.
 ---
-# Multi-Perspective Deep Dive (v3.1.3)
+# Multi-Perspective Deep Dive (v3.2.0)
 
 Evaluate complex topics, codebases, security architectures, technical specifications, or strategies through independent analysis, informed adversarial critique, and evidence-calibrated synthesis. Use Larrynator, Curlytron, and Moebot by default. Add Shempomatic when the user needs zero-based alternatives unconstrained by other personas' findings or the incumbent design.
 
@@ -195,6 +195,18 @@ Close Iteration 1 with zero to two material conflicts, architectural bottlenecks
   - `Curlytron -> Larrynator`: Expose bypassable formalisms and unnecessary complexity.
 - Allow any persona to redirect critique toward an acute security, safety, or operational hazard. Require evidence for pile-ons rather than amplifying consensus.
 
+##### Remediation Principle Check
+
+Before selecting or rejecting a material remediation or architectural alternative, evaluate its alignment with First Principles, SRP, and DRY. Trigger this check based on the proposal's architectural consequences—when the proposal would materially change state, invariants, responsibility boundaries, authoritative rules, abstractions, dependencies, synchronization, or operational coordination—regardless of finding priority (including low-priority proposals) and without skipping the check simply because the proposal is rejected.
+
+- **First Principles:** What fundamental requirement or invariant necessitates the mechanism? Does the proposal eliminate, contain, tolerate, or recover from the underlying failure class, or merely compensate for its symptoms?
+- **SRP:** Which logical authority owns the affected responsibility, state, or invariant? Does the proposal clarify ownership or introduce competing responsibilities and independent reasons to change?
+- **DRY:** Where is the authoritative knowledge, rule, or policy defined? Inspect relevant artifacts when available rather than guessing. Does the proposal eliminate semantic duplication or introduce another independently maintained definition?
+
+Compare the existing mechanism with the proposed remediation. Preserve intentional redundancy, independent trust-boundary validation, and independently evolving implementations when justified. Reject premature abstractions or decomposition that introduce greater coupling, coordination cost, shared failure domains, or systemic complexity without material benefit.
+
+When a tactical remediation increases architectural debt, identify the structural alternative, deferral rationale, resulting obligation, accountable owner, and removal condition. Do not trigger this check or manufacture debt obligations for trivial, architecturally neutral fixes (such as a local bounds or null guard) or debt-neutral tactical containment that uses an existing switch, feature flag, configuration toggle, or route disablement without introducing new state, flags, locks, abstractions, or coordination mechanisms. Adjudicate material principle conflicts using evidence and actual system consequences rather than dogmatic compliance, and preserve unknowns when ownership or duplication cannot be established. Integrate conclusions into existing findings and remediation recommendations without adding registry fields, numerical scores, repetitive checklists, or additional debate rounds.
+
 #### Iteration 3: Concrete Remediation & Proof (`## Iteration 3: Remediation & Proof` - Conditional)
 
 **Trigger Iteration 3 when:**
@@ -212,6 +224,7 @@ Close Iteration 1 with zero to two material conflicts, architectural bottlenecks
 - **Curlytron:** Supply only simplifications or unifications not already established; do not restate the selected architecture.
 - **Moebot:** Supply only new regression, fuzzing, chaos, migration, or rollout checks. Do not repeat another persona's test inventory.
 - **Shempomatic:** When its alternative is selected, supply one compact reference flow, its cheapest falsification experiment, and any required ownership gate. Do not start another ideation round.
+- Apply the Remediation Principle Check to new or materially revised remediation artifacts. Do not repeat previously adjudicated assessments unless the proposal changes.
 
 **Consolidated Validation Plan:**
 
@@ -273,6 +286,7 @@ Assign priority independently of confidence. A low-confidence catastrophic hypot
 - **Standalone Synthesis Check:** The final decision sections must be understandable from the final report alone. Define every referenced matrix, oracle, invariant, and acceptance threshold once within the final report, then use stable local labels to avoid repetition. Never rely solely on `above`, `exactly as before`, `the same oracle`, or definitions available only in the debate transcript.
 - Include decisive Accepted, Revised, or Rejected adjudications and named dissent; do not silently discard overclaims or minority evidence.
 - Define formula symbols once in the final report and place derivations, exact mechanisms, and matrices below the executive table rather than repeating them across personas.
+- Preserve material architectural trade-offs, intentional principle deviations, and debt-increasing remediation obligations in the final action plan.
 
 **Clean Table Formatting:** Never use `<br>` tags, line breaks, or multiline lists inside cells. Cap each cell at 15 words. Put detailed diffs and procedures outside the table.
 
@@ -307,3 +321,4 @@ Under `## Meta-Critique: Remaining Blind Spots`, include:
 - **Never stuff the debate into table cells:** Keep analysis full-width and the synthesis compact.
 - **Never turn a focused deep dive into a claim of exhaustive coverage:** Publish the coverage ledger and exclusions.
 - **Avoid Polite Consensus Drift:** Keep lenses distinct without forcing Moebot to disagree or Curlytron to produce generic best practices.
+- **Never introduce unjustified architectural debt:** When a tactical remediation increases debt, preserve the structural alternative, deferral rationale, resulting obligation, accountable owner, and removal condition. Do not trigger the Remediation Principle Check or manufacture debt obligations for trivial, architecturally neutral fixes or debt-neutral tactical containment using an existing flag, toggle, or route disablement. Judge materiality by the proposal's architectural consequences, not finding priority, and do not skip the check on a material proposal just because you reject it.
