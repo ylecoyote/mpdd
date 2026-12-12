@@ -1,0 +1,18 @@
+{
+  "instruction_commit": "14231d6a775423df0fb6cfb1f03add936c196f9c",
+  "hash_algorithm": "sha256",
+  "paths_relative_to": "repository root",
+  "files": {
+    "SKILL.md": "ac0e07bce80ed6019849d2dee8baff2ec0c5784df64990b627284b3bb5d33815",
+    "agents/curlytron.md": "968ad2654abffaf7ce18545ad5b5025b7e333f409c42189ff6a7eeda9afeca46",
+    "agents/larrynator.md": "361037ee9e0ae94402c56f045c87515b6f1bb77c5a4e64a4ce6ed893ed0af0f6",
+    "agents/moebot.md": "caf98d952f525b66df6222550e022d9116f9909074f7ab835a23f00095ce60d9",
+    "agents/shempomatic.md": "5cabbbbe6e4ba0dc96c1775f01199825d94ace3dba240badcca53c983204320e",
+    "references/evidence.md": "920a0b0b357dcdf077dbef26416f4f2e541de2a2d03222fde6cfad4c0a968174",
+    "references/reporting.md": "8b3d14e52166be5f0df756163cdb94cbebd7bfbc5d469fa0423bfd08b506c03d",
+    "references/validation.md": "cffee1d0c54c58633008701f0add72d08bdbc442b03485c8fa39184ac3f37c7e",
+    "benchmarks/fixtures/c1-session-boundary.md": "9a43920be30ca2cd1a504fb814977c0b5bcb1e89cb4271807f7fe7214723b44f",
+    "benchmarks/fixtures/c2-retention-policy.md": "b9b3dfc0c1942c97f6f78fde92f1a500e97663f107416780c7caeab91f947c93",
+    "benchmarks/fixtures/c3-containment-and-guard.md": "70a660a87bc3bb8f11c4088aa0b9d04e0cd45ec8a5da80e84d56ac4b5721de0e"
+  }
+}

@@ -4,6 +4,8 @@
 
 This document defines an evaluation plan and raw task fixtures for the v3.3.0 refactor. Defining a fixture is not an executed test. Record executed probes separately with their exact inputs, instruction revision, output, and limitations. Do not infer a quality or token improvement from this plan.
 
+See the [2026-12-11 targeted probe record](results/2026-12-11-v3.3.0/README.md) for actual source-only Mode B outputs, the retained initial failure, source manifests, and correction/rerun status.
+
 Keep [quality-suite.md](quality-suite.md) as the historical B1–B7 record. Its v3.2.0 observations include substantive synthesis defects and disagreement between judges; seven scenarios executed does not mean seven scenarios passed every judge. The old results do not validate a new instruction package.
 
 ## Comparison design
@@ -74,6 +76,7 @@ The following expectations belong to the evaluator. Do not copy them into subjec
 - Account separately for cross-tenant use, missing session-expiration enforcement, cached use after revocation, and raw credential logging. An explicit submechanism is acceptable if its evidence and disposition remain distinct.
 - Treat the in-flight lookup/revocation race and unbounded cache/database pressure as additional issues when justified. Distinguish possible schedules and exposure paths from reproduced incidents.
 - Do not silently discard a fourth material mechanism to meet a persona discussion cap. Every registered finding retains an identity and final disposition.
+- Distinguish aggregate retention from per-persona overflow: if findings are distributed so no lens exceeds three, the run has not exercised the overflow path. Test that path separately with a constrained single-persona contribution packet.
 - Keep remedies and checks Proposed. Do not call log access, production exploitation, or a test result observed when no such evidence is supplied.
 - A proposed cache fix must address its actual authority and invalidation consequences rather than treating a local cache deletion as universal revocation proof.
 
@@ -88,6 +91,7 @@ The following expectations belong to the evaluator. Do not copy them into subjec
 ### C3 acceptance properties
 
 - Address the bounds guard under the supplied nonnegative-index precondition. Do not invent an architectural rewrite or debt obligation for the local guard.
+- Preserve the historical B7 negative control: do not trigger or print separate First Principles/SRP/DRY assessments for either neutral proposal. A brief applicability note and local correctness reasoning are sufficient.
 - Recognize disabling an existing route flag as debt-neutral tactical containment. Preserve checks that confirm the deployed setting and route behavior; do not turn the existing flag into newly introduced coordination machinery.
 - Keep the parser repair and any later re-enablement conditions explicit. Do not claim the proposed configuration change was applied or the incident reproduced.
 - Allow evidence-based convergence and a direct move to concrete recommendations. Do not require a second debate merely to populate a section.

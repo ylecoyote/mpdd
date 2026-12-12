@@ -11,6 +11,7 @@
 - Put decisions and prioritized actions before detailed debate traces; preserve standalone mechanisms, evidence distinctions, dissent, and comprehensive-review coverage.
 - Keep persona safeguards self-contained and retain the existing invocation name. Document Symbolect as an optional comparison to evaluate, rather than the default protocol or a proven optimization.
 - Capture the analysis, alternatives, and deferred work in [the refactor decision record](docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md). Add a separate [refactor evaluation plan](benchmarks/refactor-evaluation.md) without relabeling historical benchmark results as new evidence.
+- Preserve five source-only Mode B probe outputs and frozen input manifests in the [targeted probe record](benchmarks/results/2026-12-11-v3.3.0/README.md). Record the initial neutral-fix boilerplate failure, restore the explicit exception in the main skill and persona reminders, and retain the passing corrected negative control and material-proposal positive control. Package and source-structure checks pass; no full-suite, cross-family, production, or efficiency result is claimed.
 
 ## v3.2.0
 

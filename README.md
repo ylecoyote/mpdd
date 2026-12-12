@@ -41,6 +41,7 @@ That path is an installation example, not a runtime requirement.
 | [benchmarks/quality-suite.md](benchmarks/quality-suite.md) | Existing B1–B7 scenarios and historical results |
 | [benchmarks/refactor-evaluation.md](benchmarks/refactor-evaluation.md) | Refactor evaluation plan, cases, and evidence limits |
 | [benchmarks/fixtures/](benchmarks/fixtures/) | Task inputs separated from evaluation expectations |
+| [Targeted probe record](benchmarks/results/2026-12-11-v3.3.0/README.md) | Frozen input manifests, raw reviews, observed failure, correction, and results |
 | [Refactor decision record](docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md) | Analysis, alternatives, decisions, and deferred experiments |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 
@@ -52,4 +53,6 @@ The default protocol remains plain English with explicit tables and named states
 
 The [historical quality suite](benchmarks/quality-suite.md) records v3.1–v3.2.0 synthetic runs, including a matched v3.1.3/v3.2.0 comparison and cross-family B1–B7 runs. Those results belong to their recorded artifacts and harnesses; they are not v3.3.0 results. Execution of all seven scenarios did not mean every scenario passed every judge.
 
-The v3.3.0 candidate introduces protocol and organization changes that require fresh evaluation. Consult the [refactor evaluation record](benchmarks/refactor-evaluation.md) for the current validation status and limits. No improvement in model behavior, token use, latency, or cross-family performance is claimed from the structural refactor alone. Source checks and synthetic prompt probes do not verify a production implementation.
+The v3.3.0 candidate passed package and source-structure checks. Five targeted Mode B probes are preserved in the [probe record](benchmarks/results/2026-12-11-v3.3.0/README.md): initial C1 and C2 passed their stated criteria; initial C3 exposed unnecessary principle boilerplate for neutral fixes; corrected C3 and the C2 positive control passed after an explicit exception clarification. These are individual output observations, not a full-suite regression or independently observed worker-isolation test.
+
+The [refactor evaluation plan](benchmarks/refactor-evaluation.md) describes remaining comparisons and limits. No improvement in token use, latency, or cross-family performance is claimed. Source checks and synthetic prompt probes do not verify a production implementation.

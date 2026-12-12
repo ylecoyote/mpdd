@@ -1,0 +1,18 @@
+{
+  "identification": "Corrected instruction and fixture contents identified by hashes; compare against the commit containing this record.",
+  "hash_algorithm": "sha256",
+  "paths_relative_to": "repository root",
+  "files": {
+    "SKILL.md": "f7ed7e917a022b09c65dbb4ca8465feff6fbeb978ce22422141db8984f0bf1a9",
+    "agents/curlytron.md": "2e7910917b1754d1923ac6d9d448bca5f9af05a097970f63999733dc6ff672f9",
+    "agents/larrynator.md": "60507b4bf71961c75c373f07f02dccdc3379cb8afb2dfe921379aaff5fca6e22",
+    "agents/moebot.md": "6944a93eaf124fcae4fa63a10d9bf8346da000d097239b9c34872ee1ce569a0d",
+    "agents/shempomatic.md": "16ee9937384e39c50304c5dab97f7f4d5388797135df154e1775c02999db4b7e",
+    "references/evidence.md": "920a0b0b357dcdf077dbef26416f4f2e541de2a2d03222fde6cfad4c0a968174",
+    "references/reporting.md": "8b3d14e52166be5f0df756163cdb94cbebd7bfbc5d469fa0423bfd08b506c03d",
+    "references/validation.md": "cffee1d0c54c58633008701f0add72d08bdbc442b03485c8fa39184ac3f37c7e",
+    "benchmarks/fixtures/c1-session-boundary.md": "9a43920be30ca2cd1a504fb814977c0b5bcb1e89cb4271807f7fe7214723b44f",
+    "benchmarks/fixtures/c2-retention-policy.md": "b9b3dfc0c1942c97f6f78fde92f1a500e97663f107416780c7caeab91f947c93",
+    "benchmarks/fixtures/c3-containment-and-guard.md": "70a660a87bc3bb8f11c4088aa0b9d04e0cd45ec8a5da80e84d56ac4b5721de0e"
+  }
+}
