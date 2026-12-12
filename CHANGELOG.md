@@ -1,5 +1,17 @@
 # Changelog
 
+## v3.3.0 (candidate)
+
+- Define one authoritative phase contract and clarify that early exit removes unnecessary debate while preserving required artifacts, decision gates, finding dispositions, and requested deliverables.
+- Apply the Remediation Principle Check at material proposal decisions in every phase, including rejection and early exit; preserve exceptions for architecturally neutral fixes and debt-neutral containment using existing controls.
+- Clarify separate claim-basis, supporting-evidence, adjudication, remediation, check-execution, and disposition semantics while preserving finding identity and original provenance.
+- Apply the distinction between expanded discussion and complete material-finding capture to focused and comprehensive reviews alike.
+- Match decision-gate evidence to the claim type and move specialized validation detail into shallow references, preserving empirical matrix precision, recovery oracles, and operational-capacity requirements when applicable.
+- Specify permitted worker inputs, isolated scheduling under concurrency limits, and disclosed handling of unavailable contributions. Permit incremental handoffs only when the continuing worker retains the complete required context.
+- Put decisions and prioritized actions before detailed debate traces; preserve standalone mechanisms, evidence distinctions, dissent, and comprehensive-review coverage.
+- Keep persona safeguards self-contained and retain the existing invocation name. Document Symbolect as an optional comparison to evaluate, rather than the default protocol or a proven optimization.
+- Capture the analysis, alternatives, and deferred work in [the refactor decision record](docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md). Add a separate [refactor evaluation plan](benchmarks/refactor-evaluation.md) without relabeling historical benchmark results as new evidence.
+
 ## v3.2.0
 
 - Add a canonical, trigger-based **Remediation Principle Check** (First Principles, SRP, DRY) in Iteration 2, referenced from Iteration 3 and Evidence-Preserving Synthesis, judged by architectural consequences rather than finding priority.
