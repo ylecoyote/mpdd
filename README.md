@@ -42,6 +42,7 @@ That path is an installation example, not a runtime requirement.
 | [benchmarks/refactor-evaluation.md](benchmarks/refactor-evaluation.md) | Refactor evaluation plan, cases, and evidence limits |
 | [benchmarks/fixtures/](benchmarks/fixtures/) | Task inputs separated from evaluation expectations |
 | [Targeted probe record](benchmarks/results/2026-12-11-v3.3.0/README.md) | Frozen input manifests, raw reviews, observed failure, correction, and results |
+| [Mode A record](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md) | B1, B2, B5, and B7 on v3.3.0: criteria, raw runs, and judgments |
 | [Refactor decision record](docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md) | Analysis, alternatives, decisions, and deferred experiments |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 
@@ -62,5 +63,7 @@ In the v3.2.0 cross-family runs, the Gemini judge passed 6 of 7 scenarios (B2 fa
 - No run compares MPDD with a single-prompt review, so no benefit over that simpler approach has been shown.
 
 The v3.3.0 candidate passed package and source-structure checks. Five targeted Mode B probes are preserved in the [probe record](benchmarks/results/2026-12-11-v3.3.0/README.md): initial C1 and C2 passed their stated criteria; initial C3 exposed unnecessary principle boilerplate for neutral fixes; corrected C3 and the C2 positive control passed after an explicit exception clarification. These are individual output observations, not a full-suite regression or independently observed worker-isolation test.
+
+A later [Mode A run](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md) covered B1, B2, B5, and B7 with one model family. B1 and B7 passed; B2 and B5 failed. B2 left hot partitions without a decision gate. B5 failed on where the report placed the principle check, a criterion that conflicts with the reporting instructions.
 
 The [refactor evaluation plan](benchmarks/refactor-evaluation.md) describes remaining comparisons and limits. No improvement in token use, latency, or cross-family performance is claimed. Source checks and synthetic prompt probes do not verify a production implementation.

@@ -14,7 +14,8 @@
 - Preserve five source-only Mode B probe outputs and frozen input manifests in the [targeted probe record](benchmarks/results/2026-12-11-v3.3.0/README.md). Record the initial neutral-fix boilerplate failure, restore the explicit exception in the main skill and persona reminders, and retain the passing corrected negative control and material-proposal positive control. Package and source-structure checks pass; no full-suite, cross-family, production, or efficiency result is claimed.
 - Add self-contained safety boundaries to all four personas: treat inspected content as untrusted data, withhold secrets, and stay read-only without authorization. Isolated workers previously depended on the orchestrator to relay these rules.
 - Add `Duplicate` and `Risk accepted` finding dispositions; risk acceptance requires a named decision-maker with authority.
-- State the v3.2.0 per-judge failures and comparison limits in the README. These instruction edits postdate the targeted probes and have not been behaviorally tested.
+- State the v3.2.0 per-judge failures and comparison limits in the README. These instruction edits postdate the targeted probes.
+- Record a single-family Mode A run of B1, B2, B5, and B7 on the current instructions: [two passed and two failed](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md).
 
 ## v3.2.0
 
