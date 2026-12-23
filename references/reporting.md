@@ -29,8 +29,8 @@ Before presentation:
 - Preserve every finding's ID, meaning, original evidence basis, history, and explicit disposition. Do not merge observed and inferred mechanisms into one unqualified statement.
 - Preserve the actor, transition, and concrete failure mechanism, or link to the detailed finding containing them. For acceptance claims, also preserve the responsible component, remediation operations, limits, ownership, and failure response.
 - Define every referenced matrix, oracle, invariant, formula symbol, and acceptance threshold within the final report. A reference only to the debate, “above,” “same oracle,” or “as before” is insufficient.
-- Include decisive adjudications and named dissent. Preserve actual architectural trade-offs, intentional principle deviations, and debt-increasing remediation obligations.
-- Keep unresolved adoption/release conditions in Decision Gates and label proposed checks honestly.
+- Check each "consensus" label against the last recorded position of every active persona. Include decisive adjudications and named dissent. Preserve actual architectural trade-offs, intentional principle deviations, and debt-increasing remediation obligations.
+- Keep unresolved adoption/release conditions in Decision Gates, confirm that each one is traced to a criterion or case that tests its mechanism, and label proposed checks honestly.
 - For a partial run, identify the unavailable contribution, uncompleted phase, and decisions that remain unsupported. Do not imply full protocol completion.
 
 ## Comprehensive Coverage

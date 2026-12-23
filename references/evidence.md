@@ -13,7 +13,7 @@ Use Artifact Mode for code, configuration, and specifications: cite exact filepa
 
 Label decisive claims Observed, Inferred, or Assumed. A source can establish a configuration value while its operational consequence remains inferred. Report confidence (High, Medium, Low) independently of priority. Cite external factual and historical claims; identify unsourced recollections as unverified. Validate the anchors that determine the verdict.
 
-State units and formal-model boundary conditions, including initial state, constant-rate assumptions, and nominal versus operational bounds. Keep reachability, exploitability, or feasibility Unknown when evidence does not establish them. Use Not applicable when the dimension genuinely does not apply, rather than pretending it is known.
+State units and formal-model boundary conditions, including initial state, constant-rate assumptions, and nominal versus operational bounds. Do not derive a requirement, capacity, or threshold from a figure the analysis has found invalid or merely nominal for that purpose, even as a conditional example. Keep reachability, exploitability, or feasibility Unknown when evidence does not establish them. Use Not applicable when the dimension genuinely does not apply, rather than pretending it is known.
 
 ## Registry and History
 
@@ -62,7 +62,9 @@ For requirements-only design selection, report Requirements-Reviewed and Design 
 
 ## Adjudication and Synthesis
 
-Before locking issues and before final synthesis, explicitly adjudicate every decisive challenge as Accepted, Revised, or Rejected with its evidence basis. Apply the global Remediation Principle Check before selecting or rejecting architecturally consequential proposals, including proposals rejected during early critique.
+Before locking issues and before final synthesis, explicitly adjudicate every decisive challenge as Accepted, Revised, or Rejected with its evidence basis. Apply the global Remediation Principle Check before selecting or rejecting architecturally consequential proposals, including proposals rejected during early critique. In the adjudication record, write that assessment before the ruling it supports. The final report may still lead with the verdict.
+
+Mark a finding "consensus" only when every active persona supported its final mechanism, priority, and remediation. Otherwise name the dissenting persona and position, or name the persona who was not asked about the changed wording.
 
 Preserve material dissent. Agreement is neither independent corroboration in Mode B nor executed verification in any mode. Carry residual unknowns and decision consequences into the final action plan.
 
