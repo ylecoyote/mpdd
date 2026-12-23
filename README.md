@@ -53,6 +53,14 @@ The default protocol remains plain English with explicit tables and named states
 
 The [historical quality suite](benchmarks/quality-suite.md) records v3.1–v3.2.0 synthetic runs, including a matched v3.1.3/v3.2.0 comparison and cross-family B1–B7 runs. Those results belong to their recorded artifacts and harnesses; they are not v3.3.0 results. Execution of all seven scenarios did not mean every scenario passed every judge.
 
+In the v3.2.0 cross-family runs, the Gemini judge passed 6 of 7 scenarios (B2 failed) and the Claude judge passed 3 of 7 (B1, B2, B5, and B7 failed). Read the comparisons with these limits:
+
+- The `+1.3` cross-family score difference comes from single runs whose per-scenario differences range from `-4` to `+5`; it does not establish an improvement.
+- Most of the `-11.3%` word reduction comes from B2, a cross-family report that both judges failed. Excluding B2, the reduction is about `3%`.
+- The single-family B1–B3 runs predate the final v3.2.0 instruction edits, so those comparisons also differ in instruction text.
+- The Claude judge did not score the single-family reports, so its lower scores and higher defect count do not separate stricter judging from better detection.
+- No run compares MPDD with a single-prompt review, so no benefit over that simpler approach has been shown.
+
 The v3.3.0 candidate passed package and source-structure checks. Five targeted Mode B probes are preserved in the [probe record](benchmarks/results/2026-12-11-v3.3.0/README.md): initial C1 and C2 passed their stated criteria; initial C3 exposed unnecessary principle boilerplate for neutral fixes; corrected C3 and the C2 positive control passed after an explicit exception clarification. These are individual output observations, not a full-suite regression or independently observed worker-isolation test.
 
 The [refactor evaluation plan](benchmarks/refactor-evaluation.md) describes remaining comparisons and limits. No improvement in token use, latency, or cross-family performance is claimed. Source checks and synthetic prompt probes do not verify a production implementation.

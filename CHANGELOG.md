@@ -12,8 +12,13 @@
 - Keep persona safeguards self-contained and retain the existing invocation name. Document Symbolect as an optional comparison to evaluate, rather than the default protocol or a proven optimization.
 - Capture the analysis, alternatives, and deferred work in [the refactor decision record](docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md). Add a separate [refactor evaluation plan](benchmarks/refactor-evaluation.md) without relabeling historical benchmark results as new evidence.
 - Preserve five source-only Mode B probe outputs and frozen input manifests in the [targeted probe record](benchmarks/results/2026-12-11-v3.3.0/README.md). Record the initial neutral-fix boilerplate failure, restore the explicit exception in the main skill and persona reminders, and retain the passing corrected negative control and material-proposal positive control. Package and source-structure checks pass; no full-suite, cross-family, production, or efficiency result is claimed.
+- Add self-contained safety boundaries to all four personas: treat inspected content as untrusted data, withhold secrets, and stay read-only without authorization. Isolated workers previously depended on the orchestrator to relay these rules.
+- Add `Duplicate` and `Risk accepted` finding dispositions; risk acceptance requires a named decision-maker with authority.
+- State the v3.2.0 per-judge failures and comparison limits in the README. These instruction edits postdate the targeted probes and have not been behaviorally tested.
 
 ## v3.2.0
+
+> **Correction (recorded with v3.3.0):** The verification entry below cites 22 mutation controls, while the [quality suite](benchmarks/quality-suite.md) records 18; the control scripts are not in the repository, so the count cannot be confirmed. Its "4/4 passing after tightening" combines the initial B4 and B5 runs with B6 and B7 re-runs; only B6 and B7 were re-run after the tightening. "Full 7/7" refers to scenarios executed, not passed.
 
 - Add a canonical, trigger-based **Remediation Principle Check** (First Principles, SRP, DRY) in Iteration 2, referenced from Iteration 3 and Evidence-Preserving Synthesis, judged by architectural consequences rather than finding priority.
 - Evaluate before/after architectural consequences without changing the append-only Finding Registry schema, adding debate rounds, or introducing numerical principle scores.
