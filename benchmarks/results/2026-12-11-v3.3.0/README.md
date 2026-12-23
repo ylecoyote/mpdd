@@ -13,6 +13,8 @@ These are targeted, source-only Mode B probes of MPDD instructions. They are not
 
 The initial candidate was preserved before the correction. Historical benchmark results remain unchanged.
 
+Later edits to the four persona files (safety boundaries) and `references/evidence.md` (finding dispositions) are not covered by these probes. To reproduce the corrected manifest's hashes, use [commit 2ecae2e](https://github.com/ylecoyote/mpdd/commit/2ecae2e3d14179f87cd2c0a1b6a8b1380019a35e), not the current tree.
+
 ## Runs and adjudication
 
 | Run | Candidate | Targeted result | Saved output |

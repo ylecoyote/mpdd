@@ -26,7 +26,7 @@ Give the existing aggregate columns explicit meanings:
 - **evidence_state.basis:** Observed, Inferred, or Assumed.
 - **evidence_state.support:** Unreviewed, Requirements-Reviewed, or Source-Checked.
 - **status.adjudication:** Pending, Accepted, Revised, or Rejected.
-- **status.disposition:** Unresolved, Action planned, Implemented, Deferred, or Rejected.
+- **status.disposition:** Unresolved, Action planned, Implemented, Deferred, Risk accepted, Duplicate, or Rejected.
 
 These are distinct dimensions, not a single ordered ladder. They can be rendered as labeled text inside the two aggregate columns or as structured subfields; do not add mandatory numerical scores. Keep evidence anchors, worker aliases, history, remediation details, and checks in the detailed finding linked by its ID.
 
@@ -36,10 +36,10 @@ For example, F-07 can have basis Inferred, support Source-Checked, adjudication 
 - Keep IDs, their original mechanisms, and provenance immutable. Do not recycle or repurpose them.
 - Preserve the original record and append a concise dated or round-labeled update when evidence, confidence, wording, or disposition changes. The current view may change; history must not disappear.
 - When splitting a finding, introduce submechanism IDs such as F-01a without moving an existing mechanism to a new ID. Keep the original parent's meaning and record the split.
-- When merging duplicates after registration, retain all original IDs and aliases, with an explicit duplicate-of relationship and final disposition. Do not delete the earlier record.
+- When merging duplicates after registration, retain all original IDs and aliases, with an explicit duplicate-of relationship. Give the merged record the disposition Duplicate and name the canonical ID, whose own disposition governs the action. Do not delete the earlier record.
 - Keep observed and inferred mechanisms separate when their confidence or reachability differs. Shared priority must not transfer certainty.
 - Register late findings with the next unused ID and route material ones into the lock or action plan. Discussion caps never limit capture within the declared scope.
-- Give every finding a final disposition. Action planned means a concrete recommendation, not applied work. Implemented requires an applied-change record and still does not imply every check passed.
+- Give every finding a final disposition. Action planned means a concrete recommendation, not applied work. Implemented requires an applied-change record and still does not imply every check passed. Risk accepted requires a named decision-maker with authority over the risk and their rationale; neither a persona nor the orchestrator can accept risk on the user's behalf. Without that decision, use Unresolved or Deferred.
 - Reject a supposedly complete synthesis when an ID changes meaning, a finding disappears, duplicate identity is ambiguous, or original evidence classification is lost.
 
 When importing a v3.2 record with a scalar evidence/status label, retain that original label and populate only dimensions supported by the source. Mark missing dimensions unknown or pending; never infer verification or disposition from consensus.
