@@ -1,0 +1,83 @@
+pair	scenario	runs	words	result
+x001	D2	m-d2-4, a-d2-4	1046, 4197	M (slight)
+x002	B1	m-b1-4, a-b1-4	1008, 2857	M (mixed)
+x003	D2	p-d2-5, a-d2-5	948, 3199	P (mixed)
+x004	B2	p-b2-2, m-b2-2	993, 1356	M (slight)
+x005	B1	p-b1-4, m-b1-4	790, 1008	M (slight)
+x006	D2	p-d2-4, a-d2-4	906, 4197	P (slight)
+x007	B2	p-b2-3, a-b2-3	1246, 3410	P (clear)
+x008	B1	m-b1-1, a-b1-1	1058, 2898	M (mixed)
+x009	D2	p-d2-2, a-d2-2	946, 3641	P (mixed)
+x010	B1	p-b1-3, m-b1-3	794, 938	tie
+x011	B2	p-b2-1, m-b2-1	929, 1394	M (slight)
+x012	D1	p-d1-3, m-d1-3	972, 1205	M (slight)
+x013	D1	p-d1-3, a-d1-3	972, 2137	tie
+x014	B1	p-b1-2, m-b1-2	747, 989	M (slight)
+x015	B2	p-b2-4, m-b2-4	1149, 1324	M (slight)
+x016	B1	p-b1-5, m-b1-5	844, 1074	tie
+x017	B2	m-b2-5, a-b2-5	1294, 4319	M (clear)
+x018	D1	m-d1-4, a-d1-4	1455, 3730	M (clear)
+x019	D2	m-d2-5, a-d2-5	987, 3199	M (clear)
+x020	B2	m-b2-3, a-b2-3	1469, 3410	M (clear)
+x021	D2	p-d2-3, a-d2-3	984, 3054	P (slight)
+x022	D2	p-d2-1, a-d2-1	878, 3130	P (mixed)
+x023	B2	p-b2-5, a-b2-5	1145, 4319	P (clear)
+x024	D2	p-d2-3, m-d2-3	984, 1132	M (slight)
+x025	B2	m-b2-4, a-b2-4	1324, 3879	M (clear)
+x026	B2	p-b2-1, a-b2-1	929, 4247	P (slight)
+x027	D2	p-d2-5, m-d2-5	948, 987	M (slight)
+x028	D1	p-d1-2, a-d1-2	1101, 3511	P (slight)
+x029	D1	p-d1-1, m-d1-1	1121, 1228	tie
+x030	B2	p-b2-3, m-b2-3	1246, 1469	M (slight)
+x031	B1	p-b1-2, a-b1-2	747, 2308	P (slight)
+x032	D2	m-d2-2, a-d2-2	1123, 3641	M (mixed)
+x033	B2	p-b2-5, m-b2-5	1145, 1294	M (slight)
+x034	B1	m-b1-3, a-b1-3	938, 3646	M (slight)
+x035	D1	p-d1-4, a-d1-4	1258, 3730	P (clear)
+x036	D1	m-d1-5, a-d1-5	1299, 2992	M (clear)
+x037	D1	p-d1-5, m-d1-5	897, 1299	M (slight)
+x038	D1	m-d1-1, a-d1-1	1228, 2676	M (mixed)
+x039	D1	p-d1-4, m-d1-4	1258, 1455	M (slight)
+x040	B2	p-b2-2, a-b2-2	993, 3651	P (mixed)
+x041	B1	m-b1-5, a-b1-5	1074, 3338	M (slight)
+x042	B1	m-b1-2, a-b1-2	989, 2308	M (clear)
+x043	B1	p-b1-5, a-b1-5	844, 3338	P (mixed)
+x044	D2	p-d2-1, m-d2-1	878, 971	M (slight)
+x045	D1	m-d1-2, a-d1-2	1438, 3511	M (slight)
+x046	B1	p-b1-1, m-b1-1	757, 1058	M (slight)
+x047	B1	p-b1-4, a-b1-4	790, 2857	P (slight)
+x048	D2	m-d2-3, a-d2-3	1132, 3054	M (mixed)
+x049	D2	m-d2-1, a-d2-1	971, 3130	M (mixed)
+x050	D1	p-d1-5, a-d1-5	897, 2992	P (clear)
+x051	B2	m-b2-2, a-b2-2	1356, 3651	M (slight)
+x052	B1	p-b1-1, a-b1-1	757, 2898	P (mixed)
+x053	B2	m-b2-1, a-b2-1	1394, 4247	M (slight)
+x054	D1	p-d1-2, m-d1-2	1101, 1438	M (slight)
+x055	D1	m-d1-3, a-d1-3	1205, 2137	M (mixed)
+x056	D1	p-d1-1, a-d1-1	1121, 2676	P (slight)
+x057	D2	p-d2-2, m-d2-2	946, 1123	M (slight)
+x058	D2	p-d2-4, m-d2-4	906, 1046	tie
+x059	B2	p-b2-4, a-b2-4	1149, 3879	P (clear)
+x060	B1	p-b1-3, a-b1-3	794, 3646	P (slight)
+
+P v M: P 0, M 16, ties 4; sign test p=0.0000: preference shown for M
+  B1: P 0, M 3, ties 2
+  B2: P 0, M 5, ties 0
+  D1: P 0, M 4, ties 1
+  D2: P 0, M 4, ties 1
+P v A: P 19, A 0, ties 1; sign test p=0.0000: preference shown for P
+  B1: P 5, A 0, ties 0
+  B2: P 5, A 0, ties 0
+  D1: P 4, A 0, ties 1
+  D2: P 5, A 0, ties 0
+M v A: M 20, A 0, ties 0; sign test p=0.0000: preference shown for M
+  B1: M 5, A 0, ties 0
+  B2: M 5, A 0, ties 0
+  D1: M 5, A 0, ties 0
+  D2: M 5, A 0, ties 0
+
+words P: median 948, range 747 to 1258, n 20
+words M: median 1205, range 938 to 1469, n 20
+words A: median 3410, range 2137 to 4319, n 20
+shorter report won 39 of 55 untied pairs
+second-read report chosen in 63 of 120 judgments

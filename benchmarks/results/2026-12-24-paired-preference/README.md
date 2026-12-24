@@ -1,6 +1,6 @@
 # Paired preference across three arms
 
-**Status: method written before any judgment ran.**
+**Status: run on 2026-12-24. Judges preferred the merged report to one agent's, and both to the Mode A report, which won no pair. See [results.md](results.md). The method below was written before any judgment ran.**
 
 ## Question
 
