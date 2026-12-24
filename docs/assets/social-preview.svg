@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <radialGradient id="bg" cx="78%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#16233F"/><stop offset="1" stop-color="#0A1020"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <g font-family="Avenir Next, Helvetica Neue, sans-serif" fill="#F4F7FB">
+    <text x="88" y="232" font-size="132" font-weight="700" letter-spacing="2">MPDD</text>
+    <text x="92" y="292" font-size="36" font-weight="500" fill="#C9D4E5">Multi-Perspective Deep Dive</text>
+    <rect x="92" y="330" width="64" height="4" fill="#2DD4BF"/>
+    <text x="92" y="392" font-size="29" font-weight="400" fill="#E6ECF5">Three viewpoints challenge each other.</text>
+    <text x="92" y="432" font-size="29" font-weight="400" fill="#E6ECF5">One prioritized, evidence-backed report.</text>
+  </g>
+  <g font-family="Menlo, monospace" font-size="19" fill="#8FA0BA">
+    <text x="92" y="548">agent skill  ·  Markdown instructions  ·  MIT</text>
+    <text x="92" y="578" fill="#6F819C">github.com/ylecoyote/mpdd</text>
+  </g>
+  <g transform="translate(960 312)">
+    <circle cx="0" cy="-92" r="150" fill="#2DD4BF" fill-opacity="0.30" stroke="#2DD4BF" stroke-width="2"/>
+    <circle cx="-82" cy="50" r="150" fill="#FBBF24" fill-opacity="0.28" stroke="#FBBF24" stroke-width="2"/>
+    <circle cx="82" cy="50" r="150" fill="#FB7185" fill-opacity="0.28" stroke="#FB7185" stroke-width="2"/>
+    <circle cx="0" cy="2" r="9" fill="#FFFFFF"/>
+    <g font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="2">
+      <text x="0" y="-170" fill="#7EEBDA">ANALYTICAL</text>
+      <text x="-128" y="118" fill="#FCD469">LATERAL</text>
+      <text x="128" y="118" fill="#FDA4B1">SKEPTICAL</text>
+    </g>
+  </g>
+</svg>

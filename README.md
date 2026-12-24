@@ -1,5 +1,7 @@
 # MPDD
 
+![MPDD, Multi-Perspective Deep Dive: three overlapping circles labeled Analytical, Lateral, and Skeptical. Three viewpoints challenge each other and produce one prioritized, evidence-backed report.](docs/assets/social-preview.png)
+
 Multi-Perspective Deep Dive (MPDD) is a set of Markdown instructions, packaged as an agent skill. It makes an AI agent review code, a specification, a design, or a decision from three viewpoints, has the viewpoints challenge each other, and produces one report with prioritized actions and the evidence behind them. The skill contains no program and does not depend on a particular agent product. It is written for complex problems, and its reports are long.
 
 Current version: **v3.3.0**.
