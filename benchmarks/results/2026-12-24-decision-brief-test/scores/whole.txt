@@ -1,0 +1,58 @@
+pair	scenario	runs	words	result
+y002	B2	m-b2-2, a-b2-2	1356, 4160	M (slight)
+y003	D1	p-d1-5, a-d1-5	897, 4068	P (slight)
+y004	D1	m-d1-5, a-d1-5	1299, 4068	M (mixed)
+y005	B1	m-b1-5, a-b1-5	1074, 4312	A (slight)
+y009	B2	m-b2-4, a-b2-4	1324, 4071	M (slight)
+y010	D2	m-d2-4, a-d2-4	1046, 4067	M (slight)
+y011	D1	m-d1-1, a-d1-1	1228, 3946	M (slight)
+y016	B2	m-b2-1, a-b2-1	1394, 4324	M (slight)
+y017	D2	p-d2-3, a-d2-3	984, 3727	P (slight)
+y019	B1	p-b1-5, a-b1-5	844, 4312	A (slight)
+y020	D2	p-d2-2, a-d2-2	946, 4192	P (slight)
+y023	D1	p-d1-3, a-d1-3	972, 4141	A (slight)
+y025	B1	p-b1-2, a-b1-2	747, 3504	A (slight)
+y026	D2	m-d2-2, a-d2-2	1123, 4192	M (slight)
+y027	B1	m-b1-4, a-b1-4	1008, 4166	M (slight)
+y030	B1	p-b1-1, a-b1-1	757, 3588	tie
+y031	D2	p-d2-5, a-d2-5	948, 4231	P (slight)
+y034	B2	p-b2-1, a-b2-1	929, 4324	P (slight)
+y035	B2	p-b2-4, a-b2-4	1149, 4071	P (slight)
+y036	D2	m-d2-1, a-d2-1	971, 4163	M (slight)
+y039	D2	p-d2-4, a-d2-4	906, 4067	P (slight)
+y040	D2	p-d2-1, a-d2-1	878, 4163	tie
+y041	D1	m-d1-3, a-d1-3	1205, 4141	M (slight)
+y042	B1	m-b1-1, a-b1-1	1058, 3588	M (slight)
+y044	D1	p-d1-4, a-d1-4	1258, 3969	tie
+y045	B2	p-b2-5, a-b2-5	1145, 4448	P (slight)
+y047	B1	p-b1-3, a-b1-3	794, 3890	A (slight)
+y053	D1	m-d1-2, a-d1-2	1438, 5039	M (slight)
+y054	B2	m-b2-3, a-b2-3	1469, 4447	M (slight)
+y060	B1	m-b1-3, a-b1-3	938, 3890	tie
+y061	B1	p-b1-4, a-b1-4	790, 4166	tie
+y063	B1	m-b1-2, a-b1-2	989, 3504	M (slight)
+y065	D1	p-d1-1, a-d1-1	1121, 3946	tie
+y068	B2	p-b2-2, a-b2-2	993, 4160	tie
+y069	B2	m-b2-5, a-b2-5	1294, 4448	M (slight)
+y070	D1	p-d1-2, a-d1-2	1101, 5039	P (slight)
+y071	D2	m-d2-3, a-d2-3	1132, 3727	tie
+y074	D2	m-d2-5, a-d2-5	987, 4231	M (slight)
+y076	B2	p-b2-3, a-b2-3	1246, 4447	P (slight)
+y079	D1	m-d1-4, a-d1-4	1455, 3969	M (slight)
+
+P v A: P 10, A 4, ties 6; sign test p=0.1796: no preference shown
+  B1: P 0, A 3, ties 2
+  B2: P 4, A 0, ties 1
+  D1: P 2, A 1, ties 2
+  D2: P 4, A 0, ties 1
+M v A: M 17, A 1, ties 2; sign test p=0.0001: preference shown for M
+  B1: M 3, A 1, ties 1
+  B2: M 5, A 0, ties 0
+  D1: M 5, A 0, ties 0
+  D2: M 4, A 0, ties 1
+
+words P: median 948, range 747 to 1258, n 20
+words M: median 1205, range 938 to 1469, n 20
+words A: median 4160, range 3504 to 5039, n 20
+shorter report won 27 of 32 untied pairs
+second-read report chosen in 36 of 80 judgments

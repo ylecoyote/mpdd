@@ -45,6 +45,7 @@ There is no command that reruns a benchmark. For the v3.1 to v3.2.0 runs only su
 | [results/2026-12-24-hard-scenarios-pilot/](results/2026-12-24-hard-scenarios-pilot/README.md) | Four new scenarios (E1 to E4) piloted on one agent to see whether they leave room to show a difference. They do not: [the agent covered every item](results/2026-12-24-hard-scenarios-pilot/results.md). |
 | [results/2026-12-24-quality-instrument-pilot/](results/2026-12-24-quality-instrument-pilot/README.md) | A test of ways to score report quality instead of coverage, on 12 existing reports. [Paired preference separates reports reliably](results/2026-12-24-quality-instrument-pilot/results.md); correctness measures do not, because every report is right. No arms are compared. |
 | [results/2026-12-24-paired-preference/](results/2026-12-24-paired-preference/README.md) | A head-to-head preference between the reports of one agent, three plain agents merged, and Mode A, on the 60 reports of the parallel-merge control. [Merged was preferred to one agent, and both to Mode A](results/2026-12-24-paired-preference/results.md). |
+| [results/2026-12-24-decision-brief-test/](results/2026-12-24-decision-brief-test/README.md) | The same preference test for the two-part report format, on 20 Mode A reports rewritten from their records. [Better than the old format, still not preferred to a plain report](results/2026-12-24-decision-brief-test/results.md). |
 
 ### Scenarios
 
@@ -81,6 +82,7 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 | results/2026-12-24-v3.3.0-single-agent-baseline | v3.3.0 candidate, current text | B1, B2, B5, B7 three times in each of three arms: one agent, one agent with the reference files, and Mode A | Three judges | Passing reports out of 12: Mode A 8, the other two arms 6 each. No persona benefit shown | Yes |
 | results/2026-12-24-v3.3.0-parallel-merge-control | v3.3.0 candidate, current text | B1, B2, D1, D2 five times in each of three arms: one agent, three plain agents merged, and Mode A | Three judges | Coverage 0.860, 0.900, 0.925. No difference shown at the predeclared threshold. D1 and D2 hit the ceiling in every arm | Yes |
 | results/2026-12-24-paired-preference | v3.3.0 candidate, current text | The 60 reports of the row above, in 60 pairs, each judged in both reading orders | Two judges for each pair | Pairs won: merged 16, one agent 0; one agent 19, Mode A 0; merged 20, Mode A 0. A preference is shown in all three. Judges say the Mode A report buries its substance in process notation | Yes |
+| results/2026-12-24-decision-brief-test | `4860e83`, final report only | 20 rewritten Mode A reports against the plain reports of the rows above, 40 pairs, whole and brief alone | Two judges for each pair | Whole report: one agent 10, Mode A 4, 6 ties, no preference shown; merged 17, Mode A 1, 2 ties, preference for merged. Brief alone: a preference for both plain reports, also in a corrected follow-up | Yes |
 
 ## The records
 

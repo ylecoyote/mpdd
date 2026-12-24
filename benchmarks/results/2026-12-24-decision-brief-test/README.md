@@ -1,6 +1,6 @@
 # Decision brief test
 
-**Status: method written before any report was rewritten or judged.**
+**Status: run on 2026-12-24. See [results.md](results.md).** The method below was written before any report was rewritten or judged. Its three amendments say when each was written.
 
 ## Question
 
