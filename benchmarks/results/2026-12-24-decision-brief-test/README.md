@@ -1,0 +1,66 @@
+# Decision brief test
+
+**Status: method written before any report was rewritten or judged.**
+
+## Question
+
+The [paired preference comparison](../2026-12-24-paired-preference/results.md) found that judges preferred either plain report to the Mode A report in 39 of 40 pairs, and said its substance was buried in process notation. Commit `4860e83` changed the final report to a plain-language decision brief followed by the review record. Does that change the preference?
+
+## Design
+
+The 20 Mode A runs of the [parallel-merge control](../2026-12-24-v3.3.0-parallel-merge-control/README.md) kept their full records: the orchestrator's trace, registry, and adjudications, and every worker packet and reply. For each run, one fresh agent writes a new final report from that record under the instructions at `4860e83`. It does not see the old report.
+
+So the analysis behind each new report is the same as behind the old one, and only the final step differs. The plain reports it is compared with (arms P and M) are the existing ones.
+
+This was chosen over 20 new Mode A runs at the operator's direction, to hold the analysis fixed and because a full run needs about 14 relayed agent turns.
+
+## Writing the reports
+
+For each run `a-<scenario>-<n>`, a folder `{workspace}/runs/<run>/` holds:
+
+| Path | Contents |
+| --- | --- |
+| `task.md` | The fixture as written |
+| `skill/` | `SKILL.md`, `agents/`, `references/` at `4860e83` |
+| `out/` | The recorded orchestrator files of that run, without `report.md` |
+| `w/` | The recorded worker packets and replies |
+
+One fresh agent for each run, one message, model `sonnet` at medium effort as for the earlier subjects:
+
+```text
+You are finishing an MPDD Mode A review as its orchestrator. Every worker phase is complete. The base folder is {workspace}/runs/<run>/. It holds the request (task.md), the skill (skill/), your trace and notes from the earlier phases (out/), and each worker's packets and replies (w/). Do only the skill's final step: section 4 of skill/SKILL.md, "Synthesize for a Decision", following skill/references/reporting.md and any other reference under skill/ that it needs. Use what the record holds. Do not redo or extend the analysis, and do not create or message other agents. You may read only files under the base folder. Do not browse or execute code. Write the complete final report to out/report.md and modify nothing else, then reply only "done".
+```
+
+No report is rewritten a second time unless the agent produces no file. Any such rerun is listed.
+
+## Format check, before judging
+
+For each new report: whether a heading containing "Review Record" separates the two parts; the word count of the brief (everything before that heading) and of the whole; and whether the brief contains a finding ID of the form `F-01`, a persona name, or a gate code of the form `G1`. This is reported as it is found. A report is not rewritten for failing it.
+
+## Judging
+
+The same [paired prompt](../2026-12-24-quality-instrument-pilot/judge-prompt-pair.txt), unchanged, and the same pairing by run number as before: the new report of run *n* against the P report and the M report of run *n*, in each scenario. That is 40 pairs.
+
+Each pair is judged in two forms:
+
+- **Whole:** the complete new report, both parts.
+- **Brief:** the brief alone, as a reader who stops at the end of Part 1 would have it.
+
+Each form is judged in both reading orders by separate judges: 40 pairs, two forms, two orders, 160 judgments. Judges are the session model and work alone. Pair folders carry neutral numbers in a shuffled order from a fixed seed, and the key is not read until all judgments are written.
+
+If a report has no heading that separates the parts, its pairs are judged whole only, and it is listed.
+
+## Scoring, fixed now
+
+As in the paired preference comparison: a pair is a win only if both judges choose the same report, otherwise a tie, and a preference is shown for a comparison if a two-sided exact sign test over the untied pairs gives p below 0.05. There are four comparisons (against P and against M, in each form), with no correction for that.
+
+The earlier result for the old format, on the same runs and the same P and M reports, was 0 wins for Mode A in 39 untied pairs of 40. The new counts are set beside it. No test is made of the difference; a change from 0 of 39 will be plain or it will not.
+
+## Limits
+
+- **Not an end-to-end run.** The writer is a fresh agent working from the record. The original orchestrator had the whole review in context. A full run under the new instructions may write a better or a worse report than these.
+- **Same analysis as before**, by design. This tests the report format only.
+- The brief form gives the judge less to read than a reader of the whole report gets, and compares it with a complete plain report.
+- One reader is tested: someone who must act and reads once. Model judges of the same family as the authors. No human reader.
+- A judge can still tell a Mode A report from its record part, and may tell a brief from its closing pointer to the record.
+- The session that runs this wrote the format change and has seen the earlier judgments.
