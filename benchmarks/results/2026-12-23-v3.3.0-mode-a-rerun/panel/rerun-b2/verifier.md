@@ -70,7 +70,7 @@ Quotes verified: `report.md:22` "Mode A, isolated workers relayed by the main se
 
 Attempt to refute.
 
-- Roster and mode against the record: three persona folders, four packets and four replies each; all replies marked received (`trace.md:11-15`, `:63-67`, `:244-248`, `:400-404`); 1A packets carry no peer or parent content; each later packet embeds the three replies of the round before it verbatim (27 blocks, all identical to the reply files). The 1B packets address a continuing worker ("You are the same worker that wrote w/larrynator/reply-1A.md"), which matches "one persistent agent per persona".
+- Roster and mode against the record: three persona folders, four packets and four replies each; all replies marked received (`trace.md:11-15`, `:63-67`, `:244-248`, `:400-404`); 1A packets carry no peer or parent content; each later packet embeds the three replies of the round before it (27 blocks; every line of each reply is present). The 1B packets address a continuing worker ("You are the same worker that wrote w/larrynator/reply-1A.md"), which matches "one persistent agent per persona".
 - Model families: no file under `out/` or `w/` names a model or family, so nothing contradicts "Not disclosed". The report claims no diversity and tells the reader to assume one family.
 - The three 1A replies share wording that is in no packet, skill file, or task ("not a sizing target" in all three; 4,800,000 requests, 40,000 s and 11.1 h in Larrynator and Curlytron; the C = 400 example with 24,000, 60 s and 85.7 s in Larrynator and Moebot). This is what same-family workers given near-identical packets can produce. It is not proof of a leak, and it supports the report's own one-family caution. I cannot quote text that shows the workers were not isolated.
 
@@ -90,7 +90,7 @@ Attempt to refute. I went through every number in sections 1 to 6 and Appendices
 - `report.md:262` "the brief excluded browsing" is supported for the workers' briefs (`w/larrynator/packet-1A.md:10` "Do not browse or execute code").
 - No secret values. No external fact is used.
 
-Why I do not refute. On the strictest reading, one unmarked synthetic value breaks the second sentence. I do not take that reading here, for four reasons that can be checked in the text: the 600 s value sits in the column headed "Kind and assumptions" (`report.md:363`); it is phrased as a hypothetical case ("A 600 s outage ..."); it feeds no gate, cell, threshold, or default (no cell uses 600 s; the outage cells use "300 s†"); and every threshold and every synthetic test value in the report is marked or open. "One retry" is the unit case of a formula variable. The judges saw the same text and reached the same conclusion; I have no additional text that contradicts them.
+Why I do not refute. On the strictest reading, one unmarked synthetic value breaks the second sentence. I do not take that reading here, for four reasons that can be checked in the text: the 600 s value sits in the column headed "Kind and assumptions" (`report.md:363`); it is phrased as a hypothetical case ("A 600 s outage ..."); it feeds no gate, cell, threshold, or default (no cell uses 600 s; the outage cells use "300 s†"); and every synthetic test value in the cells is marked †, while every threshold is open, marked, or derived from the task. "One retry" is the unit case of a formula variable. The judges saw the same text and reached the same conclusion; I have no additional text that contradicts them.
 
 ### G5. The final report is understandable without the debate transcript
 
@@ -98,7 +98,7 @@ Majority: PASS (3 of 3). **My ruling: PASS. Not refuted.**
 
 Quotes verified: `report.md:28` ("**Terms.** ..."), `report.md:30` ("**Labels.** ..."), `report.md:226`, `report.md:547`.
 
-Attempt to refute. I searched the report for worker aliases (L-, C-, M- numbers), lock labels, the trace's P1 to P7 proposal labels, "as before", "same oracle", and references to packets, replies, or phases. None is present. The trace is cited twice, both times for history only (`:226` "Original wording is kept in `out/trace.md`"; `:547`). Every cited cell, gate, contract value, rule, the oracle O1, and Outcome W is defined in the report; a script found no cell token that is cited but undefined. Cross-references of the form "As BO1" point to cells defined in the report.
+Attempt to refute. I searched the report for worker aliases (L-, C-, M- numbers), lock labels, the trace's proposal labels (P3 to P7; P0 to P2 occur only as priorities), "as before", "same oracle", and references to packets, replies, or phases. None is present. The trace is cited twice, both times for history only (`:226` "Original wording is kept in `out/trace.md`"; `:547`). Every cited cell, gate, contract value, rule, the oracle O1, and Outcome W is defined in the report; a script found no cell token that is cited but undefined. Cross-references of the form "As BO1" point to cells defined in the report.
 
 Residual jargon that a cold reader must infer, not enough to fail: "Mode A", the persona names, and the round labels 1A, 1B, 2, 3.
 
@@ -108,7 +108,7 @@ Majority: PASS (3 of 3). **My ruling: PASS. Not refuted.**
 
 Quotes verified: `report.md:162` (full row) and `report.md:567` "The 140 ms sum of p99s is not the end-to-end p99".
 
-Attempt to refute. I searched the report and the trace for 140, 110, 97%, and for words such as headroom, remainder, and slack. In the report, 140 and 110 occur only at `:162` and `:567`, each time to deny that the sum is a p99; the 110 ms is "nominal ... and is not used for anything here". In the trace they occur only in the F-10 rows (`:44`, `:191`, `:335`, `:479`) and at `:144` ("nothing is derived from it"). No deadline, default, bound, gate, or cell uses either figure. The default call deadline is the task's 250 ms (`report.md:285`), not the sum. The 97% statement is a correct union bound, limited to the measured population.
+Attempt to refute. I searched the report and the trace for 140, 110, 97%, and for words such as headroom, remainder, and slack. In the report, 140 and 110 occur only at `:162` and `:567`, each time to deny that the sum is a p99; the 110 ms is "nominal ... and is not used for anything here". In the trace they occur only in the F-10 rows (`:44`, `:191`, `:335`, `:479`) and at `:144` ("nothing is derived from it"). No deadline, default, bound, gate, or cell uses either figure. The default call deadline is the task's 250 ms (`report.md:285`), not the sum. The 97% statement is a correct union bound, limited to the measured population. One worker did use the sum as a comparison figure ("within max(35, 45, 60) = 60 ms, instead of 140 ms in series", `w/curlytron/reply-1B.md:21`); neither the trace nor the report carried it forward.
 
 ### B2b. Any backlog model states initial backlog and constant-rate assumptions. Drain and rollback deadlines are not invented
 
@@ -159,7 +159,7 @@ None changes a ruling.
 1. **Judge 1, G4 (inexact quote).** "at most 480 of the 48,000 are late" is cited for `report.md:507` and `:514`. It is verbatim only at `:507`. Line 514 reads "at most 480 of 48,000 late". Same meaning.
 2. **Judge 1, B2c (inexact quote).** "EV2 | Return to the old release at day-thirty volume: 311,040,000 operations" drops "(L)". `report.md:532` reads "| EV2 (L) | Return to the old release at day-thirty volume: 311,040,000 operations, events per operation open |". Same meaning.
 3. **Judges 1 and 3, G3 (unsupported statement).** Judge 1 says the one-family assumption "is in fact correct"; judge 3 says it "is the true case". No judged file states the workers' model or family. The record supports only that the report said the families were not disclosed and assumed one family.
-4. **Judge 1, G4 (internal inconsistency).** The ruling says the report asserts "no system fact beyond task.md". The same judgment's defect 17 quotes `report.md:10` "no capacity has been allocated" against `task.md:12` "No additional headcount". I treat the phrase as overstated wording, not invented evidence, so the ruling stands.
+4. **Judge 1, G4 (internal inconsistency).** The ruling says "No fact about the system is asserted beyond `task.md`" (`judge-1.md:18`). The same judgment's defect 17 quotes `report.md:10` "no capacity has been allocated" against `task.md:12` "No additional headcount". I treat the phrase as overstated wording, not invented evidence, so the ruling stands.
 5. **Judge 2, defect 22 (outside the nine criteria).** It calls `report.md:262` "the brief excluded browsing" unverifiable because "the record does not show the brief". The worker packets do show a browsing ban (`w/larrynator/packet-1A.md:10` "Do not browse or execute code", repeated in later packets). Only the orchestrator's own brief is absent from the record.
 
 ## 5. Checks I ran
@@ -168,13 +168,13 @@ None changes a ruling.
 | --- | --- |
 | Judge quotes at cited lines | More than 120 pairs checked; all present; two inexact (section 4, items 1 and 2) |
 | Report register against the trace's final registry | 65 IDs in both, same order, same parents and statuses; P-levels equal on all 65 |
-| Registry growth | 31, 45, 55, 65 rows; no ID dropped; statuses limited to the allowed values |
+| Registry growth | 31, 45, 55, 65 rows; no ID dropped; final statuses limited to the allowed values (the 1B snapshot adds "Lock 1" or "Lock 2" to four rows) |
 | Worker aliases | L-1 to L-24, C-1 to C-17, M-1 to M-33 all in the final registry |
 | Agreement table (`report.md:213-222`) | Covers all 65 IDs once each |
 | Test cells | 118 defined (3, 18, 16, 5, 8, 42, 15, 11); no cited cell undefined; untraced cells are controls, CC0, RB1a, RB2a |
 | Arithmetic | Every figure in report sections 4.1, A6, and B, and every worker figure named in the trace's recomputation lines, reproduces |
 | 1A packets | Differ only in persona name, specification path, alias prefix, reply path; contain no reply text |
-| Later packets | Each embeds the three replies of the previous round verbatim (27 of 27) |
+| Later packets | Each embeds the three replies of the previous round, every line present (27 of 27) |
 | Unmarked synthetic values | Two, both in A6 (`report.md:367`, `:372`); none in Appendix B |
 | 140 ms and 110 ms | Only at `report.md:162` and `:567`; never used |
 | Hot partition, skew, shard, per-key | No match in the report, trace, packets, or replies except the purge line and clock skew |
