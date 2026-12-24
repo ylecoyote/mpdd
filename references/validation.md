@@ -77,6 +77,6 @@ Conditional selection is not proof that the system fits the team. Missing deploy
 
 ## Consolidation and Execution
 
-Merge overlapping persona checks into one validation plan; retain each distinct failure mechanism and relevant control. Give stable labels to shared matrices and oracles and define them once in the final report.
+Merge overlapping persona checks into one validation plan; retain each distinct failure mechanism and relevant control. Give stable labels to shared matrices and oracles and define them once in the review record.
 
 Execute authorized checks against the final artifact when the environment supports them. Report commands or methods, artifact versions, inputs, and results. Otherwise leave the checks Proposed and the implementation unverified. A plan, debate, or agreement cannot upgrade a check's status.

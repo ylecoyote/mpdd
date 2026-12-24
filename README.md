@@ -117,13 +117,13 @@ To see a complete report before you run anything, read [this recorded Mode A rep
 3. **1B, critique.** Each persona challenges one other persona's findings.
 4. **Adjudication and Materiality Lock.** Each decisive challenge is ruled Accepted, Revised, or Rejected. Zero to two issues are selected for deeper work.
 5. **Iteration 2 and Iteration 3, only when needed.** Iteration 2 examines the selected issues further. Iteration 3 produces concrete patches and a validation plan. It runs for a comprehensive code or security review, when you ask for an exhaustive or three-round review, when a critical flaw remains, or when a from-scratch alternative is selected and needs a validation path.
-6. **Final report.** Two parts. A plain-language decision brief for the person who must act: the recommendation, why, what to do, what would change it, and how far to trust it. Then the review record in six sections: verdict and scope, prioritized action plan, decision gates and first strike, evidence and adjudications, finding dispositions and coverage, and remaining disagreements and blind spots.
+6. **Final report.** Two parts. A plain-language decision brief for the person who must act: the recommendation, what decides it, what to do, what would change it, and what it rests on. Then the review record in six sections: verdict and scope, prioritized action plan, decision gates and first strike, evidence and adjudications, finding dispositions and coverage, and remaining disagreements and blind spots.
 
 The review is read-only unless you authorize changes. Checks that the agent proposes but does not run are labeled Proposed.
 
 **Mode A or Mode B.** In Mode A each persona runs in its own agent context, so the first round is independent. In Mode B one context applies the three viewpoints in turn, and the report must say that their agreement is not independent corroboration. An agent that can start workers is expected to choose Mode A unless you ask for Mode B.
 
-**Size.** MPDD reports are long, even for small inputs. Before it starts, the agent reads about 8,200 words of instructions (about 9,500 with Shempomatic). Recorded report sizes:
+**Size.** MPDD reports are long, even for small inputs. Before it starts, the agent reads about 9,300 words of instructions (about 10,600 with Shempomatic). Recorded report sizes:
 
 | Run | Input | Final report |
 | --- | --- | --- |
