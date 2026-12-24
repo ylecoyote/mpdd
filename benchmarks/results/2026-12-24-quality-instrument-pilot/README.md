@@ -1,6 +1,6 @@
 # Quality instrument: pilot
 
-**Status: method written before the pilot ran. This tests a way of scoring reports. It makes no comparison between arms.**
+**Status: run on 2026-12-24. Paired preference and the first-three rating are kept; the bottom-line and wrong-claim measures are not. See [results.md](results.md). The method below was written before the pilot ran. This tests a way of scoring reports. It makes no comparison between arms.**
 
 ## Why
 

@@ -4,6 +4,7 @@
 
 - Add the README banner graphic.
 - Design four harder scenarios (E1 to E4) and [pilot them on one agent](benchmarks/results/2026-12-24-hard-scenarios-pilot/results.md). The agent covered every item in every report, 123 of 123, and 122 of 123 when all four were joined into one task. None of the four is kept as it is: at this size a list of defects that can be read from the text leaves no room for a comparison.
+- [Pilot a quality instrument](benchmarks/results/2026-12-24-quality-instrument-pilot/results.md) on 12 existing reports. Every report has the right bottom line and almost nothing wrong, so those measures are dropped. Paired preference is kept: judges chose the same report under both reading orders in 6 of 8 pairs, and preferred the shorter report whenever one was more than twice as long, saying the longer one buried the same substance under process notation. No arms are compared yet.
 
 ## v3.3.0
 
