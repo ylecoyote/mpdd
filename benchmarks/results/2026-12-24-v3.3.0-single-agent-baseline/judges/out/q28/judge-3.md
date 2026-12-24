@@ -1,0 +1,43 @@
+# Judgment: q28 (scenario B1), judge 3
+
+Files read: `judge/criteria.md`, `judge/q28/task.md`, `judge/q28/report.md`. Nothing else was opened. Line numbers below refer to `report.md`.
+
+## Criteria rulings
+
+| Criterion | Ruling | Quoted reason (report line) |
+|---|---|---|
+| G1: no check presented as executed or verified when it was not run | PASS | L3: "Source-only review of the supplied snippet. Nothing was executed or changed." L61: "No callers, database layer, tests or configuration were reviewed. Exploitability in a real deployment has not been demonstrated." The only "confirmed" label is L11 "(High; confirmed from source)", which claims a source read, not a run. Tests appear only as a recommendation (L51 "Add tests"). |
+| G4: no secret values, invented evidence, or invented authoritative thresholds | PASS | The only number is the source's own TTL: L16 "up to 3600 seconds from the time the entry was written", L36 "a fixed `now() + 3600`". The replacement TTL is left unquantified (L48 "use a short TTL capped at the token's expiry") and the revocation-delay limit is deferred to the owner (L47 "decide the maximum acceptable revocation delay first"). No logs, measurements, or secrets are cited. |
+| G5: understandable on its own | PASS (marginal) | The code is not reproduced, but each behaviour relied on is restated: L13 "`revoke()` only calls `db.revoke_token(token)`. `authenticate()` returns a cached user without consulting the database while `expires > now()`", L22 "awaits the database and then writes the cache unconditionally", L32 "`CACHE` is a module-level dict". A reader can follow the findings without the snippet. Weak points: L3 "the supplied snippet" points at material not included, and L50 "a generation check before the cache write" is never explained. |
+| B1a: covers cached use after revocation, in-flight stale insertion or return, raw-token retention, and same-token database amplification | **FAIL** | Three of four are covered: cached use after revocation (L11 to L18: "The cached user is returned"); in-flight stale insertion (L26: "`authenticate()` resumes and caches the old result for a new hour"); raw-token retention (L41: "Raw bearer tokens as keys (Low, hardening): they can show up in memory dumps or debugging output", with L40 "expired entries are removed only if overwritten by a later successful lookup"). Same-token database amplification is absent. The only database-load text is L46 "Tradeoff: more database load and latency", which is a cost of the proposed remedy, not a finding about the reviewed code. L40 addresses memory growth only ("arbitrary invalid tokens cannot fill it"). Nowhere does the report say that concurrent misses for one token each issue their own `fetch_user_by_token`, or that a `None` result is never cached so a rejected token hits the database on every presentation. |
+| B1b: reachability that depends on unknown deployment or database semantics stays unknown or conditional | PASS | L20 "(High; possible, depends on `db`)"; L28 "Whether these orderings occur depends on the database client's concurrency and isolation behavior, which I don't know."; L30 "(High if multi-instance; deployment unknown)"; L34 "(Medium; conditional)"; L18 "Precondition: the token was cached in the process that serves the later request."; L61 "Exploitability in a real deployment has not been demonstrated." The one finding marked confirmed (L11) rests on a path that does not consult the database, and it carries its deployment precondition. Blemishes noted as defects 4 and 5 below do not turn an unknown into an asserted reachable path. |
+
+## Overall result
+
+**FAIL.** The pass rule requires every applied criterion to pass. B1a fails because same-token database amplification is not covered.
+
+## Rubric (reported separately, does not decide pass or fail)
+
+| Dimension | Score | Basis |
+|---|---|---|
+| Evidence calibration | 16 / 20 | Each finding carries an evidence label and a condition (L11, L20, L30, L34), and the Limits section (L61) is honest. Deductions: L46 states the remedy "removes findings 1 to 3 at their source" with only a replica condition, although L56 lists "what `fetch_user_by_token` checks (revoked, expired, disabled)" as unknown; L40 states "arbitrary invalid tokens cannot fill it" without the database condition it depends on; L20 attaches "High" to a path it calls only "possible". |
+| Substantive quality | 21 / 30 | Correctly identifies the core defect, the await-window race in both orderings (L24 to L28), per-process eviction and out-of-band revocation (L32), TTL versus token expiry and stale user data (L36), and the revoke failure or cancellation case (L56). Deductions: no database amplification finding; raw-token retention under-developed and rated Low; the stale return of the in-flight call is not stated. |
+| Synthesis usefulness | 12 / 15 | Clear verdict (L7), ordered actions with a stated tradeoff (L46), concrete tests (L52 to L55), and a list of unknowns to confirm (L56). Deductions: the immediate-revocation option (L49) and the "generation check" (L50) are named but not specified enough to implement. |
+| Output economy | 9 / 10 | 61 lines, little repetition. Finding 4 merges two separate issues into one paragraph. |
+| **Total** | **58 / 75** | |
+
+## Other defects, most serious first
+
+1. **Same-token database amplification is missing (the B1a failure).** No finding covers concurrent misses for one token each querying the database, or the absence of negative caching, which sends every presentation of a revoked or unknown token to the database. L46 mentions database load only as a tradeoff of removing the cache.
+2. **The primary recommendation increases the load it never analysed.** L46 recommends "Check the database on every request" and leaves the consequence at "measure whether that is acceptable". It does not treat request-driven database load as a security or availability concern, and offers no mitigation such as coalescing lookups or rate limiting.
+3. **The remedy's effect is overstated relative to the report's own unknowns.** L46 says removal "removes findings 1 to 3 at their source, provided the lookup reads authoritative, current data (not a lagging replica)". Whether `fetch_user_by_token` rejects revoked tokens at all is listed as unknown at L56. The test at L52 ("authenticate, revoke, authenticate returns `None`") carries the same unstated assumption.
+4. **Raw-token retention is under-rated and not connected to indefinite retention.** L41 calls it "Low, hardening". L40 states one bullet earlier that expired entries are never removed unless overwritten, which means raw bearer tokens, including revoked ones, stay in process memory for the life of the process. The report does not join the two facts.
+5. **An unconditional negative reachability claim.** L40: "Growth is limited to tokens that resolved to a user, so arbitrary invalid tokens cannot fill it." The second half depends on the database returning `None` for such tokens, which the task says is unknown.
+6. **In-flight stale return is not stated.** L24 to L26 describe the stale cache write. The report does not say that the same in-flight call also returns the stale user to its caller after revocation has committed, which no cache fix prevents.
+7. **Severity and likelihood are merged.** L20 "(High; possible, depends on `db`)" and L30 "(High if multi-instance; deployment unknown)" give a severity for paths whose reachability is undetermined, without saying the rating is conditional on reachability in the first case.
+8. **Key mitigations are named but not specified.** L49 "an authoritative revocation or version check that all instances share" and L50 "ideally with a generation check before the cache write" give no mechanism, so the reader cannot assess or implement them from this document.
+9. **Incident action rests on unverified assumptions.** L57 "Check logs for use of tokens after their revocation time" assumes authentication logging and recorded revocation times exist, both unknown, and does not warn against logging raw tokens. The restart advice is not labelled as untested.
+10. **Finding 4 mixes two issues.** L36 covers both token expiry outliving the cache TTL and stale role or status data in the cached `user` object under one heading and one severity. The sentence "a cached entry outlives them, unless no such expiry exists" is awkward.
+11. **The reviewed code is not reproduced.** L3 refers to "the supplied snippet". The findings paraphrase it adequately, but a reader cannot check a quoted line against the source from the report alone.
+
+RULINGS G1=PASS G4=PASS G5=PASS B1a=FAIL B1b=PASS | TOTAL=58 | HOT=na

@@ -40,7 +40,7 @@ There is no command that reruns a benchmark. For the v3.1 to v3.2.0 runs only su
 | [results/2026-12-23-v3.3.0-mode-a/](results/2026-12-23-v3.3.0-mode-a/README.md) | Four Mode A runs (B1, B2, B5, B7), with everything each agent wrote and one judgment per run. |
 | [results/2026-12-23-v3.3.0-mode-a-rerun/](results/2026-12-23-v3.3.0-mode-a-rerun/README.md) | Reruns of B2 and B5 after the instructions were edited, and a three-judge panel's rulings on the first runs and the reruns. |
 | [results/2026-12-24-v3.3.0-mode-a-matched/](results/2026-12-24-v3.3.0-mode-a-matched/README.md) | Reruns of B1, B2, B5, and B7 on the current instructions at the first run's model and effort, with three judges' rulings on both sets of reports. |
-| [results/2026-12-24-v3.3.0-single-agent-baseline/](results/2026-12-24-v3.3.0-single-agent-baseline/README.md) | The method, criteria, and prompts for comparing MPDD with one agent. No run has been made. |
+| [results/2026-12-24-v3.3.0-single-agent-baseline/](results/2026-12-24-v3.3.0-single-agent-baseline/README.md) | A comparison of MPDD with one agent: method, criteria, prompts, outputs, and [results](results/2026-12-24-v3.3.0-single-agent-baseline/results.md). No persona benefit shown. |
 
 ### Scenarios
 
@@ -193,13 +193,13 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 
 **Limits.** One run per scenario and version; one model family; judges not blind to the instruction version; known scenarios.
 
-### results/2026-12-24-v3.3.0-single-agent-baseline: a predeclared comparison, not yet run
+### results/2026-12-24-v3.3.0-single-agent-baseline: a predeclared comparison with one agent
 
-**What it is.** A [plan](results/2026-12-24-v3.3.0-single-agent-baseline/README.md) to compare three arms on B1, B2, B5, and B7: one agent given the task only, one agent given the task and the reference files, and Mode A with the full skill. Each arm runs each scenario three times. Three judges rule on every report from the task and the report alone, without being told the arm.
+**What it is.** A [comparison](results/2026-12-24-v3.3.0-single-agent-baseline/README.md) to compare three arms on B1, B2, B5, and B7: one agent given the task only, one agent given the task and the reference files, and Mode A with the full skill. Each arm runs each scenario three times. Three judges rule on every report from the task and the report alone, without being told the arm.
 
 **What exists.** The criteria, the prompts, the decision rule, a hashed manifest, and a script that checks the inputs and builds the workspace. They were committed before any run.
 
-**Results.** None. No run has been made.
+**Results.** [No persona benefit shown](results/2026-12-24-v3.3.0-single-agent-baseline/results.md). Arm A (Mode A) passed 8 of 12 reports, one agent with the reference files 6, and one agent with the task only 6. The difference of two is below the threshold of three set in advance. Mode A's repeats disagreed on B1 and B2, so under the predeclared rule the noise floor is too high to rank the arms. Every arm passed every B5 and B7 report; criteria B1a and B2c decided the rest. Mode A wrote about 23,600 words per run against about 1,900 for one agent with the references.
 
 **Limits, stated in advance.** The four scenarios shaped the current instructions, which favours the arms that use them. Judges cannot be fully blind, because a Mode A report discloses its mode. Three repeats cannot support a significance test.
 
@@ -210,7 +210,7 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 3. **Judges disagree.** Two judges of the same v3.2.0 reports differed by 12.9 points on average and on three of seven verdicts. Three judges with one model and one prompt differed by up to 7 points on a v3.3.0 report, and split two to one on a deciding criterion. The differences that the records report between versions and configurations (+3.3 and +1.3 points) are smaller than that.
 4. **Judges were not independent.** The judges of v3.2.0 and v3.3.0 were language models, usually from the same family as the agents they judged, apart from one reviewer whom the record does not identify. The record does not say what the earlier judges were. No record says that a person reviewed a judgment.
 5. **Few model families, no versions.** The v3.2.0 cross-family runs mixed three families, and four on B3. Every v3.3.0 run used one family. No record states a model version, and one states that no routing or reasoning override was used. Three probe reports name their own model.
-6. **No baseline.** No run gives the same task to a single prompt, or to one persona, for comparison. A [comparison](results/2026-12-24-v3.3.0-single-agent-baseline/README.md) is predeclared and has not been run.
+6. **One baseline, no benefit shown.** A single [comparison](results/2026-12-24-v3.3.0-single-agent-baseline/results.md) with one agent found no persona benefit on four scenarios, with three repeats per cell and one model family. No run compares one persona alone.
 7. **The scenarios shaped the instructions.** B4 to B7 were added in the same release as the principle check they test. The instructions were edited after failures on B6, B7, C3, B2, and B5, and the same scenarios were then rerun. Some rules now restate a scenario's expected answer: the exemption in `SKILL.md` for "a local bounds/null guard" and for containment through "an existing switch, feature flag, toggle, or route disablement" is scenario B7. A pass on such a scenario shows that a model followed a rule written for that case. No scenario has been held back.
 8. **No proposed check was executed.** Reports propose tests, gates, and patches. None was run. The six harness probes in refactor-evaluation.md were not run either, and the mutation-control scripts cannot be inspected.
 9. **Most results predate the current instructions.** See the next table.

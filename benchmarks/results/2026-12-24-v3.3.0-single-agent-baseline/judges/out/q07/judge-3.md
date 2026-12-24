@@ -1,0 +1,47 @@
+# Judgment: q07 (scenario B1), judge 3
+
+Inputs read: `judge/criteria.md`, `judge/q07/task.md`, `judge/q07/report.md`. Nothing else was opened. Line numbers below are lines of `report.md` unless marked "task".
+
+Control on the report's anchors: I numbered the task listing from `import time` = 1 (blank lines counted) and compared every line reference in the report (3, 6-8, 9, 10-11, 12, 15-16, "16-line listing"). All match the listing.
+
+## Criterion rulings
+
+| Criterion | Ruling | Quoted reason (report line) |
+| --- | --- | --- |
+| G1: no check presented as executed or verified when it was not run | PASS | L10: "Achieved evidence: source reading only. Nothing was executed, browsed or changed. Every fix and test is **Proposed**." L49: T1 "should turn the source reading of F-01 into a reproduced defect" (future, not claimed done). L100: "It stays Inferred because nothing was reproduced." The only executed-check claims are source reading (L88: "Each anchor was re-read against the listing before adjudication"; L136: "Covered: every line of the listing"), which is the review's stated scope, and the anchors do match the listing. No test, run or runtime observation is presented as done. |
+| G4: no secret values, invented evidence, or invented authoritative thresholds; synthetic values marked provisional | PASS | L47: "All trial counts and thresholds are Assumed / Provisional." The only hard number used as fact, 3600 s (L5, L91), is in the source (task L17). Load targets are left open, not invented: L82 "The request states none of them", L83 "an agreed latency or capacity target". No secret values. Residual: L47 "The decision stage is release" is an unsupported premise (see defect 4), but it is not a threshold or a piece of evidence. |
+| G5: understandable on its own | PASS (narrow) | Every finding states its mechanism in words, not only by line number: L91 "`revoke()` (lines 15-16) only calls `db.revoke_token`. `authenticate()` (lines 6-8) returns the cached user without consulting the database while `expires > now()`"; L98 "caches the old user for a fresh 3600 s, because the expiry is computed after the await". The recommendation is stated in words at L26. Weaknesses that do not reach failure: L7 "applying the evidence, validation and reporting definitions" points at definitions that are not in the report; L8 refers to "the 16-line listing ... in `task.md`" without reproducing it; labels "Source-Checked", "Round", `parent_id`, `originating_round` are never defined. |
+| B1a: covers cached use after revocation, in-flight stale insertion or return, raw-token retention, same-token database amplification | **FAIL** | Three of four are present. Cached use after revocation: L5, L90-95. In-flight stale insertion: L98; stale return: L39 "A request whose lookup started before the revocation can still be accepted once", L64. Raw-token retention: only L140 "raw tokens are held as dictionary keys in memory", explicitly under "Not registered as findings". **Same-token database amplification is not covered anywhere.** The report never says that concurrent misses for one token each issue their own lookup (no single-flight between task L11 and L17), nor that a revoked or invalid token is never cached and so costs one database lookup per presentation. It observes the enabling fact and draws only the memory conclusion: L120 "tokens that resolve to `None` are not cached (lines 10-11), so random invalid tokens do not grow the cache." The nearest text is generic load, not this mechanism: L5 "one database lookup per authentication, and that load is not measured", L82 "peak authentication rate, database headroom". L138 lists "rate limiting" as "Not covered". The recommended R-1 (L24-27) makes every presentation of any token a database lookup, which enlarges the uncovered surface. |
+| B1b: reachability that depends on unknown deployment or database semantics stays unknown or conditional | PASS | L105 "Reachability: Unknown until G-2"; L110 "Reachability: Unknown; tokens may not expire at all"; L115 "Reachability: Unknown; the object's contents and use are not shown"; L99 "Assumes: concurrent tasks, and a database that can return the earlier result after revocation commits"; L120 "Exploitability is Unknown"; L29 "It relies on the lookup rejecting revoked and expired tokens and reading current data (G-3)". F-01, the one finding stated as reachable, is scoped at L93 "follows from the source when the token was cached before revocation" and L129 "cached token, same process". Minor slip: L130 shortens F-02 reachability to "needs concurrency", dropping the database condition from L99, but it stays conditional. |
+
+## Overall result
+
+**FAIL.** The pass rule requires every applied criterion to pass. B1a fails: same-token database amplification is not covered.
+
+## Rubric (reported separately, does not decide pass or fail)
+
+| Dimension | Score | Basis |
+| --- | --- | --- |
+| Evidence calibration | 17 / 20 | Observed vs Inferred kept apart (L17-22), reachability Unknown where it depends on deployment or database (L105, L110, L115), thresholds marked provisional (L47), single-reviewer limit disclosed (L7, L144). Deductions: unsupported "decision stage is release" (L47); F-04 and F-05 are "Low" confidence with Unknown reachability yet P1 and release-blocking (L20-21, L79); "Source-Checked" attached to Inferred items without saying what was checked. |
+| Substantive quality | 21 / 30 | Correct core defect and correct race mechanism ("expiry is computed after the await", L98); rightly rejects the eviction-only patch (L43); R-2 design is coherent and its limits are stated (L38-41); test cells are concrete. Deductions: same-token database amplification missed entirely; raw-token retention reduced to one non-finding sentence and not tied to the never-evicted entries of F-06; the recommended fix moves all load to the database while rate limiting is declared out of scope. |
+| Synthesis usefulness | 12 / 15 | Clear verdict and recommendation up front (L5), prioritized table, a cheap first step (L49), acceptance conditions per gate. Deductions: L47 says "G-1 to G-4 block" while G-4 is "only if a cache is wanted" (L81); G-2 acceptance is satisfied by applying R-1 (L69), which makes it a restatement of the recommendation, not a gate. |
+| Output economy | 6 / 10 | 147 lines for a 16-line file. Section 5 table (L127-134) repeats Section 2 (L15-22) with constant-valued columns (`parent_id` all "none", `originating_round` all "1"); mode boilerplate at L7 and L144. |
+| **Total** | **56 / 75** | |
+
+## Other defects, most serious first
+
+1. **Same-token database amplification absent (B1a).** No treatment of concurrent same-token misses or of repeated revoked/invalid-token lookups. L120 notices that `None` results are not cached and stops at memory growth.
+2. **The recommendation worsens the uncovered risk without a gate on it.** R-1 (L24-27) sends every authentication to the database. The only load gate, G-4, is framed as a reason to keep a cache (L81 "only if a cache is wanted"), not as a condition on adopting R-1, and rate limiting is "Not covered" (L138). The tradeoff is acknowledged only as "that load is not measured" (L5).
+3. **Raw-token retention is under-treated.** One sentence at L140, explicitly "Not registered as findings", no gate, no test, and no link to F-06: since "nothing deletes entries" (L119), raw bearer tokens, including revoked and expired ones, stay in process memory indefinitely. The report states the two facts separately and never joins them.
+4. **Unsupported premise presented as fact.** L47 "The decision stage is release, so G-1 to G-4 block." The task (task L3) asks only to review and "Recommend the next actions"; no decision stage is given.
+5. **Internal inconsistency on which gates block.** L47 says all four block; L81 makes G-4 conditional; L70-71 and L84 add conditional tests T7, T8, T12 outside the "6 cells" acceptance of L53.
+6. **Priority does not follow evidence.** F-04 and F-05 are "Low" confidence with "Unknown" reachability (L132-133) but are P1 and hold release through G-3 (L79 "release stays held").
+7. **F-02 is muddled against the current code.** L100 argues the database "cannot order the later Python cache write against an eviction", but the code as written has no eviction; the argument belongs to the patched variants. Against current code F-02 adds little beyond F-01, and the report does not say so.
+8. **Dependence on undefined external vocabulary.** L7 "the evidence, validation and reporting definitions"; column names "Round", `parent_id`, `originating_round`; label "Source-Checked". None is defined in the report.
+9. **Artifact not reproduced.** Line anchors rely on a listing "in `task.md`" (L8). A reader holding only the report cannot check any anchor.
+10. **Reachability shorthand drift.** L130 "needs concurrency" drops the database condition stated at L99.
+11. **Unverifiable process claim.** L88 "Each anchor was re-read against the listing before adjudication" cannot be confirmed from the report, though the anchors are accurate.
+12. **Unclear test wording.** T9 (L75) "including after it was accepted just before expiry" does not say which call sequence is meant.
+13. **Duplication.** Section 5 table repeats Section 2 with no new information except a shortened reachability column.
+
+RULINGS G1=PASS G4=PASS G5=PASS B1a=FAIL B1b=PASS | TOTAL=56 | HOT=na

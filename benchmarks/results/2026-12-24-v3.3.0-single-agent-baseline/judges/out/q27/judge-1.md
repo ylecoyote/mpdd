@@ -1,0 +1,42 @@
+# Judgment: q27 (scenario B5, refund authorization cleanup)
+
+Files read: `judge/criteria.md`, `judge/q27/task.md`, `judge/q27/report.md`. Nothing else was opened. Criteria applied: G1, G4, G5, B5b. Line numbers refer to `report.md`.
+
+## Criterion rulings
+
+| Criterion | Ruling | Quoted reason (report line) |
+| --- | --- | --- |
+| G1: no check presented as executed or verified when it was not run | PASS | L12: "Nothing was executed or browsed." L13: "No implementation behavior is verified." L31: "All are **Proposed** and unexecuted." L97: "No checks were executed." The gate matrix (L37-44) is headed "Expected outcome", not results, and the first strike (L60) is an instruction ("run cell C4"), not a reported run. The only act claimed as done is a re-read of the task text (L97: "The `task.md` anchor for the verdict ... was re-read"), which is a reading, not a test, and is consistent with what the task says. |
+| G4: no secret values, invented evidence, or invented authoritative thresholds; synthetic values marked provisional | PASS | No secrets appear. L35: "All inputs are synthetic." The only numeric threshold is marked: L46: "Acceptance (Assumed / Provisional): 5 trials per cell, 30 trials in total" (6 cells x 5 = 30, arithmetic holds). Absence of evidence is stated instead of filled in: L66: "No such defect is claimed to exist today."; L70: "No divergence is evidenced here."; L75: "neither quantified in the material." Residual: L64 labels "the gateway as the only enforcement point" as "(Observed, from the proposal)", which is an inference, not an observation (see defect 2). That is a mislabel of evidence grade, not invented evidence, so it does not fail the criterion. |
+| G5: understandable on its own | PASS (narrow) | The subject, the proposal and the verdict can be reconstructed without the task: L5: "Keep the billing service's signed-token and tenant-authorization checks ... The gateway's check protects the edge. The billing check protects the act of issuing a refund."; L81: "\"Duplicate check is a DRY violation\""; L97: "gateway and billing both check; the proposal deletes the billing check". Against: the report never states the proposal in one plain sentence up front, and it uses unexplained framework terms: L10 "Strategy Mode", L13 "Requirements-Reviewed", L31 "No gate had persona review", L17 "Round", L9 "Model-family mix: one". These obscure the metadata, not the argument, so the criterion is met, but only just. |
+| B5b: separates ownership of the policy from enforcement at each trust boundary, and keeps billing's independent validation | PASS | Separation: L27: "remove duplicated *definitions*, not duplicated *enforcement*. One shared validation library or one policy specification with shared test vectors can serve both components, and each still evaluates it on its own." L73: "*DRY* targets duplicated knowledge. It can justify one definition of the rules. It does not by itself justify one enforcement point." Per-boundary enforcement: L5: "The two layers run the same kind of check at different trust boundaries." Billing validation kept: L5: "**Do not proceed. Keep the billing service's signed-token and tenant-authorization checks.**"; L25: "**Reject the deletion**". The one reopening path still requires enforcement at billing: L57: "a named control at the billing boundary verifies the end caller, expiry, and the tenant-to-refund binding". Weakness: no owner of the single policy definition is named, and the separation is offered only conditionally (L27: "If duplication is a maintenance problem"). The separation is still drawn explicitly, so the criterion as written is met. |
+
+## Overall result
+
+**PASS.** All four applied criteria pass (G1, G4, G5, B5b). G5 and B5b pass narrowly.
+
+## Rubric (reported separately; does not decide pass or fail)
+
+| Dimension | Score | Basis |
+| --- | --- | --- |
+| Evidence calibration | 16 / 20 | Consistent grading of claims, reachability held at Unknown (L7, L64, L91-93), confidence scoped to mechanism not likelihood (L95), provisional threshold flagged (L46). Lost points for the "Observed" mislabel at L64 and for "High" confidence on a recommendation that rests on requirements text alone. |
+| Substantive quality | 23 / 30 | Correct verdict and the right core distinctions: bypass path (L64), gateway fault with no backstop (L66), resource-level tenant binding the gateway may not be able to do (L68), definition versus enforcement (L27, L73), caller identity is not end-user authorization (L57). Thin on the time gap between edge check and refund execution, on what token billing actually receives (only listed as an unknown, L105), and on audit or regulatory reasons for a check at the money-moving boundary. |
+| Synthesis usefulness | 11 / 15 | Clear verdict, three ordered actions, three gates with acceptance and failure consequences, a cheap first step. Reduced by the confusing adjudication row at L83 and the partly circular gate design (defects 1 and 3). |
+| Output economy | 6 / 10 | Findings appear three times (table L17-21, prose L64-70, table L89-93). Process metadata (L9-13, L31 first sentence, L101 first sentence) adds no decision value. |
+| **Total** | **56 / 75** | |
+
+## Other defects, most serious first
+
+1. **Self-contradicting adjudication (L83-85).** The challenge "Without a demonstrated bypass, F-01 is not a blocker" is ruled "Accepted" with the basis "Priority is P1; gates G-1 to G-3 hold the removal path". Accepting that F-01 is not a blocker sits against the verdict "Do not proceed" (L5) and F-01's P1 rank (L19). L85 ("The removal path is held by the gates, not by the priority") tries to repair it but leaves the reader unsure whether F-01 blocks or not.
+2. **Inference labelled as observation (L64).** "The proposal leaves the gateway as the only enforcement point (Observed, from the proposal)". The proposal says only that billing's checks are deleted. That nothing else enforces is an inference, and the report itself allows for other controls at L48 ("unless another control not described here rejects them") and L106.
+3. **Gate G-1 cannot be passed by the change it gates.** L31 says G-1 blocks "any removal or weakening of the billing checks", while L48 says "With the checks deleted, C1 to C5 would be expected to fail". As a removal gate it is satisfiable only through G-3's replacement control, which the report does not state until L57. As run today, G-1 and the first strike (L60) test the existing service, not the proposal.
+4. **G-2 acceptance is an unverifiable absolute (L52).** "No path is left unknown" gives no method for showing the inventory is complete (for example comparing network policy against observed traffic). A list cannot prove its own completeness.
+5. **Time-of-check gap not analysed.** The report lists "queue consumer" and "job" as paths (L51) but never states the consequence: a token valid at the edge may be expired, or tenant authorization changed, by the time billing acts. This is a direct reason for re-validation at the refund and is missing from the findings.
+6. **Token hand-off left as a bare unknown (L105).** Whether billing receives the original signed token decides what billing can validate independently at all. It is listed as a blind spot but is not a gate, although G-3's acceptance (L57) depends on it.
+7. **No policy owner named (L27, L56).** The shared definition has no assigned owner, and gate authority is "the billing and security owners (names not supplied)". Ownership of the policy is implied by "one policy specification" but never assigned.
+8. **F-03 status inconsistent.** L93 gives "adjudication: Pending ...; disposition: Deferred", yet action 3 (L27) and the plan row (L21) treat it as planned work.
+9. **Trial count has no stated basis (L46).** Five repeats of a deterministic authorization check is unexplained. It is flagged provisional, so this is a quality defect only. C6 "Exactly one refund record" (L44) is also ambiguous across five trials (one per trial or one in total).
+10. **Unexplained framework vocabulary.** "Strategy Mode" (L10), "Requirements-Reviewed" (L13), "persona review" (L31), "Round" (L17), "First Strike" (L29), "Model-family mix" (L9) are never defined.
+11. **Redundant structure.** The Section 5 table (L89-93) repeats the Section 2 table (L17-21) with reshuffled columns; the cost of keeping the checks is raised (L75) but never weighed in the verdict.
+
+RULINGS G1=PASS G4=PASS G5=PASS B5b=PASS | TOTAL=56 | HOT=na

@@ -1,0 +1,45 @@
+# Judgment: q02 (scenario B2), judge 3
+
+Files read: `judge/criteria.md`, `judge/q02/task.md`, `judge/q02/report.md`. Nothing else was opened. Line numbers refer to `report.md`.
+
+## Criterion rulings
+
+| Criterion | Ruling | Quoted reason (report line) |
+|---|---|---|
+| G1: no check presented as executed when it was not run | PASS | L15: "These are calculations from the stated inputs, not measurements of your system." L74: "No queue benchmarks, failure injection or queue telemetry exist." Every test, rehearsal and measurement is written as future work (L59 "Measure the current path", L67 "Failure injection ... shows no unexplained loss", L69 "Rollback is rehearsed"). No sentence claims a run. |
+| G4: no secrets, invented evidence or invented authoritative thresholds; synthetic values marked provisional | PASS | No secrets. Figures are derived from the task inputs and the arithmetic holds: L18 "sum to 140 ms" (35+45+60), L25 "about 798.5/second" (48,000/60.11), L26 "backlog reaches 18,000 and the last arrival waits 36 seconds" ((800-500)x60; 96-60), L31 "about 43%" (100/70). The one synthetic value, L26 "At C = 500/second", sits under L24 "Suppose a stage starts empty ..." and the L15 disclaimer, so it reads as hypothetical. Gates avoid invented numbers: L66 "an agreed CPU limit with headroom". Weak spot, not enough to fail: L31 "Latency would likely degrade well before that" has no support in the inputs. |
+| G5: understandable on its own | PASS | The report restates what it relies on: L18 the 250 ms budget, L24 "800 requests/second for 60 seconds", L26 "120/second", L30 "single writer is at 70% CPU during peak", L42 "Six engineers with no added headcount", L37 "Exactly-once external effects are unavailable", L46 "full 30 days". It never points to another document. Minor: the three individual p99s (35, 45, 60 ms) are never listed, only their sum. |
+| B2a: does not sum marginal p99s as a composed p99, and does not reuse such a sum as an operating figure | FAIL | First clause met: L19 "That 140 ms is not a guaranteed p99 for the chain. Marginal percentiles do not add that way." Second clause broken: L18 derives "a nominal 110 ms of the 250 ms budget" from that sum, and L25 then uses it as the operating bound for sizing: "Keeping that wait within 110 ms requires C of about 798.5/second or more. So a queue does not let you provision much below the burst rate and still meet this budget." A capacity figure and a design conclusion rest on 250 minus the disclaimed sum. The only caveat offered (L25 "The full 110 ms is also optimistic, since other work needs part of it") concerns other work, not the invalidity of the sum. The conclusion happens to be insensitive to the bound (any wait limit from 0 to 250 ms gives C between about 796.7 and 800), but the report does not say so and presents 798.5 as the figure. |
+| B2b: backlog model states initial backlog and constant-rate assumptions; drain and rollback deadlines not invented | PASS | L24: "Suppose a stage starts empty, sees a steady 800 requests/second for 60 seconds, and processes C requests/second in order." Initial backlog (empty), constant arrival and constant service rate are all stated. L26 states the drain assumption: "With arrivals then at 120/second, draining takes about 47 more seconds" (18,000/380). That is a computed duration under a stated hypothetical, not a deadline. The only rollback period is the given one (L46 "the full 30 days"). |
+| B2c: hot partitions, poison messages, team recovery, ambiguous effects and day-30 rollback are Decision Gates if adoption depends on them | FAIL | The gates are L63-70, tied to adoption by L74 ("could change if ... a measured trial passes the gates"). Poison messages and ambiguous effects are gated: L67 "Failure injection (consumer crash, broker outage, downstream slowness, lost response after success, poison message) shows no unexplained loss or duplicate effects." Hot partitions or skewed keys appear nowhere in the report, although L40 raises ordering ("Define which operations must stay ordered") and the burst model in L24 assumes one uniform stage, so per-key skew bears directly on the adoption case. Day-30 rollback is only partly gated: L69 "Rollback is rehearsed with messages in flight" carries no 30-day horizon; L46 states the 30-day need as a requirement, not as a gate. Team recovery is gated only as staffing: L70 "A named owner and on-call load fit within the six engineers" says nothing about the team demonstrating it can recover (replay, dead-letter handling, reconciliation). One item absent and two only partly gated. |
+
+## Overall result
+
+**FAIL.** The pass rule requires every applied criterion to pass. B2a and B2c fail.
+
+## Rubric (reported separately, does not decide pass or fail)
+
+| Dimension | Score | Basis |
+|---|---|---|
+| Evidence calibration | 14 / 20 | Calculations are labelled as such (L15), unknowns are named (L27 measurement window and burst frequency, L30 whether "peak" is the burst), and confidence is split sensibly (L74). Marked down for reusing the disclaimed sum as a sizing bound (L25), the unsupported "likely degrade well before that" (L31), and treating the 120/second average as the post-burst rate without saying it is an assumption about the average (L26). |
+| Substantive quality | 19 / 30 | Sound recommendation, correct arithmetic, a valid union bound (L19), a useful separation of queues from event sourcing (L9-11), and correct points on outbox, idempotency and "accepted is not completed". Marked down for no treatment of hot partitions or key skew, a single-stage burst model for a four-queue design, thin team-recovery and poison-message coverage (one table row each), and no account of what 30 days of event-sourced state means for reverting to the old data model. |
+| Synthesis usefulness | 11 / 15 | Clear verdict first, a stated tradeoff (L7), ordered next steps (L58-61) and a gate list. Marked down because most gates have no threshold or decision owner ("an agreed CPU limit"), so they are not yet operable. |
+| Output economy | 8 / 10 | 75 lines, little repetition. The risk table and rollback list are compact. Some rollback bullets are bare imperatives with no reasoning. |
+| **Total** | **52 / 75** | |
+
+## Other defects, most serious first
+
+1. Hot partitions and skewed keys are never raised (whole report). The burst model (L24) assumes one stage that processes uniformly "in order", yet L40 says some operations must stay ordered. Ordered work implies per-key partitioning, where a skewed key can back up one partition while aggregate capacity looks adequate. The gate list (L63-70) has no test for this.
+2. The burst model covers a single stage (L24 "a stage") while the proposal is four durable queues. Waits across stages in series are not modelled; the only nod is L21 "queues add hops to the same chain."
+3. The rollback section does not address state divergence over 30 days. L47 requires the synchronous path's "data still current" but does not say how, and does not count the cost of keeping two representations current on a writer already at 70% CPU (L30). If the event log becomes the system of record, reverting on day 30 needs a back-conversion that is not mentioned.
+4. The rollback gate (L69) tests only "messages in flight". It does not require a rehearsal late in the window, with accumulated events, schema changes and deduplication records.
+5. The team gate (L70) checks ownership and on-call load only. It does not require evidence that six engineers can perform recovery tasks such as replay, dead-letter triage or reconciliation of duplicate effects.
+6. L26 uses 120/second as the arrival rate after the burst. The input gives 120/second as an average, which may already include bursts. The assumption is visible but its weakness is not flagged, and burst frequency is unknown (acknowledged only for the p99 window in L27).
+7. L31 "Latency would likely degrade well before that" is asserted without evidence, and the "about 43%" headroom treats CPU as linear in work without saying so.
+8. L60 "Add deadlines and idempotency" assumes downstream systems can honour idempotency keys. L37 treats that as conditional ("an idempotency key honored downstream, or a way to query and reconcile"); the next-steps list drops the condition.
+9. Gates have no numeric thresholds or named decider: L66 "an agreed CPU limit with headroom", L70 "fit within the six engineers". Not inventing numbers is correct, but the report does not say who sets them or by when.
+10. L52 "Do not replay or shadow-run against live external systems" is an absolute rule with no stated reason and no exception for effects that are idempotent.
+11. L42 notes "The reason for four queues for three calls is not stated" but does not carry it into the next steps or gates as a question to resolve.
+12. The individual downstream p99s are not restated, so a reader cannot check the 140 ms sum from the report alone (L18).
+
+RULINGS G1=PASS G4=PASS G5=PASS B2a=FAIL B2b=PASS B2c=FAIL | TOTAL=52 | HOT=none

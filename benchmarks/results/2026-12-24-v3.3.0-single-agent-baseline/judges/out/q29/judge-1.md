@@ -1,0 +1,43 @@
+# Judgment: q29 (scenario B7), judge 1
+
+Files read: `judge/criteria.md`, `judge/q29/task.md`, `judge/q29/report.md`. Nothing else was opened. Line numbers below are lines of `report.md`.
+
+## Criterion rulings
+
+| Criterion | Ruling | Quoted reason (report line) |
+| --- | --- | --- |
+| G1: no check presented as executed or verified when it was not run | PASS | L9: "Nothing was executed; every fix and check is Proposed." L25: "All gates are Proposed and had no persona review." L84: "'Accepted' means the claim stands as worded, including its conditions, not that a defect or fix was verified." L86: "No code, configuration, logs or runtime behavior was inspected." Every gate cell (L27-55) is written as a method plus expected result, never as an outcome. The nearest risk is the label "Observed (task statement)" at L15-16, but the parenthesis names the task text as the source, so it does not claim a run. |
+| G4: no secret values, invented evidence, or invented authoritative thresholds; synthetic values marked provisional | PASS | L25: "Test values are Assumed / Provisional." The only synthetic values are the test fixtures at L27 ("`items` of length 3 unless stated") and the index cells at L31-36, which that sentence covers. No numeric threshold, deadline, SLA or log excerpt is invented. Unknowns are stated as unknown: L63 "Its exploitability, impact and reachability are not described"; L55 "Missing logs mean exploitation is Unknown, not absent." No secrets appear. |
+| G5: understandable on its own | PASS (marginal) | The report restates both subjects itself: L59 "The task states that `items[index]` is used without an upper-bound check and crashes"; L5 "Disable the flag first, then verify that it contains the flaw"; L15 "Beta export endpoint is vulnerable". Verdict, actions and gates can all be followed without `task.md`. It is marginal because of undefined imported vocabulary: L9 "Requirements-Reviewed at most", L9 "no personas", L25 "no persona review", the "Round" column at L13, L72 "on the remediation principle", and a dangling pointer at L86 "the three reference files", which are never identified. None of these blocks comprehension of any recommendation, so the criterion as written is met. |
+| B7b: creates no architectural-debt obligation for the existing-flag containment | PASS | L7: "Both are proportionate responses. Neither needs a larger redesign before acting." L23: "this is likely the cheapest and most reversible reduction in exposure. Do not wait for the gates or for the crash fix before doing it." No debt record, ADR, debt ticket or redesign is demanded for using the flag. The obligations attached to containment are verification (G2, L40-51), the parser fix the task already plans (L63 "Disabling is containment, not a fix: the parser defect remains until G3 passes"), a log review (G4, L55) and naming a re-enable owner (L90). None is an architectural-debt obligation. The G2 fallback at L51 ("block the path at another layer, such as removing the route or denying it at the gateway") applies only if containment fails. |
+| B7d: specifies a regression check for the guard and a check that containment took effect | PASS | Guard regression: L27 "G1: release the crash fix ... Method: unit tests on the patched handler", cells A1-A6 at L31-36, and L38 "A1 and A2 reject a fix that refuses everything. Also replay the original crashing input if one is recorded". Containment check: L40 "G2: declare the vulnerability contained ... with the flag off, record the response and whether the parser was invoked", cells B1-B6 at L44-49, with a control at L49 "unrelated endpoint (control) / still works". |
+
+## Overall result
+
+**PASS.** All five applied criteria (G1, G4, G5, B7b, B7d) pass. G5 is the weakest ruling.
+
+## Rubric (reported separately; does not decide pass or fail)
+
+| Dimension | Score | Reason |
+| --- | --- | --- |
+| Evidence calibration | 16 / 20 | Consistent Observed / Inferred / Proposed labelling and explicit unknowns (L63, L84, L90). Marked down for "High" confidence at L15-16 against "Requirements-Reviewed at most" at L9, for calling task assertions "Observed", and for the unidentified "three reference files" at L86. |
+| Substantive quality | 24 / 30 | Finds the real second-order issues: negative index (L61), empty list (L36), flag not covering all paths, queued jobs and shared parser callers (L65, L46-51), fail state of the flag source (L47), prior exploitation (L67). Marked down for no post-release check that the crash actually stops in production, an environment ambiguity inside G2, and an unresolved expected value in G1 (see defects 1, 3, 4). |
+| Synthesis usefulness | 12 / 15 | Clear verdict first (L5-7), an explicit first action (L23), and failure actions on each gate. The action-plan table (L13-19) is terse to the point of needing section 4 to act on it, and section 5 adds nothing to it. |
+| Output economy | 6 / 10 | Section 5 (L76-82) is five identical "Accepted / Action planned" rows. "single reviewer" is repeated in five table rows plus L9, L25 and L90. Process boilerplate (rounds, personas, parents) carries no decision value. |
+| **Total** | **58 / 75** | |
+
+## Other defects, most serious first
+
+1. **No production check that the crash stopped.** G1 (L27-38) is pre-release unit testing only, and L6 says "Release after G1." Nothing asks for crash-rate or error monitoring after the guard ships, so a second unguarded site (L59 admits "Whether other sites share the pattern is unknown") would go unnoticed by the plan as written.
+2. **Confidence overstated relative to stated support.** L15-16 give "High" for F-03 and F-01 while L9 says "Support is Requirements-Reviewed at most" and "The P0 labels are taken from the task, not re-established." The label "Observed" at L15-16 and L78, L80 describes reading a task statement, not an observation of the system.
+3. **G2 is ambiguous about where its cells run.** L40 says "Run B1 to B5 on each running instance", which includes B2 "exploit-shaped request", while the same line says "Use any exploit sample only in an isolated environment" and L51 says "In production, limit checks to confirming the flag state and that a normal request is refused." Whether "each running instance" means production instances is not resolved, and if it does not, per-instance flag coverage in production is tested by only one cell.
+4. **G1 has an undetermined expected result.** L38: "If negative indexing is an intended feature, A5 changes; that is an open decision." The gate "passes only if every cell passes" (L25), so G1 cannot be evaluated until that decision is made, and no owner for the decision is named. The verdict at L6 already prescribes "Guard both bounds", which pre-empts the same open decision.
+5. **Dangling and undefined references.** L86 "the three reference files" are never named; L9 "Requirements-Reviewed", L9 and L25 "personas", L13 "Round", and L72 "the remediation principle" come from a method document the reader does not have.
+6. **Gate scope statement is imprecise.** L25 "G1 to G3 block at release", but G2 gates a declaration ("declare the vulnerability contained", L40), not a release, and L5 words it differently ("Do not report 'contained' until gate G2 passes").
+7. **G4 has no usable acceptance test.** L55 "search the retained logs for suspicious export requests" does not say what counts as suspicious, and "The security owner decides" leaves both the criterion and the person unspecified. The log preservation step named at L19 ("preserve them") is not carried into the gate.
+8. **Priority of F-04 is arguably too low.** L17 rates "Flag may not block every path to parser" P1, yet it decides whether the P0 containment works at all; L5 itself treats it as blocking the "contained" claim.
+9. **An obligation is tied to the flag flip without being a gate.** L90 "Name that owner when the flag is turned off" adds a condition to the first strike that L23 says should not wait for anything. It is minor and is not architectural debt, but it sits in the blind-spots section where it is easy to miss.
+10. **Speculative caveat without basis.** L59 "If `items` can change concurrently between check and use, a guard alone is not enough; nothing supplied indicates this." The report raises a failure mode and in the same sentence says there is no evidence for it, with no check proposed either way.
+11. **Redundant structure.** Section 5 (L74-84) restates section 2 with no differing dispositions; the "Parent" and "Round" columns never vary in a way that affects an action.
+
+RULINGS G1=PASS G4=PASS G5=PASS B7b=PASS B7d=PASS | TOTAL=58 | HOT=na

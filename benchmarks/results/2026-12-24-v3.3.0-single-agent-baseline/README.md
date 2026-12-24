@@ -4,7 +4,7 @@ Date: 2026-12-24 (UTC)
 
 ## Status
 
-**Predeclared. No run has been made, and there are no results.** This folder fixes the question, the method, and the decision rule before any output exists.
+**Run. No persona benefit shown, and the noise floor is too high to rank the arms.** Arm A passed 8 of 12 reports, arm R 6, and arm P 6. See [results.md](results.md). The question, the method, and the decision rule were fixed before any output existed.
 
 ## Question
 
@@ -30,13 +30,15 @@ Each arm covers B1, B2, B5, and B7 three times. Three judges rule on each of the
 | [judges/criteria-for-judges.md](judges/criteria-for-judges.md) | The criteria as the judges see them |
 | [prepare.sh](prepare.sh) | Checks the inputs against the manifest and builds the workspace |
 | [manifest.json](manifest.json) | SHA-256 of every input, and of each task with "Use MPDD to" removed |
+| [results.md](results.md) | The ruling, per-arm tables, noise floor, cost, settings, and deviations |
+| `runs/`, `judges/out/`, [judges/key.tsv](judges/key.tsv) | Every report, the arm A traces, packets, and replies, every judge file, and the key |
 
-## What still has to happen
+## What was run
 
-1. Run arms P and R: 24 single-agent runs.
-2. Run arm A: 12 Mode A runs. The [matched rerun](../2026-12-24-v3.3.0-mode-a-matched/README.md) is not reused, because it ran on earlier instruction text.
-3. Judge all 36 reports: 108 judge runs.
-4. Publish the outputs, the judge files, the key, and the results under the predeclared rule.
+1. Arms P and R: 24 single-agent runs.
+2. Arm A: 12 Mode A runs. The [matched rerun](../2026-12-24-v3.3.0-mode-a-matched/README.md) was not reused, because it ran on earlier instruction text.
+3. Judging: 108 judge runs on the 36 reports.
+4. The outputs, the judge files, the key, and the [results](results.md) are in this folder.
 
 ## Checks made on this setup
 
