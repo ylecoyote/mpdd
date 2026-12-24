@@ -1,0 +1,3 @@
+# Count Markdown in GitHub language statistics. This repository is Markdown instructions;
+# without this line the one benchmark script makes GitHub label it JavaScript.
+*.md linguist-detectable
