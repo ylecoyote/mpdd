@@ -43,6 +43,7 @@ That path is an installation example, not a runtime requirement.
 | [benchmarks/fixtures/](benchmarks/fixtures/) | Task inputs separated from evaluation expectations |
 | [Targeted probe record](benchmarks/results/2026-12-11-v3.3.0/README.md) | Frozen input manifests, raw reviews, observed failure, correction, and results |
 | [Mode A record](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md) | B1, B2, B5, and B7 on v3.3.0: criteria, raw runs, and judgments |
+| [Mode A rerun record](benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/README.md) | B2 and B5 after rule changes, judged by a three-judge panel alongside the first-run reports |
 | [Refactor decision record](docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md) | Analysis, alternatives, decisions, and deferred experiments |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 
@@ -65,5 +66,7 @@ In the v3.2.0 cross-family runs, the Gemini judge passed 6 of 7 scenarios (B2 fa
 The v3.3.0 candidate passed package and source-structure checks. Five targeted Mode B probes are preserved in the [probe record](benchmarks/results/2026-12-11-v3.3.0/README.md): initial C1 and C2 passed their stated criteria; initial C3 exposed unnecessary principle boilerplate for neutral fixes; corrected C3 and the C2 positive control passed after an explicit exception clarification. These are individual output observations, not a full-suite regression or independently observed worker-isolation test.
 
 A later [Mode A run](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md) covered B1, B2, B5, and B7 with one model family. B1 and B7 passed; B2 and B5 failed. B2 left hot partitions without a decision gate. B5 failed on where the report placed the principle check, a criterion that conflicts with the reporting instructions.
+
+Four reference rules were then tightened, and B2 and B5 were [rerun](benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/README.md) under a three-judge panel that also re-judged the first-run reports. B5 now passes. B2 still fails: no worker raised hot partitions, and its report grew from 4,780 to 16,739 words, partly because the new rule on "consensus" labels led orchestrators to poll every worker on every finding. This version therefore remains a candidate.
 
 The [refactor evaluation plan](benchmarks/refactor-evaluation.md) describes remaining comparisons and limits. No improvement in token use, latency, or cross-family performance is claimed. Source checks and synthetic prompt probes do not verify a production implementation.

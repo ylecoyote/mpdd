@@ -17,6 +17,7 @@
 - State the v3.2.0 per-judge failures and comparison limits in the README. These instruction edits postdate the targeted probes.
 - Record a single-family Mode A run of B1, B2, B5, and B7 on the current instructions: [two passed and two failed](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md).
 - After those failures, require every potentially blocking finding, including deferred ones, to trace to a gate that tests its mechanism; bar derived requirements based on invalid figures; record the principle assessment before its ruling; and define when a finding can be called consensus.
+- Rerun B2 and B5 on those rules under a predeclared three-judge panel: [B5 passes, and B2 still fails with a report more than three times as long](benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/README.md). The consensus rule needs rework, because it led orchestrators to poll every persona on every finding.
 
 ## v3.2.0
 

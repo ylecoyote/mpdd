@@ -21,6 +21,10 @@ Two of four scenarios passed the [criteria](criteria.md) written before the runs
 
 The judgments also list defects that did not decide a result. One recurs: B2 and B7 mark findings "consensus" where a worker dissented or was not asked about the final wording.
 
+## Later re-judgment
+
+A [rerun record](../2026-12-23-v3.3.0-mode-a-rerun/README.md) had a three-judge panel re-judge this run's B2 and B5 reports. It confirmed both failures. It passed B2 on B2a, three to none with every judge calling it close, so B2c is this run's firm B2 failure.
+
 ## Method
 
 - Instructions: commit `e3b2daa`, with hashes in the [manifest](manifest.json). Task inputs are in [fixtures](../../fixtures) and omit the expected answers.
