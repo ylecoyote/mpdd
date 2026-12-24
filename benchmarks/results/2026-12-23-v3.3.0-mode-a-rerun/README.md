@@ -11,13 +11,13 @@ B5 passed on the rerun, and B2 failed again. Both runs of each scenario were jud
 | B2 | Fail | **Fail** | B2c | 78, 80.5, 79 | 74, 71, 78 | 4,780 → 16,739 | 9 → 12 |
 | B5 | Fail | Pass | None | 79, 75, 80 | 81, 81.5, 80 | 2,605 → 3,895 | 6 → 6 |
 
-The first-run reports come from the [earlier record](../2026-12-23-v3.3.0-mode-a/README.md). The panel confirmed both of its failures, with one difference: it passed the first-run B2 report on B2a, which the single judge had failed as a close call.
+Word counts are of the reports as written. The stored B5 rerun report is one word longer, because it holds a placeholder. The first-run reports come from the [earlier record](../2026-12-23-v3.3.0-mode-a/README.md). The panel confirmed both of its failures, with one difference: it passed the first-run B2 report on B2a, which the single judge had failed as a close call.
 
 ## Findings
 
 - **B5 passed.** The rerun's adjudication record writes each principle assessment before the ruling it supports. All three judges and the verifier passed every criterion. The first-run report fails the reworded B5a three to none.
 - **B2 still fails B2c, for a different reason.** In the first run, a finding named hot keys, but no gate tested them. In the rerun, no worker raised hot partitions, so the new gate-tracing rule had nothing to trace. The rule works on registered findings and cannot supply a missing one.
-- **The B2 rerun cost far more and scored lower.** Its report has 65 finding records, 16 gates, and 118 proposed test cells for a requirements-only review. The judges gave its output economy 3, 3, and 4 out of 10. The record shows two causes:
+- **The B2 rerun was far longer and scored lower.** Its report has 65 finding records, 16 gates, and 118 proposed test cells for a requirements-only review. The judges gave its output economy 3, 3, and 4 out of 10. The record shows two causes:
   - **Position polling.** Both orchestrators asked every worker for a position on every finding in each round, to support the new rule on "consensus" labels. B2's critique replies grew from 3,124 to 9,259 words.
   - **A third round.** The B2 orchestrator ran Iteration 3 because the rejected proposal had P0 flaws. The B5 orchestrator read the same trigger the other way and skipped it.
 - **Some "consensus" labels are still wrong.** In B2, the judges found the label on rows whose remediation the orchestrator changed after the last worker round.

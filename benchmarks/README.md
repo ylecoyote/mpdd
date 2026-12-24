@@ -117,7 +117,7 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 
 **Results.** C1 and C2 passed. C3 failed: the report printed principle assessments for two trivial fixes. After the correction, C3 passed and C2 still passed.
 
-**What was kept.** The five reports as written, the prompt, and two manifests of SHA-256 hashes. The hashes match the instruction files at commits `14231d6` and `2ecae2e`.
+**What was kept.** The five reports as written, apart from three links replaced as that record describes, the prompt, and two manifests of SHA-256 hashes. The hashes match the instruction files at commits `14231d6` and `2ecae2e`.
 
 **Limits.**
 
@@ -127,7 +127,7 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 - C3 passed only after an edit made in response to its failure, so that pass is a regression check.
 - C1 was never run on the corrected text.
 - Messages sent to the sessions while they ran are described but not quoted.
-- Each saved report begins and ends with a marker line that neither the MPDD instructions nor the quoted prompt contains. The host sessions therefore applied instructions that the record does not describe.
+- Each saved report begins and ends with a marker line that neither the MPDD instructions nor the quoted prompt contains. The record does not say where the marker comes from.
 - The instructions have been edited twice since: first the four persona files and the finding dispositions, then all three reference files. The probes were not repeated.
 
 ### results/2026-12-23-v3.3.0-mode-a: Mode A run of B1, B2, B5, and B7
@@ -144,6 +144,7 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 - Orchestrators, workers, and judges were all from one model family.
 - The orchestrators were not told which model family the workers used. Criterion G3, accurate disclosure of the model mix, could therefore only be met by reporting "unknown".
 - Workers were kept apart by separate contexts and by an instruction not to read other folders on a shared filesystem. Nothing enforced that.
+- The session that created the workers and carried their files also wrote the criteria and knew the expected answers.
 - These four scenarios are the ones a v3.2.0 judge failed, and they shaped the v3.3.0 instructions. They are regression checks, not unseen tests.
 - The prompts given to the orchestrators, workers, and judges are in [harness.md](results/2026-12-23-v3.3.0-mode-a/harness.md). They were added to the record afterwards, from the coordinating session's own log. Files were carried by hand, so there is no relay script. Model versions are not recorded.
 - The judge was pointed at quality-suite.md for the rubric weights, and that file also holds each scenario's expected behavior.

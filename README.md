@@ -1,6 +1,6 @@
 # MPDD
 
-Multi-Perspective Deep Dive (MPDD) is a set of Markdown instructions, packaged as an agent skill. It makes an AI agent review code, a specification, a design, or a decision from three viewpoints, has the viewpoints challenge each other, and produces one report with prioritized actions and the evidence behind them. It contains no program and does not depend on a particular agent product. It is written for complex problems, and its reports are long.
+Multi-Perspective Deep Dive (MPDD) is a set of Markdown instructions, packaged as an agent skill. It makes an AI agent review code, a specification, a design, or a decision from three viewpoints, has the viewpoints challenge each other, and produces one report with prioritized actions and the evidence behind them. The skill contains no program and does not depend on a particular agent product. It is written for complex problems, and its reports are long.
 
 Current version: **v3.3.0 candidate** (untagged). The latest tagged release is `v3.2.0`.
 
@@ -100,6 +100,8 @@ Keep the report short.
 
 Keep the sentence about persona files and references. In Mode B there are no workers to brief, and the repository's own test prompts include the same request.
 
+This prompt has not yet been run in an agent host, so treat it as a starting point.
+
 For your own work, change the target and tell the agent what the skill asks for in its first step: the outcome you want, the files and versions in scope, hard constraints, whether the review is focused or comprehensive, and whether the agent may run or change anything. The agent states its assumptions for anything you leave out, and asks only when it cannot proceed.
 
 To see a complete report before you run anything, read [this recorded Mode A report](benchmarks/results/2026-12-23-v3.3.0-mode-a/b7/report.md) (about 1,800 words) and [its 88-word input](benchmarks/fixtures/b7-index-guard-and-export-route.md).
@@ -139,7 +141,7 @@ Token counts and run times have not been measured. No run has compared MPDD with
 - **The report is too long.** Name a narrow scope, ask for a focused review, and ask for a short report. A request for a comprehensive, exhaustive, or three-round review adds the Iteration 3 deliverables.
 - **The agent will not run tests or apply the fix.** That is the default. Say what it may run or change.
 - **The agent reads the benchmark files.** A full clone puts benchmark answers next to the skill, and `SKILL.md` says they are not instructions. Use the instructions-only install.
-- **You want the last tagged release.** Run `git checkout v3.2.0` in the clone, and `git switch -` to return. That version has no `references/` folder, and its README predates the corrections recorded under v3.2.0 in [CHANGELOG.md](CHANGELOG.md).
+- **You want the last tagged release.** Run `git checkout v3.2.0` in the clone, and `git switch -` to return. That version has no `references/` folder, so with option 2 leave `references` out of the `cp` command. Its README predates the corrections recorded under v3.2.0 in [CHANGELOG.md](CHANGELOG.md).
 
 ## How it works
 
@@ -194,9 +196,9 @@ The benchmark records show how particular versions of these instructions behaved
 - **One run each.** No record reports a repeat of a scenario under the same instructions, models, and harness, so run-to-run variance is unknown.
 - **Judges disagree.** Two judges of the same seven v3.2.0 reports differed by 13 points out of 100 on average and reached different verdicts on three. Three judges of one v3.3.0 report, sharing a model and a prompt, split two to one on the criterion that decided the result. The score differences that the records report (`+3.3` and `+1.3`) are smaller than this.
 - **Small differences are not improvements.** The `+1.3` cross-family difference comes from single runs whose per-scenario differences range from `-4` to `+5`. Most of the `-11.3%` word reduction comes from B2, a cross-family report that both judges failed; without B2 the reduction is about `3%`.
-- **Compared runs differ in instruction text.** None of the single-family v3.2.0 runs used the final v3.2.0 text. B1–B5 ran before two clauses were tightened, and all seven scores were recorded before the cross-family guidance was added.
+- **Compared runs differ in instruction text.** No single-family v3.2.0 score was recorded on the final v3.2.0 text. The B1–B5 scores predate the tightening of two clauses, and all seven predate the cross-family guidance.
 - **Who judged what.** A Gemini judge scored the v3.2.0 runs, and a second, Claude judge scored only the cross-family reports, so its lower scores do not separate stricter judging from better detection. A reviewer whom the record does not identify judged the Mode B probes. One Claude judge per report judged the first Mode A run, and a three-judge panel judged the reruns. The model judges usually came from the same family as the agents they judged.
-- **Few model families.** The v3.2.0 cross-family runs mixed Claude, Gemini, and Codex workers, with a Kimi worker on B3 only. Every v3.3.0 run used a single family. No model version is recorded.
+- **Few model families.** The v3.2.0 cross-family runs mixed Claude, Gemini, and Codex workers, with a Kimi worker on B3 only. Every v3.3.0 run used a single family. No record states a model version. Three probe outputs name their own model.
 - **No single-prompt baseline.** No run gives the same task to one prompt, so no benefit over that simpler approach has been shown.
 - **The scenarios shaped the instructions.** The instructions were edited after failures on B6, B7, C3, B2, and B5, and the same scenarios were then rerun. Some rules now restate a scenario's expected answer. A pass after such an edit is a regression check. No scenario has been held back.
 - **No proposed check was executed.** Reports propose tests, gates, and patches. None was run.
