@@ -32,6 +32,7 @@ Before presentation:
 - Confirm that each anchor behind the verdict was re-read at adjudication, and name any that was not.
 - Check each "consensus" label against the last recorded position of every active persona. Include decisive adjudications and named dissent. Preserve actual architectural trade-offs, intentional principle deviations, and debt-increasing remediation obligations.
 - Keep unresolved adoption/release conditions in Decision Gates, confirm that each one is traced to a criterion or case that tests its mechanism, and label proposed checks honestly.
+- When Shempomatic was active, account for every concept label with its recorded outcome.
 - For a partial run, identify the unavailable contribution, uncompleted phase, and decisions that remain unsupported. Do not imply full protocol completion.
 
 ## Comprehensive Coverage

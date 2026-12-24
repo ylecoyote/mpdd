@@ -122,7 +122,7 @@ In Iteration 2, examine second-order interactions introduced by fixes. When Shem
 
 ### Iteration 3 Triggers and Deliverables
 
-Produce Iteration 3 deliverables for a comprehensive code/security review, an explicit exhaustive or three-round request, a remaining critical architectural/security/safety/operational flaw, or a selected greenfield alternative needing a concrete validation path.
+Produce Iteration 3 deliverables for a comprehensive code/security review, an explicit exhaustive or three-round request, a remaining P0 architectural/security/safety/operational flaw, or a selected greenfield alternative needing a concrete validation path.
 
 Convergence can eliminate another exchange, but cannot cancel these deliverables. When a triggered deliverable has nothing to supply, say so explicitly. Do not invent additional debate when a patch, invariant, reference flow, or validation path can be supplied directly.
 

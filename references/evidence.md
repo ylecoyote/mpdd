@@ -42,6 +42,7 @@ Rulings are made on challenges, and status.adjudication records what those rulin
 - Leave the finding Pending, and say so, when it was neither challenged nor re-read.
 
 - Assign each canonical finding the next unused F-01, F-02, and so on. Preserve worker-origin aliases when deduplicating.
+- The orchestrator assigns each finding's priority at registration and may revise it at adjudication, recording the change. A persona may suggest a priority; a suggestion is not a ruling.
 - Keep IDs, their original mechanisms, and provenance immutable. Do not recycle or repurpose them.
 - Preserve the original record and append a concise dated or round-labeled update when evidence, confidence, wording, or disposition changes. The current view may change; history must not disappear.
 - When splitting a finding, introduce submechanism IDs such as F-01a without moving an existing mechanism to a new ID. Keep the original parent's meaning and record the split.
@@ -77,6 +78,8 @@ Before locking issues and before final synthesis, explicitly adjudicate every de
 
 Mark a finding "consensus" only when every active persona supported its final mechanism, priority, and remediation. Otherwise name the dissenting persona and position, or name the persona who was not asked about the changed wording.
 
+Shempomatic concepts are proposals, not findings. Label them C-1, C-2, and so on, and keep them out of the finding registry. Record each concept's selection, rejection, or revision in the adjudication record with its reasons. A risk raised about a concept is a finding and is registered.
+
 Preserve material dissent. Agreement is neither independent corroboration in Mode B nor executed verification in any mode. Carry residual unknowns and decision consequences into the final action plan.
 
 Use priority independently of confidence:
@@ -84,6 +87,8 @@ Use priority independently of confidence:
 - **P0 — Blocker:** an established immediate release, decision, security, safety, or operational blocker requiring first action.
 - **P1 — High leverage:** material risk or improvement that is not an established blocker.
 - **P2 — Optimization:** longer-term simplification, hardening, or efficiency improvement.
+
+Where these instructions call a finding, risk, or flaw critical, they mean P0.
 
 A low-confidence catastrophic hypothesis may justify an urgent cheap falsification check. Do not describe the hypothesized defect as an established blocker without supporting evidence.
 

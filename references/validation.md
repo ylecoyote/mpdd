@@ -15,6 +15,8 @@ For each gate, state the decision affected, claim or mechanism being tested, met
 
 Keep any adoption- or release-blocking condition in Decision Gates. Later Hardening contains only non-blocking improvements. Do not demote correctness, security, capacity, recovery, or ownership constraints because tests are expensive or evidence is unavailable.
 
+The decision stage sets what a gate does. At exploration and prototype selection, gates advise: name the cheapest useful check, preserve the unresolved obligation, and hold no path. At adoption and release, gates block until their evidence exists.
+
 Before finalizing the plan, trace each finding that could block an adoption or release path, including deferred and conditional findings, to a gate criterion or test case that would fail if that finding's mechanism occurred. Citing a gate's label is not coverage. When one finding combines several mechanisms, trace each one. If a mechanism matters only under an unanswered requirement, make that question a gate. Otherwise state that the mechanism is untested and keep the affected path blocked.
 
 ## Gate Types
