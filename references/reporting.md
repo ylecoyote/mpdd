@@ -1,8 +1,33 @@
 # Decision-Focused Reporting
 
-## Report Order
+## Report Structure
 
-1. **Executive Verdict & Scope:** lead with the decision. State execution mode, active and missing personas, model-family mix, artifact/version, intended breadth, coverage limits, and achieved evidence/verification scope.
+Write the final report in two parts. Part 1 is for the person who must act on the review. Part 2 is the record that supports it. A reader who stops after Part 1 must be able to act. A reader who audits Part 2 must find everything accounted for.
+
+## Part 1: Decision Brief
+
+Write the brief last, from the finished record, for a reader who knows the task and nothing about this protocol.
+
+1. **Recommendation:** the decision in one or two sentences, with its main condition.
+2. **Why:** the few reasons the decision turns on, most important first. Give each reason's mechanism and consequence.
+3. **What to do:** the actions in order, each concrete enough to start. Mark the first one. Say which actions block the decision and which can wait.
+4. **What would change this:** the facts or results that would reverse or weaken the recommendation.
+5. **How far to trust it:** one short paragraph. Say what was examined and how (read, run, or neither), what was not examined, and any dissent that bears on the decision.
+
+Rules for the brief:
+
+- Use plain language. Do not use finding IDs, persona names, phase or round labels, gate codes, matrix names, or evidence-label terms. Write "read in the source but not run", not "Source-Checked".
+- Add no claim and soften no caveat. The brief selects and orders what the record holds. Where the record marks a mechanism as inferred or a fix as untested, say so in plain words.
+- Include every action that blocks the decision. Leave lower-priority items to the record, and say in one sentence how many there are and of what kind.
+- State each figure and threshold with what it measures, where it is used.
+- Keep the brief as short as the decision allows. As a guide, most fit in 600 to 1,200 words. A longer brief should be longer because of the decision, not because of the process.
+- End with one line that points to the record.
+
+## Part 2: Review Record
+
+The record may use IDs and labels freely. Do not repeat the brief's prose in it.
+
+1. **Verdict & Scope:** restate the verdict in one line. State execution mode, active and missing personas, model-family mix, artifact/version, intended breadth, coverage limits, and achieved evidence/verification scope.
 2. **Prioritized Action Plan:** show findings, concrete actions, evidence status, and material dissent.
 3. **Decision Gates & First Strike:** give the consolidated validation plan, stating when its gates had no persona review, and the single highest-value next command, patch, experiment, or check with its expected decision value.
 4. **Evidence, Mechanisms & Adjudications:** explain the decisive findings, relevant alternatives, substantive challenges, Accepted/Revised/Rejected outcomes, and changes to the recommendation.
@@ -33,6 +58,7 @@ Before presentation:
 - Check each "consensus" label against the last recorded position of every active persona. Include decisive adjudications and named dissent. Preserve actual architectural trade-offs, intentional principle deviations, and debt-increasing remediation obligations.
 - Keep unresolved adoption/release conditions in Decision Gates, confirm that each one is traced to a criterion or case that tests its mechanism, and label proposed checks honestly.
 - When Shempomatic was active, account for every concept label with its recorded outcome.
+- Check the brief against the record. Each statement in the brief traces to a recorded finding or adjudication, each blocking gate appears in the brief as an action, and no evidence status is stronger in the brief than in the record.
 - For a partial run, identify the unavailable contribution, uncompleted phase, and decisions that remain unsupported. Do not imply full protocol completion.
 
 ## Comprehensive Coverage

@@ -135,7 +135,7 @@ The orchestrator merges these checks into the validation plan during synthesis.
 
 ## 4. Synthesize for a Decision
 
-Use the reporting reference to present the verdict, prioritized actions, decision gates, detailed evidence and dissent, and applicable coverage/disposition records. Keep the final report understandable without the debate transcript. Include the execution mode, active roster, model-family mix, artifact version, and achieved evidence scope.
+Use the reporting reference to write the final report in two parts. First, a plain-language decision brief for the person who must act: the recommendation, the reasons it turns on, the ordered actions, what would change it, and how far to trust it. Second, the review record: the prioritized findings, decision gates, detailed evidence and dissent, and applicable coverage/disposition records. Keep the final report understandable without the debate transcript. Include in the record the execution mode, active roster, model-family mix, artifact version, and achieved evidence scope.
 
 Write the validation plan on every path, whether or not Iteration 3 ran. Merge any persona checks into one plan with Decision Gates and Later Hardening. Keep adoption/release blockers in Decision Gates. Use a method appropriate to each claim; empirical gates require the detailed workload/fault matrix rules in the validation reference. Preserve unresolved thresholds instead of inventing authoritative values. Execute checks only when authorized and available; otherwise label them Proposed and the implementation unverified. When no persona supplied checks, write the gates from the validation reference's common gate contract.
 

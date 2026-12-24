@@ -117,7 +117,7 @@ To see a complete report before you run anything, read [this recorded Mode A rep
 3. **1B, critique.** Each persona challenges one other persona's findings.
 4. **Adjudication and Materiality Lock.** Each decisive challenge is ruled Accepted, Revised, or Rejected. Zero to two issues are selected for deeper work.
 5. **Iteration 2 and Iteration 3, only when needed.** Iteration 2 examines the selected issues further. Iteration 3 produces concrete patches and a validation plan. It runs for a comprehensive code or security review, when you ask for an exhaustive or three-round review, when a critical flaw remains, or when a from-scratch alternative is selected and needs a validation path.
-6. **Final report.** Six sections: verdict and scope, prioritized action plan, decision gates and first strike, evidence and adjudications, finding dispositions and coverage, and remaining disagreements and blind spots.
+6. **Final report.** Two parts. A plain-language decision brief for the person who must act: the recommendation, why, what to do, what would change it, and how far to trust it. Then the review record in six sections: verdict and scope, prioritized action plan, decision gates and first strike, evidence and adjudications, finding dispositions and coverage, and remaining disagreements and blind spots.
 
 The review is read-only unless you authorize changes. Checks that the agent proposes but does not run are labeled Proposed.
 
