@@ -129,7 +129,7 @@ The review is read-only unless you authorize changes. Checks that the agent prop
 | Four Mode A runs ([record](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md)) | Fixtures of 64 to 93 words | 1,777 to 4,780 words, with 6 to 9 worker turns |
 | B2 rerun in Mode A ([record](benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/README.md)) | 93-word fixture | 16,739 words, with 12 worker turns |
 
-Token counts and run times have not been measured. No run has compared MPDD with a plain review prompt (see [Benchmark limitations](#benchmark-limitations)).
+Token counts and run times have not been measured. No run has compared MPDD with a plain review prompt (see [Benchmark limitations](#benchmark-limitations)). A comparison is [predeclared](benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/README.md) and has not been run.
 
 **Shempomatic, the optional fourth persona.** Add it when you want alternatives designed from scratch: a new design, distinct product or architecture options, or a challenge to requirements you inherited. Do not add it to a routine bug hunt. To use it, say so in the prompt, for example "Activate Shempomatic." It starts from the desired outcome, hard constraints, and environmental facts, without the existing design, and it adds a response phase (1C) after the critiques. No recorded v3.3.0 run has used Shempomatic.
 
@@ -170,9 +170,11 @@ Evidence records distinguish claim basis, supporting review, adjudication, remed
 | [Mode A record](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md) | B1, B2, B5, and B7 on v3.3.0: criteria, raw runs, and judgments |
 | [Mode A rerun record](benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/README.md) | B2 and B5 after rule changes, judged by a three-judge panel alongside the first-run reports |
 | [Matched rerun record](benchmarks/results/2026-12-24-v3.3.0-mode-a-matched/README.md) | B1, B2, B5, and B7 on the current instructions at the first run's model and effort |
+| [Single-agent baseline](benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/README.md) | Predeclared comparison of MPDD with one agent on B1, B2, B5, and B7. Not yet run |
 | [Refactor decision record](docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md) | Analysis, alternatives, decisions, and deferred experiments |
 | [LICENSE](LICENSE) | MIT License |
 | [NOTICE.md](NOTICE.md) | Third-party names, affiliation, and AI assistance |
+| [SECURITY.md](SECURITY.md) | How to report a security problem |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 
 ## Symbolic notation status
@@ -202,7 +204,7 @@ The benchmark records show how particular versions of these instructions behaved
 - **Compared runs differ in instruction text.** No single-family v3.2.0 score was recorded on the final v3.2.0 text. The B1–B5 scores predate the tightening of two clauses, and all seven predate the cross-family guidance.
 - **Who judged what.** A Gemini judge scored the v3.2.0 runs, and a second, Claude judge scored only the cross-family reports, so its lower scores do not separate stricter judging from better detection. A reviewer whom the record does not identify judged the Mode B probes. One Claude judge per report judged the first Mode A run, and a three-judge panel judged the reruns. The model judges usually came from the same family as the agents they judged.
 - **Few model families.** The v3.2.0 cross-family runs mixed Claude, Gemini, and Codex workers, with a Kimi worker on B3 only. Every v3.3.0 run used a single family. No record states a model version. Three probe outputs name their own model.
-- **No single-prompt baseline.** No run gives the same task to one prompt, so no benefit over that simpler approach has been shown.
+- **No single-prompt baseline.** No run gives the same task to one prompt, so no benefit over that simpler approach has been shown. A [comparison](benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/README.md) is predeclared and has not been run.
 - **The scenarios shaped the instructions.** The instructions were edited after failures on B6, B7, C3, B2, and B5, and the same scenarios were then rerun. Some rules now restate a scenario's expected answer. A pass after such an edit is a regression check. No scenario has been held back.
 - **No proposed check was executed.** Reports propose tests, gates, and patches. None was run.
 - **Most results predate the current instructions.** Only the matched rerun used the current text: B5 and B7 passed, and B1 and B2 failed. The Mode B probes and every v3.2.0 result were obtained on earlier text.
