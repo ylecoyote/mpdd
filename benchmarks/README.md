@@ -105,7 +105,7 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 
 ### refactor-evaluation.md: a plan
 
-**What it is.** A design for comparing four variants of the instructions (v3.2.0, the v3.3.0 rewrite, a version with compact tables, and a version using Symbolect notation), a prompt template for Mode B probes, the expected answers for C1 to C3, and six further probes that need a controllable harness.
+**What it is.** A design for comparing four variants of the instructions (v3.2.0, the v3.3.0 rewrite, a version with compact tables, and a version using symbolic notation), a prompt template for Mode B probes, the expected answers for C1 to C3, and six further probes that need a controllable harness.
 
 **Status.** Only the Mode B probes of C1 to C3 were run. No variant comparison and none of the six harness probes has been run. Defining a fixture is not a test result.
 
@@ -153,7 +153,7 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 
 ### results/2026-12-23-v3.3.0-mode-a-rerun: reruns of B2 and B5, with a judging panel
 
-**What changed first.** Three reference files were edited to address the failures (commit `b98a8c8`). In the same commit criterion B5a was reworded: the first wording judged the order of the report, which conflicted with the instruction to lead with the decision, and the new wording judges the order of the orchestrator's own record. The other criteria are unchanged. B2 and B5 were then rerun in the same way as before.
+**What changed first.** Four rules in the three reference files were tightened to address the failures (commit `b98a8c8`). In the same commit criterion B5a was reworded: the first wording judged the order of the report, which conflicted with the instruction to lead with the decision, and the new wording judges the order of the orchestrator's own record. The other criteria are unchanged. B2 and B5 were then rerun in the same way as before.
 
 **How the reports were judged.** [panel-method.md](results/2026-12-23-v3.3.0-mode-a-rerun/panel-method.md) states that it was written before any panel judge ran. Three judges rule on a report without seeing each other's work. A verifier then checks their quotations and tries to refute each majority ruling. A criterion fails if two judges fail it, and a scenario fails if any criterion fails. All four agents use one model, and their prompts are in [judge-panel.js](results/2026-12-23-v3.3.0-mode-a-rerun/panel/judge-panel.js). The panel judged four reports: the first run and the rerun of B2 and of B5. Its inputs and returned summaries are in [results.json](results/2026-12-23-v3.3.0-mode-a-rerun/panel/results.json), and the run prompts are in [harness.md](results/2026-12-23-v3.3.0-mode-a-rerun/harness.md).
 

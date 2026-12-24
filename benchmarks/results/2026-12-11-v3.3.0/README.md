@@ -64,4 +64,4 @@ Executed checks passed: the skill-creator package validator, Markdown relative-l
 
 No application code, production remediation, or proposed matrix was executed. The output traces do not independently prove the timing of simulated phases, effective tool-access isolation, worker reconstruction, or scheduling. Those need the separate harness probes in the evaluation plan.
 
-Input/output token counts and comparable elapsed-time measurements were not collected. No Symbolect variant was executed. The full runtime package grew even though the main skill became shorter; see the [decision record](../../../docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md) for word counts and the maintenance trade-off.
+Input/output token counts and comparable elapsed-time measurements were not collected. No symbolic-notation variant was executed. The full runtime package grew even though the main skill became shorter; see the [decision record](../../../docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md) for word counts and the maintenance trade-off.

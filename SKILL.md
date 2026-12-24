@@ -18,7 +18,7 @@ This file owns phase order, shared invariants, and proposal-decision guards. Per
 | [Validation](references/validation.md) | Read the common gate contract before defining checks; load applicable empirical, recovery, or capacity sections |
 | [Reporting](references/reporting.md) | Before composing the final report |
 
-Include the relevant definitions in a worker's permitted-input packet; do not assume a file reference alone supplied its contents. Development rationale, benchmark expected answers, and experimental Symbolect mappings are not runtime instructions and must not enter blind worker packets.
+Include the relevant definitions in a worker's permitted-input packet; do not assume a file reference alone supplied its contents. Development rationale, benchmark expected answers, and experimental symbolic-notation mappings are not runtime instructions and must not enter blind worker packets.
 
 ## 1. Establish the Review Contract
 

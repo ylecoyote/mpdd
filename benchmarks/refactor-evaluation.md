@@ -15,9 +15,9 @@ Keep [quality-suite.md](quality-suite.md) as the historical B1–B7 record. Its 
 | A | Unmodified v3.2.0 at `2acc722720488585f6caa9fa08a98ffcc27da5af` | Historical protocol baseline, rerun under the current harness |
 | B | Clarified, modularized plain-English v3.3.0 | Effect of protocol and applicability changes |
 | C | B with equivalent compact conventional tables or pseudocode | Effect of explicit compact structure |
-| D | C with equivalent selected relationships encoded in Symbolect | Additional effect of the notation |
+| D | C with equivalent selected relationships encoded in a symbolic notation | Additional effect of the notation |
 
-B, C, and D are experiment definitions, not a claim that three independently validated packages already exist. Freeze the exact candidate files before a comparison. If B already uses a table or pseudocode, identify the narrower representation-only substitution being tested in C; do not count the same change twice. Keep substantive rules, exceptions, available evidence, tool access, model settings, output requests, and execution mode constant between representation variants. The English contract remains authoritative. Include the Symbolect legend and any retrieved definitions in the cost measurement.
+B, C, and D are experiment definitions, not a claim that three independently validated packages already exist. Freeze the exact candidate files before a comparison. If B already uses a table or pseudocode, identify the narrower representation-only substitution being tested in C; do not count the same change twice. Keep substantive rules, exceptions, available evidence, tool access, model settings, output requests, and execution mode constant between representation variants. The English contract remains authoritative. Include the notation legend and any retrieved definitions in the cost measurement.
 
 Do not compare a fresh Mode B candidate with historical cross-family Mode A scores as if the difference measured the refactor. Repeat independent runs under matched conditions. Where practical, blind judges to variant identity and use more than one judge. Report disagreement and variance; do not claim statistical superiority from a smoke test.
 
@@ -33,7 +33,7 @@ eligible(Lock) = complete(1A) AND complete(1B)
   AND (NOT active(Shempomatic) OR complete(1C))
 ```
 
-Equivalent Symbolect guard for a candidate D:
+Equivalent symbolic guard for a candidate D:
 
 ```text
 eligible(Lock) = complete(1A) ∧ complete(1B)

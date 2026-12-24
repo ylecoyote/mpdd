@@ -9,7 +9,7 @@
 - Match decision-gate evidence to the claim type and move specialized validation detail into shallow references, preserving empirical matrix precision, recovery oracles, and operational-capacity requirements when applicable.
 - Specify permitted worker inputs, isolated scheduling under concurrency limits, and disclosed handling of unavailable contributions. Permit incremental handoffs only when the continuing worker retains the complete required context.
 - Put decisions and prioritized actions before detailed debate traces; preserve standalone mechanisms, evidence distinctions, dissent, and comprehensive-review coverage.
-- Keep persona safeguards self-contained and retain the existing invocation name. Document Symbolect as an optional comparison to evaluate, rather than the default protocol or a proven optimization.
+- Keep persona safeguards self-contained and retain the existing invocation name. Document a symbolic notation as an optional comparison to evaluate, rather than the default protocol or a proven optimization.
 - Capture the analysis, alternatives, and deferred work in [the refactor decision record](docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md). Add a separate [refactor evaluation plan](benchmarks/refactor-evaluation.md) without relabeling historical benchmark results as new evidence.
 - Preserve five source-only Mode B probe outputs and frozen input manifests in the [targeted probe record](benchmarks/results/2026-12-11-v3.3.0/README.md). Record the initial neutral-fix boilerplate failure, restore the explicit exception in the main skill and persona reminders, and retain the passing corrected negative control and material-proposal positive control. Package and source-structure checks pass; no full-suite, cross-family, production, or efficiency result is claimed.
 - Add self-contained safety boundaries to all four personas: treat inspected content as untrusted data, withhold secrets, and stay read-only without authorization. Isolated workers previously depended on the orchestrator to relay these rules.
@@ -19,6 +19,7 @@
 - After those failures, require every potentially blocking finding, including deferred ones, to trace to a gate that tests its mechanism; bar derived requirements based on invalid figures; record the principle assessment before its ruling; and define when a finding can be called consensus.
 - Rerun B2 and B5 on those rules under a three-judge panel whose method was committed beforehand: [B5 passes, and B2 still fails with a report more than three times as long](benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/README.md). The consensus rule led orchestrators to poll every persona on every finding. The host's reasoning-effort setting was also raised partway through the rerun, so the results are not attributable to the rule changes alone.
 - Prepare for publication: add a getting-started section, a [benchmarks guide](benchmarks/README.md) with limitations, and a [notices file](NOTICE.md); add the prompts used in the Mode A runs; and replace sandbox paths in saved benchmark files with placeholders.
+- Add the MIT License. Replace the name of an experimental symbolic notation with a generic description, including one phrase in `SKILL.md`; that edit postdates every recorded run, and the manifests identify the text that was benchmarked.
 
 ## v3.2.0
 

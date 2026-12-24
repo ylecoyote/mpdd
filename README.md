@@ -89,7 +89,7 @@ def moving_average(values, window):
     return averages
 ```
 
-Start your agent in that folder and send this prompt. Change the path if you installed the skill somewhere else.
+Start your agent in that folder and send this prompt. Change the path if you installed the skill somewhere else, and replace `~` with your home folder's full path if your agent does not find the file.
 
 ```text
 Use the MPDD skill at ~/.agents/skills/multi-perspective-deep-dive-v3/SKILL.md to review the function
@@ -170,12 +170,13 @@ Evidence records distinguish claim basis, supporting review, adjudication, remed
 | [Mode A record](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md) | B1, B2, B5, and B7 on v3.3.0: criteria, raw runs, and judgments |
 | [Mode A rerun record](benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/README.md) | B2 and B5 after rule changes, judged by a three-judge panel alongside the first-run reports |
 | [Refactor decision record](docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md) | Analysis, alternatives, decisions, and deferred experiments |
+| [LICENSE](LICENSE) | MIT License |
 | [NOTICE.md](NOTICE.md) | Third-party names, affiliation, and AI assistance |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 
-## Symbolect status
+## Symbolic notation status
 
-Symbolect is a symbolic notation, for example `complete(1A) ∧ complete(1B)`, that this project is evaluating as a compact way to write phase guards. The default protocol remains plain English with explicit tables and named states. Symbolect is an optional evaluation direction for stable phase relationships and guards. It is not a required runtime dependency, an alternative source of authority, or a proven token optimization. See the [decision record](docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md#symbolect-decision) and [evaluation plan](benchmarks/refactor-evaluation.md).
+This project is evaluating a symbolic notation, for example `complete(1A) ∧ complete(1B)`, as a compact way to write phase guards. The default protocol remains plain English with explicit tables and named states. The notation is an optional evaluation direction for stable phase relationships and guards. It is not a required runtime dependency, an alternative source of authority, or a proven token optimization. See the [decision record](docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md#symbolic-notation-decision) and [evaluation plan](benchmarks/refactor-evaluation.md).
 
 ## Verification status
 
@@ -205,6 +206,6 @@ The benchmark records show how particular versions of these instructions behaved
 - **Most results predate the current instructions.** Only the reruns of B2, which failed, and B5, which passed, used the current text. The B1 and B7 passes, the Mode B probes, and every v3.2.0 result were obtained on earlier text.
 - **Older results cannot be checked.** For v3.1 to v3.2.0 only summary tables were kept: no prompts, reports, or judgments.
 
-## Notices
+## License and notices
 
-[NOTICE.md](NOTICE.md) covers third-party names, affiliation, and AI assistance. No license has been added to this repository yet.
+MPDD is released under the [MIT License](LICENSE), which also covers earlier revisions and tags. [NOTICE.md](NOTICE.md) covers third-party names, affiliation, and AI assistance.
