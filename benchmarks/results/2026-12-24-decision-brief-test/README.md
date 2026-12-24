@@ -56,6 +56,16 @@ As in the paired preference comparison: a pair is a win only if both judges choo
 
 The earlier result for the old format, on the same runs and the same P and M reports, was 0 wins for Mode A in 39 untied pairs of 40. The new counts are set beside it. No test is made of the difference; a change from 0 of 39 will be plain or it will not.
 
+## Amendment, before the key was read
+
+Written after 148 of the 160 judgments were finished and before any was scored or matched to the key.
+
+- **What happened.** The host's usage limit for the judge model, Claude Fable 5.2, was reached. Twelve judgments produced no output: both orders of pairs `y075` to `y080`. The other 148 are complete, so every other pair has both of its judges.
+- **The missing twelve are run on Claude Opus 5.6**, the session's model from that point, with the same prompt and files. No pair mixes the two judge models.
+- **Overlap sample.** Pairs `y001` to `y012`, the first twelve in the shuffled order, are judged again by Opus 5.6 in both orders, 24 judgments, written to a separate folder. They show how far the two judge models agree. They are not counted in any result.
+- **Scoring.** The rule above is applied to all 80 pairs. It is also applied to the 74 pairs judged by Fable 5.2 alone. If a comparison's ruling differs between the two, it is reported as **not settled**.
+- **Split rule.** One report, `a-d1-2`, has the words "review record" in its title as well as in the Part 2 heading. It was split at the Part 2 heading. This was done when the pair folders were built, before judging.
+
 ## Limits
 
 - **Not an end-to-end run.** The writer is a fresh agent working from the record. The original orchestrator had the whole review in context. A full run under the new instructions may write a better or a worse report than these.
