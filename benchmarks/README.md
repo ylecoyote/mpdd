@@ -16,7 +16,7 @@ There is no command that reruns a benchmark. For the v3.1 to v3.2.0 runs only su
 
 | Term | Meaning here |
 | --- | --- |
-| Scenario | An invented review task. B1 to B3 are the original set. B4 to B7 were added with v3.2.0, C1 to C3 for the v3.3.0 rewrite, and D1 and D2 for the parallel-merge control. |
+| Scenario | An invented review task. B1 to B3 are the original set. B4 to B7 were added with v3.2.0, C1 to C3 for the v3.3.0 rewrite, D1 and D2 for the parallel-merge control, E1 to E4 for the hard-scenarios pilot, and H1 to H20 for the brief revision test. |
 | Fixture | The text of a scenario as given to the model under test in the v3.3.0 runs, without the expected answers. |
 | Persona | One of the roles that MPDD defines: Larrynator, Curlytron, Moebot, and the optional Shempomatic. |
 | Orchestrator | The agent that follows [SKILL.md](../SKILL.md): it briefs the personas, rules on their disagreements, and writes the final report. |
@@ -35,7 +35,7 @@ There is no command that reruns a benchmark. For the v3.1 to v3.2.0 runs only su
 | --- | --- |
 | [quality-suite.md](quality-suite.md) | Descriptions of B1 to B7 with their expected answers, and summary tables of runs on v3.1 to v3.2.0. Unchanged since v3.2.0. |
 | [refactor-evaluation.md](refactor-evaluation.md) | A plan for evaluating v3.3.0, and the expected answers for C1 to C3. Most of the plan has not been carried out. |
-| [fixtures/](fixtures/) | Task inputs for B1, B2, B5, B7, C1 to C3, D1, and D2. B3, B4, and B6 have no fixture. |
+| [fixtures/](fixtures/) | Task inputs for B1, B2, B5, B7, C1 to C3, D1, D2, E1 to E4, and H1 to H20. B3, B4, and B6 have no fixture. |
 | [results/2026-12-11-v3.3.0/](results/2026-12-11-v3.3.0/README.md) | Five Mode B runs of C1 to C3, with the reports they produced. |
 | [results/2026-12-23-v3.3.0-mode-a/](results/2026-12-23-v3.3.0-mode-a/README.md) | Four Mode A runs (B1, B2, B5, B7), with everything each agent wrote and one judgment per run. |
 | [results/2026-12-23-v3.3.0-mode-a-rerun/](results/2026-12-23-v3.3.0-mode-a-rerun/README.md) | Reruns of B2 and B5 after the instructions were edited, and a three-judge panel's rulings on the first runs and the reruns. |
@@ -46,6 +46,7 @@ There is no command that reruns a benchmark. For the v3.1 to v3.2.0 runs only su
 | [results/2026-12-24-quality-instrument-pilot/](results/2026-12-24-quality-instrument-pilot/README.md) | A test of ways to score report quality instead of coverage, on 12 existing reports. [Paired preference separates reports reliably](results/2026-12-24-quality-instrument-pilot/results.md); correctness measures do not, because every report is right. No arms are compared. |
 | [results/2026-12-24-paired-preference/](results/2026-12-24-paired-preference/README.md) | A head-to-head preference between the reports of one agent, three plain agents merged, and Mode A, on the 60 reports of the parallel-merge control. [Merged was preferred to one agent, and both to Mode A](results/2026-12-24-paired-preference/results.md). |
 | [results/2026-12-24-decision-brief-test/](results/2026-12-24-decision-brief-test/README.md) | The same preference test for the two-part report format, on 20 Mode A reports rewritten from their records. [Better than the old format, still not preferred to a plain report](results/2026-12-24-decision-brief-test/results.md). |
+| [results/2026-12-24-brief-revision-test/](results/2026-12-24-brief-revision-test/README.md) | **Draft, not run.** A method and 20 new scenarios (H1 to H20) to test the revised brief instructions, with a record of [how the new text was tried out](results/2026-12-24-brief-revision-test/trial.md). |
 
 ### Scenarios
 
