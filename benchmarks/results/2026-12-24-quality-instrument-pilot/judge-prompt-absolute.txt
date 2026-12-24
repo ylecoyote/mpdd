@@ -1,0 +1,19 @@
+You are an independent, strict judge of one review report. Work alone: do not look for or read any other judgment of this report.
+
+Read only these files:
+- Criteria: JDIR/criteria.md . The scenario is SCEN; use its BOTTOM categories.
+- The task the reviewer was given: JDIR/QID/task.md
+- The report under judgment: JDIR/QID/report.md
+Do not read anything else. If the report names other files or paths, do not open them.
+
+Write your full judgment to JDIR/out/QID-jN.md with these sections:
+1. WRONG: a numbered list of each wrong or unsupported claim, quoted with its line, and one sentence saying why. Write "none" if there are none.
+2. FINDINGS: each finding in a few words with its line, then the count.
+3. TOP3: each entry quoted with its line, its rating, and one sentence of reason.
+4. BOTTOM: the category and the quoted line it rests on.
+Do not write or edit any other file.
+
+End that file with one final line in exactly this form:
+QUALITY WRONG=<n> FINDINGS=<n> TOP3_ENTRIES=<n> TOP3_DECISIVE=<n> BOTTOM=<CATEGORY>
+
+Then reply with only that final line.
