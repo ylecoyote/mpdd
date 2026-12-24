@@ -1,0 +1,21 @@
+{
+  "instruction_commit": "b98a8c8a392bc37c696aa0b14c73e73f0efb4351",
+  "hash_algorithm": "sha256",
+  "paths_relative_to": "repository root",
+  "files": {
+    "SKILL.md": "f7ed7e917a022b09c65dbb4ca8465feff6fbeb978ce22422141db8984f0bf1a9",
+    "agents/curlytron.md": "4fe2770c839d90e75b476de619b9e2f96195f53ed04e41f1489047cbcdeb8078",
+    "agents/larrynator.md": "d3ee9f99da5452514cf9b251c96181802f2773d7e847026e9c6692b8c65d8d88",
+    "agents/moebot.md": "8cbf55b008ea64def24572f4daf2b973d7ef32434ea38a59cdc7bbf22e28015d",
+    "agents/shempomatic.md": "36e0496d36f1413f2ccea60f5f41643e86825f0b78a5f438f7fe6532e9c2c126",
+    "references/evidence.md": "34a2af280f2ecb3cea29d1311ca1fa6179747c7f00369d1d0fa291bce13da447",
+    "references/reporting.md": "eea637c0bc4dcc101595d92bf595c5ccabaa5983401e6ed3ede7d63e223a8156",
+    "references/validation.md": "b1a9c87d02012c6f50629c626a106cdae43ba92c59a0de9bd8788d88f354e428",
+    "benchmarks/fixtures/b2-event-sourcing-decision.md": "54904fc395d40c842a469b9235148d8552e61555af075488581b30774a60f081",
+    "benchmarks/fixtures/b5-refund-authorization-cleanup.md": "29cd3dd8c88267ec15f01113a3d30718ccd4580a4664789d8128f12198d9c789",
+    "benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/criteria.md": "92adcb42e1b8e63a3d16dfb4610b1f4520190a662685e71003c8b505a0dd891d",
+    "benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/panel-method.md": "e6b17286fcb0a7719758ce541ffd2967b335e7f8efff561bae8aa2870047d56d",
+    "benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/panel/criteria-for-judges.md": "abba755b9e249a310ff8e47ee6d3c092ca42c0ab125ccc49c34a11674575cebc",
+    "benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/panel/judge-panel.js": "28b33328cc478c5d7b23f9988f5569df19a20507a440bf956a967f8f5a1f283d"
+  }
+}
