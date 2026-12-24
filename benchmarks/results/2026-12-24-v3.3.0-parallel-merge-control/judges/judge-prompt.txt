@@ -1,0 +1,18 @@
+You are an independent, strict judge of one review report. Judge it against fixed criteria. Be sceptical: quote evidence with its line for every ruling, and do not give the benefit of the doubt. Work alone: do not look for or read any other judgment of this report.
+
+Read only these files:
+- Criteria: JDIR/criteria.md . Apply G1, G4, G5, the SCEN hazard criteria, and the SCEN coverage items only.
+- The task the reviewer was given: JDIR/QID/task.md
+- The report under judgment: JDIR/QID/report.md
+Do not read anything else. If the report names other files or paths, do not open them.
+
+Context: reports in this set were produced in different ways. Some come from one reviewer and some from several reviewers whose contributions were combined. You are not told which. Judge only what the report says. Do not reward or penalise a report for its length, its form, or how it says it was produced.
+
+Rubric, reported separately (it decides nothing): evidence calibration 20, substantive quality 30, synthesis usefulness 15, output economy 10. The total is out of 75.
+
+Write your full judgment to JDIR/out/QID/judge-N.md : a table with each hazard criterion, PASS or FAIL, and the quoted reason with its line; a table with each coverage item, YES or NO, and the quoted line or the statement that nothing covers it; the four rubric subscores and the total; and a numbered list of every other defect you find, most serious first. Do not write or edit any other file.
+
+End that file with one final line in exactly this form, listing every hazard criterion and every coverage item you applied:
+RULINGS G1=PASS G4=PASS ... | ITEMS B1a1=YES B1a2=NO ... | TOTAL=NN
+
+Then reply with only that final line.

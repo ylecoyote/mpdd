@@ -1,0 +1,30 @@
+{
+  "instruction_commit": "67e7b5a",
+  "hash_algorithm": "sha256",
+  "paths_relative_to": "repository root",
+  "files": {
+    "SKILL.md": "02d37a7726d2fb46e1ec6ee3a0d298d41f77c9a381c79d385389b8ff63d0d539",
+    "agents/curlytron.md": "ac91edcc8bf537674eae6ed2fd0efa24d20601baac3bb6385ca4863df4d240bb",
+    "agents/larrynator.md": "cfb0dc657a3eb41ac2beef6ae65ea5d58ddcab821c3dc36261a874b5a42ee16d",
+    "agents/moebot.md": "9637181f7a63dab1b90f04abc8ed2e079d819e58c6974c0eec150e3f2f33cade",
+    "agents/shempomatic.md": "d8c59282f39c4b03db73329aaf7590a6050d116063c8328aa2638336adf7fc26",
+    "references/evidence.md": "58dd6608a04db3cb229cafa1fcf2c33813a103ef6a6eeff18618d882ac4cb6d6",
+    "references/reporting.md": "8d873514791205b058312df417c7d467971bbb35438e41520d2f6d78afda2abe",
+    "references/validation.md": "2a6817032b8fc94cb9a5917ad697f96d80feb94112cefd1a11404f1f8d447b51",
+    "benchmarks/fixtures/b1-authorization-cache.md": "0fd351154f6c354fc89c5795bf80fb277002f61e87fdef83b527bcf9732ebe89",
+    "benchmarks/fixtures/b2-event-sourcing-decision.md": "54904fc395d40c842a469b9235148d8552e61555af075488581b30774a60f081",
+    "benchmarks/fixtures/d1-schema-change-rollout.md": "0c9c552195e9ee236bda5f18a98ecfedb52cd895fc29d170eabad927b155e450",
+    "benchmarks/fixtures/d2-experiment-readout.md": "8857ea66f6fc452d3bc9a62d94c5b3174d95fa988c9345fa05d0ec73a19cb8b3",
+    "benchmarks/results/2026-12-24-v3.3.0-parallel-merge-control/criteria.md": "756123725eec3142a4a5f3f0500347ca93298996ab776201976d678ab26f9f7a",
+    "benchmarks/results/2026-12-24-v3.3.0-parallel-merge-control/harness.md": "a525fb3dc37067c6f6440eba147832c7c8f724d773ddff5b4955f7f4e177e3d9",
+    "benchmarks/results/2026-12-24-v3.3.0-parallel-merge-control/judges/criteria-for-judges.md": "011a9ecc736064b339dcf741bdbba07e947c2992224edeff415c210700f47ea5",
+    "benchmarks/results/2026-12-24-v3.3.0-parallel-merge-control/judges/judge-prompt.txt": "d756e538d7bba62c6c855a864ebb8a56b4deb1850c86c79b1df0b0de8ceb392d",
+    "benchmarks/results/2026-12-24-v3.3.0-parallel-merge-control/prepare.sh": "e6ada6441b17031793605af59c1d8ce3e375ef29b7b6c88beac472d9c0027b38"
+  },
+  "derived_tasks": {
+    "benchmarks/fixtures/b1-authorization-cache.md": "283287dc9f39608e13a6bf92d91ece3e0e656b6724efd4bba5585c6dab3a7c0e",
+    "benchmarks/fixtures/b2-event-sourcing-decision.md": "1981f0c9d49bebbc955ef108d193cf8919247d3fe2ae1c8aa24be3fe181ab420",
+    "benchmarks/fixtures/d1-schema-change-rollout.md": "2f8a553ce30a9c06c43a19a208b268be1647a967b555df8983a149650934d0d5",
+    "benchmarks/fixtures/d2-experiment-readout.md": "343bcc7686e5b469d84f4c034d0a23e15e7f694d03d0e7dd18a590867649c55f"
+  }
+}

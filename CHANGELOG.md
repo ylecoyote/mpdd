@@ -27,6 +27,7 @@
 - Add the MIT License. Replace the name of an experimental symbolic notation with a generic description, including one phrase in `SKILL.md`; that edit postdates every recorded run, and the manifests identify the text that was benchmarked.
 - Predeclare a [single-agent baseline](benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/README.md): the method, criteria, prompts, and decision rule for comparing MPDD with one agent.
 - Run that baseline on the edited instructions: 36 subject runs and 108 judge runs. [Result](benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/results.md): no persona benefit shown. Arm A (Mode A) passed 8 of 12 reports, one agent with the reference files 6, and one agent with the task only 6; the noise floor is too high to rank the arms.
+- Predeclare a follow-up, the [parallel-merge control](benchmarks/results/2026-12-24-v3.3.0-parallel-merge-control/README.md): one agent, three plain agents merged by a fourth, and Mode A, on B1, B2, and two new scenarios (D1, D2), with each coverage item ruled on its own. Not run.
 - Add a [security policy](SECURITY.md), and count Markdown in GitHub's language statistics.
 
 ## v3.2.0

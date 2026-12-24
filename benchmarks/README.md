@@ -16,7 +16,7 @@ There is no command that reruns a benchmark. For the v3.1 to v3.2.0 runs only su
 
 | Term | Meaning here |
 | --- | --- |
-| Scenario | An invented review task. B1 to B3 are the original set. B4 to B7 were added with v3.2.0, and C1 to C3 for the v3.3.0 rewrite. |
+| Scenario | An invented review task. B1 to B3 are the original set. B4 to B7 were added with v3.2.0, C1 to C3 for the v3.3.0 rewrite, and D1 and D2 for the parallel-merge control. |
 | Fixture | The text of a scenario as given to the model under test in the v3.3.0 runs, without the expected answers. |
 | Persona | One of the roles that MPDD defines: Larrynator, Curlytron, Moebot, and the optional Shempomatic. |
 | Orchestrator | The agent that follows [SKILL.md](../SKILL.md): it briefs the personas, rules on their disagreements, and writes the final report. |
@@ -35,12 +35,13 @@ There is no command that reruns a benchmark. For the v3.1 to v3.2.0 runs only su
 | --- | --- |
 | [quality-suite.md](quality-suite.md) | Descriptions of B1 to B7 with their expected answers, and summary tables of runs on v3.1 to v3.2.0. Unchanged since v3.2.0. |
 | [refactor-evaluation.md](refactor-evaluation.md) | A plan for evaluating v3.3.0, and the expected answers for C1 to C3. Most of the plan has not been carried out. |
-| [fixtures/](fixtures/) | Task inputs for B1, B2, B5, B7, and C1 to C3. B3, B4, and B6 have no fixture. |
+| [fixtures/](fixtures/) | Task inputs for B1, B2, B5, B7, C1 to C3, D1, and D2. B3, B4, and B6 have no fixture. |
 | [results/2026-12-11-v3.3.0/](results/2026-12-11-v3.3.0/README.md) | Five Mode B runs of C1 to C3, with the reports they produced. |
 | [results/2026-12-23-v3.3.0-mode-a/](results/2026-12-23-v3.3.0-mode-a/README.md) | Four Mode A runs (B1, B2, B5, B7), with everything each agent wrote and one judgment per run. |
 | [results/2026-12-23-v3.3.0-mode-a-rerun/](results/2026-12-23-v3.3.0-mode-a-rerun/README.md) | Reruns of B2 and B5 after the instructions were edited, and a three-judge panel's rulings on the first runs and the reruns. |
 | [results/2026-12-24-v3.3.0-mode-a-matched/](results/2026-12-24-v3.3.0-mode-a-matched/README.md) | Reruns of B1, B2, B5, and B7 on the current instructions at the first run's model and effort, with three judges' rulings on both sets of reports. |
 | [results/2026-12-24-v3.3.0-single-agent-baseline/](results/2026-12-24-v3.3.0-single-agent-baseline/README.md) | A comparison of MPDD with one agent: method, criteria, prompts, outputs, and [results](results/2026-12-24-v3.3.0-single-agent-baseline/results.md). No persona benefit shown. |
+| [results/2026-12-24-v3.3.0-parallel-merge-control/](results/2026-12-24-v3.3.0-parallel-merge-control/README.md) | A predeclared follow-up: one agent, three plain agents merged, and Mode A, scored item by item. Not run. |
 
 ### Scenarios
 
@@ -56,6 +57,8 @@ There is no command that reruns a benchmark. For the v3.1 to v3.2.0 runs only su
 | C1 | Review a session-authorization module (a relative of B1) | [c1](fixtures/c1-session-boundary.md) |
 | C2 | Judge a proposal to generate a retention constant from one policy file | [c2](fixtures/c2-retention-policy.md) |
 | C3 | Review a bounds guard and a feature-flag containment (a relative of B7) | [c3](fixtures/c3-containment-and-guard.md) |
+| D1 | Choose between a one-step and a staged rollout of a required column on a large table | [d1](fixtures/d1-schema-change-rollout.md) |
+| D2 | Advise whether to ship a pricing page from an experiment readout | [d2](fixtures/d2-experiment-readout.md) |
 
 The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to the scenario text in quality-suite.md, and the B7 fixture joins that file's two B7 cases into one task. The text given to the v3.1 to v3.2.0 runs is not recorded.
 
@@ -72,7 +75,8 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 | results/2026-12-23-v3.3.0-mode-a | v3.3.0 candidate | B1, B2, B5, B7 once in Mode A | One Claude judge per report | B1 and B7 passed. B2 and B5 failed | Yes |
 | results/2026-12-23-v3.3.0-mode-a-rerun | v3.3.0 candidate after edits | B2 and B5 once in Mode A | Three judges and a verifier | B5 passed. B2 failed again | Yes |
 | results/2026-12-24-v3.3.0-mode-a-matched | v3.3.0 candidate, current text | B1, B2, B5, B7 once in Mode A | Three judges | B5 and B7 passed. B1 and B2 failed | Yes |
-| results/2026-12-24-v3.3.0-single-agent-baseline | v3.3.0 candidate, current text | None yet | Not judged | No result: predeclared only | Not applicable |
+| results/2026-12-24-v3.3.0-single-agent-baseline | v3.3.0 candidate, current text | B1, B2, B5, B7 three times in each of three arms: one agent, one agent with the reference files, and Mode A | Three judges | Passing reports out of 12: Mode A 8, the other two arms 6 each. No persona benefit shown | Yes |
+| results/2026-12-24-v3.3.0-parallel-merge-control | v3.3.0 candidate, current text | None yet | Not judged | No result: predeclared only | Not applicable |
 
 ## The records
 
