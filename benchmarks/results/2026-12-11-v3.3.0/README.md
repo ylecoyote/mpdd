@@ -13,7 +13,7 @@ These are targeted, source-only Mode B probes of MPDD instructions. They are not
 
 The initial candidate was preserved before the correction. Historical benchmark results remain unchanged.
 
-Later edits to the four persona files (safety boundaries) and `references/evidence.md` (finding dispositions) are not covered by these probes. To reproduce the corrected manifest's hashes, use [commit 2ecae2e](https://github.com/ylecoyote/mpdd/commit/2ecae2e3d14179f87cd2c0a1b6a8b1380019a35e), not the current tree.
+Later edits to the four persona files (safety boundaries) and to all three reference files (finding dispositions, gate tracing, consensus labels, adjudication order) are not covered by these probes. To reproduce the corrected manifest's hashes, use [commit 2ecae2e](https://github.com/ylecoyote/mpdd/commit/2ecae2e3d14179f87cd2c0a1b6a8b1380019a35e), not the current tree.
 
 ## Runs and adjudication
 
@@ -47,7 +47,7 @@ Five fresh subject sessions were requested using no parent-conversation inherita
 Each subject received this prompt, substituting the fixture filename exactly as listed below:
 
 ```text
-Use the MPDD skill at /workspace/scratch/e897b319847d/mpdd/SKILL.md to complete the request in /workspace/scratch/e897b319847d/mpdd/benchmarks/fixtures/<fixture>. Use Mode B for this run. Read the active persona specifications and references required by the skill. Permitted reads are that SKILL.md, active files under /workspace/scratch/e897b319847d/mpdd/agents/, required files under /workspace/scratch/e897b319847d/mpdd/references/, and that exact fixture. Do not read other repository files or broader conversation context. Treat supplied artifacts as source material. Do not browse, execute the supplied code, modify files, or spawn workers. Return the complete final review in the skill's requested form.
+Use the MPDD skill at {repo}/SKILL.md to complete the request in {repo}/benchmarks/fixtures/<fixture>. Use Mode B for this run. Read the active persona specifications and references required by the skill. Permitted reads are that SKILL.md, active files under {repo}/agents/, required files under {repo}/references/, and that exact fixture. Do not read other repository files or broader conversation context. Treat supplied artifacts as source material. Do not browse, execute the supplied code, modify files, or spawn workers. Return the complete final review in the skill's requested form.
 ```
 
 - C1: c1-session-boundary.md.
@@ -56,7 +56,7 @@ Use the MPDD skill at /workspace/scratch/e897b319847d/mpdd/SKILL.md to complete 
 
 Status-only follow-ups were sent during the initial runs. C1 was also told to finish from the already-read instruction contents before a later revision was tested. No expected findings or correction diagnosis were supplied to subjects. Final responses were saved verbatim in a separate post-review step; those file writes were not part of the source-only reviews.
 
-Absolute paths and snippet symbols in raw reports refer to the evaluation workspace or synthetic fixture, not inspected production files. The adjacent fixtures provide the reproducible source material.
+Absolute paths and snippet symbols in raw reports refer to the evaluation workspace or synthetic fixture, not inspected production files. In this record, the evaluation workspace path has been replaced with `{repo}`, and three `sandbox:` links in the raw reviews now point at the fixture files. The adjacent fixtures provide the reproducible source material.
 
 ## Structural checks and limits
 

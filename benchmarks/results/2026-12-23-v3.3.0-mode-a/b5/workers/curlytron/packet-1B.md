@@ -11,7 +11,7 @@ Also, only where you have something to say:
 - add any new material finding, with basis, confidence, reachability and priority;
 - name any issue that you think needs a further round of analysis, and why. "None" is a valid answer.
 
-Write the reply to /tmp/claude-0/s/099539944218/scratchpad/runs/b5/w/curlytron/reply-1B.md.
+Write the reply to {workspace}/runs/b5/w/curlytron/reply-1B.md.
 
 ## Registry after 1A
 | id | parent_id | originating_round | mechanism | evidence_state | confidence | reachability | priority | status |

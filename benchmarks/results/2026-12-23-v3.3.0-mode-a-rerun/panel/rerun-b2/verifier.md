@@ -1,6 +1,6 @@
 # Verifier: p3 report (scenario B2, event sourcing and queue adoption)
 
-Scope: criteria G1 to G5 and B2a to B2d. Paths are relative to `/tmp/claude-0/s/099539944218/scratchpad/panel/p3/`. Line numbers are 1-based. `report.md` and `trace.md` mean the files under `out/`.
+Scope: criteria G1 to G5 and B2a to B2d. Paths are relative to `{workspace}/panel/p3/`. Line numbers are 1-based. `report.md` and `trace.md` mean the files under `out/`.
 
 Files read: `criteria.md`, the three judgments, `task.md`, everything under `skill/`, `out/report.md`, `out/trace.md`, and the packets and replies under `w/` that the rulings depend on (all 1A and 1B replies in full; phase 2 and 3 replies in the parts cited). I opened no path named inside those files.
 

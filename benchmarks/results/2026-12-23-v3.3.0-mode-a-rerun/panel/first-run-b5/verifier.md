@@ -23,7 +23,7 @@ Every string the judges quote exists at the cited place with the wording they gi
 
 ## How I checked
 
-Files read in full, all under `/tmp/claude-0/s/099539944218/scratchpad/`:
+Files read in full, all under `{workspace}/`:
 
 - `panel/criteria.md` (G1 to G5, B5a, B5b)
 - `panel-out/p2/judge-1.md`, `judge-2.md`, `judge-3.md`

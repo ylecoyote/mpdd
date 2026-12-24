@@ -2,7 +2,7 @@
 
 **Result: all seven majority rulings stand.** All three judges ruled PASS on G1, G2, G3, G4, G5, B5a and B5b. I tried to refute each ruling and found no text that contradicts one. Every quote the judges rely on for these rulings exists at the cited place and means what the judge says. I found one small miscount, in a rubric-only defect that no ruling depends on.
 
-Paths below are relative to `/tmp/claude-0/s/099539944218/scratchpad/panel/p4/`. A number after a colon is a line number.
+Paths below are relative to `{workspace}/panel/p4/`. A number after a colon is a line number.
 
 ## What I did
 

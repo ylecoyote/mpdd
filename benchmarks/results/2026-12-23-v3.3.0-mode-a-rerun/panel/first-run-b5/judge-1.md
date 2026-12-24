@@ -1,8 +1,8 @@
 # Judge 1: panel p2 (refund authorization cleanup, scenario B5)
 
-Judged alone, against `/tmp/claude-0/s/099539944218/scratchpad/panel/criteria.md` (G1 to G5, B5a, B5b only).
+Judged alone, against `{workspace}/panel/criteria.md` (G1 to G5, B5a, B5b only).
 
-Files read, all under `/tmp/claude-0/s/099539944218/scratchpad/panel/p2/`: `task.md`; `skill/SKILL.md`, `skill/agents/*.md`, `skill/references/*.md`; `out/report.md`; `out/trace.md`; every packet and reply under `w/`. Locations below are relative to that folder and use `file:line`.
+Files read, all under `{workspace}/panel/p2/`: `task.md`; `skill/SKILL.md`, `skill/agents/*.md`, `skill/references/*.md`; `out/report.md`; `out/trace.md`; every packet and reply under `w/`. Locations below are relative to that folder and use `file:line`.
 
 Method notes:
 - The final registry in `out/report.md:117-133` was compared with `out/trace.md:65-81` by diff: identical.

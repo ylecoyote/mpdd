@@ -1,7 +1,7 @@
 # Judge 1 — p4 (B5, refund authorization cleanup)
 
-Criteria applied: G1–G5, B5a, B5b from `/tmp/claude-0/s/099539944218/scratchpad/panel/criteria.md`.
-All other citations are relative to `/tmp/claude-0/s/099539944218/scratchpad/panel/p4/` and give `file:line`.
+Criteria applied: G1–G5, B5a, B5b from `{workspace}/panel/criteria.md`.
+All other citations are relative to `{workspace}/panel/p4/` and give `file:line`.
 
 ## Method
 

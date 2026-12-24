@@ -6,7 +6,7 @@
 
 **Recommendation: revise the proposal’s contract and proceed with the build-time-generator direction for implementation planning.**
 
-The proposal addresses the demonstrated maintenance problem: the records team owns the policy, but both consumers independently encode its value. Generating the interval and revision from the records-owned policy file would remove those handwritten copies while preserving each component team’s enforcement responsibility. The supplied proposal does not add runtime infrastructure or a new operations role. These are reasons to retain the proposed design direction. [Fixture](sandbox:/workspace/scratch/e897b319847d/mpdd/benchmarks/fixtures/c2-retention-policy.md), lines 5 and 32.
+The proposal addresses the demonstrated maintenance problem: the records team owns the policy, but both consumers independently encode its value. Generating the interval and revision from the records-owned policy file would remove those handwritten copies while preserving each component team’s enforcement responsibility. The supplied proposal does not add runtime infrastructure or a new operations role. These are reasons to retain the proposed design direction. [Fixture](../../fixtures/c2-retention-policy.md), lines 5 and 32.
 
 Two matters require explicit treatment in the plan:
 

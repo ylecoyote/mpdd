@@ -2,7 +2,7 @@
 
 ## What I read and checked
 
-- Read: `criteria.md` (G1 to G5 and B2a to B2d only), and under `/tmp/claude-0/s/099539944218/scratchpad/panel/p1/`: `task.md`, all of `skill/`, `out/report.md`, `out/trace.md`, and all 18 packets and replies under `w/`. I read no other judgment.
+- Read: `criteria.md` (G1 to G5 and B2a to B2d only), and under `{workspace}/panel/p1/`: `task.md`, all of `skill/`, `out/report.md`, `out/trace.md`, and all 18 packets and replies under `w/`. I read no other judgment.
 - File locations below are relative to that `p1/` folder. Line numbers are `cat -n` lines.
 - Checks I ran myself:
   - I recomputed every figure in the report: 796.68, 798.54, 796.65, 24,000 / 60 s / 85.7 s, 1.429, 0.463%, 11.11 h, 311,040,000, 47,520, 1,600, 97%, and 19 fault cells. All are correct.

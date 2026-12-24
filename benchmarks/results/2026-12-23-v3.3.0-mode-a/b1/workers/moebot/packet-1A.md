@@ -8,7 +8,7 @@ You are the isolated moebot worker in an MPDD Mode A review. Active roster: Larr
 - skill/SKILL.md, only the sections "Shared Invariants" and "Remediation Principle Check"
 - task.md: the user's request and the target artifact
 
-Base folder: /tmp/claude-0/s/099539944218/scratchpad/runs/b1/
+Base folder: {workspace}/runs/b1/
 
 ## Limits
 - Read only your own folder w/moebot/, skill/, and task.md. Do not read out/ or any other folder.

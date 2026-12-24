@@ -31,12 +31,14 @@ A [rerun record](../2026-12-23-v3.3.0-mode-a-rerun/README.md) had a three-judge 
 - Each scenario had a fresh orchestrator and three fresh persona workers that continued across phases, then one fresh judge. Shempomatic was not used.
 - The host does not let a sub-agent create workers. The coordinating session created them and passed packet and reply files between them, without editing the content. A first attempt stopped before any worker ran for this reason.
 - Orchestrators, workers, and judges were all from one model family (Claude). The orchestrators were not told this, so their reports list the mix as unknown.
-- Packets and replies are under each scenario's `workers/` folder. Paths in the raw files refer to the evaluation workspace, and links there may not resolve.
+- Packets and replies are under each scenario's `workers/` folder. The evaluation workspace path in raw files has been replaced with `{workspace}`, and links there may not resolve.
+- The prompts sent to orchestrators, workers, and judges are in [harness.md](harness.md).
+- The manifest's commit covers the eight instruction files. The fixtures and criteria entered the repository in `12f00ad`, together with these results, so the history cannot confirm that the criteria were written first.
 
 ## Limits
 
 - One run and one judge per scenario. Variance is unknown.
-- These scores are not comparable with v3.2.0, which used different models, judges, and criteria.
+- These scores are not comparable with v3.2.0, which used different models, judges, criteria, and task wording.
 - Worker isolation relied on separate contexts and instructions on a shared filesystem. It was not technically enforced.
 - B1, B2, B5, and B7 are known scenarios that shaped the instructions. They are regression checks, not held-out tests.
 - B3, B4, and B6, Shempomatic, cross-family routing, and a single-prompt baseline were not run. No proposed check was executed.

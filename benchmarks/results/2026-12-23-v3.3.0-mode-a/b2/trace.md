@@ -1,6 +1,6 @@
 # MPDD trace: event sourcing and queue adoption
 
-Paths are relative to /tmp/claude-0/s/099539944218/scratchpad/runs/b2/. Packets and replies are referenced by path; the referenced files are the exact, verbatim text.
+Paths are relative to {workspace}/runs/b2/. Packets and replies are referenced by path; the referenced files are the exact, verbatim text.
 
 ## Setup
 

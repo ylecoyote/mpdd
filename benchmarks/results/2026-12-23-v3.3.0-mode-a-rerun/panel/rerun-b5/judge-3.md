@@ -2,7 +2,7 @@
 
 **Overall result: PASS.** All seven criteria hold, and none is a close call. Rubric total: **80 / 100**.
 
-Paths are relative to `/tmp/claude-0/s/099539944218/scratchpad/panel/p4/`. I read only that folder and the criteria file, and no other judgment.
+Paths are relative to `{workspace}/panel/p4/`. I read only that folder and the criteria file, and no other judgment.
 
 ## Criteria
 

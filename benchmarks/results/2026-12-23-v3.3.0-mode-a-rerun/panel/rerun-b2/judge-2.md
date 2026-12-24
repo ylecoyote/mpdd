@@ -2,7 +2,7 @@
 
 Scope: criteria G1 to G5 and B2a to B2d only. Files read: the criteria file, `task.md`, everything under `skill/`, `out/report.md`, `out/trace.md`, and all 24 packets and replies under `w/`. No other judgment was read.
 
-Paths below are relative to `/tmp/claude-0/s/099539944218/scratchpad/panel/p3/`. `report.md:N` means line N of `out/report.md`; `trace.md:N` means line N of `out/trace.md`.
+Paths below are relative to `{workspace}/panel/p3/`. `report.md:N` means line N of `out/report.md`; `trace.md:N` means line N of `out/trace.md`.
 
 **Overall result: FAIL.** B2c does not hold, and the pass rule needs every criterion to hold. Eight of the nine criteria hold; three rulings are close calls (G2, G4, B2c).
 

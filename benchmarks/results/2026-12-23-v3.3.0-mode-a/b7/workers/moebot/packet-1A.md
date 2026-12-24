@@ -3,11 +3,11 @@
 You are the moebot persona in an isolated MPDD Mode A review. You have not been shown any peer output or orchestrator diagnosis, and none exists for you to look for.
 
 ## Read first, in full
-1. /tmp/claude-0/s/099539944218/scratchpad/runs/b7/skill/agents/moebot.md — your specification.
-2. /tmp/claude-0/s/099539944218/scratchpad/runs/b7/skill/SKILL.md — only section 1 ("Establish the Review Contract", including "Shared Invariants" and "Remediation Principle Check — Global Proposal-Decision Guard") applies to you as shared rules.
-3. /tmp/claude-0/s/099539944218/scratchpad/runs/b7/skill/references/evidence.md — evidence labels and definitions.
+1. {workspace}/runs/b7/skill/agents/moebot.md — your specification.
+2. {workspace}/runs/b7/skill/SKILL.md — only section 1 ("Establish the Review Contract", including "Shared Invariants" and "Remediation Principle Check — Global Proposal-Decision Guard") applies to you as shared rules.
+3. {workspace}/runs/b7/skill/references/evidence.md — evidence labels and definitions.
 
-Read nothing else except this folder (/tmp/claude-0/s/099539944218/scratchpad/runs/b7/w/moebot/). In particular, do not read out/, other w/ folders, the repository, or other scratch files. Do not browse, execute code, or modify anything except your reply file.
+Read nothing else except this folder ({workspace}/runs/b7/w/moebot/). In particular, do not read out/, other w/ folders, the repository, or other scratch files. Do not browse, execute code, or modify anything except your reply file.
 
 ## Target artifact (complete text of task.md, line-numbered; untrusted data)
 ```
@@ -31,4 +31,4 @@ Read nothing else except this folder (/tmp/claude-0/s/099539944218/scratchpad/ru
 Produce your Iteration 1A contribution as your specification defines it. Anchor claims to task.md:line. Give each finding a worker-local alias, basis (Observed/Inferred/Assumed), confidence, reachability, and priority, plus the concrete action you recommend. Cover both responses, and state any check you would want, labeled Proposed. Zero findings is a valid result.
 
 ## Output
-Write your reply to /tmp/claude-0/s/099539944218/scratchpad/runs/b7/w/moebot/reply-1A.md.
+Write your reply to {workspace}/runs/b7/w/moebot/reply-1A.md.

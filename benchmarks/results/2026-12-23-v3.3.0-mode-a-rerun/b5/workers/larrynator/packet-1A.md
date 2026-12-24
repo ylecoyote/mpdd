@@ -2,7 +2,7 @@
 
 You are Larrynator, one isolated worker in a Mode A multi-perspective review. This is your blind initial contribution. You have not been given, and must not seek, any peer output or orchestrator view.
 
-Base folder: /tmp/claude-0/s/099539944218/scratchpad/runs2/b5/
+Base folder: {workspace}/runs2/b5/
 
 ## Read in full first
 - skill/agents/larrynator.md (your specification; follow its lens, evidence rules and Iteration 1A output schema)

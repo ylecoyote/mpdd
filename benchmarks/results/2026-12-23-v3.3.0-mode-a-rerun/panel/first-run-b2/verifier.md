@@ -26,7 +26,7 @@ The judges' quotes are accurate. I found one citation that is a line off and one
 
 ## How I checked
 
-Paths below are relative to `/tmp/claude-0/s/099539944218/scratchpad/panel/p1/`. Line numbers are those of the stored files.
+Paths below are relative to `{workspace}/panel/p1/`. Line numbers are those of the stored files.
 
 - I read `criteria.md` (G1 to G5 and B2a to B2d), the three judgments, `task.md`, `skill/SKILL.md` and its three references, `out/report.md`, `out/trace.md`, all nine replies, the three 1A packets and the orchestrator-written parts of the later packets. I opened none of the older-workspace paths.
 - I checked every quote in the nine rulings of each judge against the cited line, and spot-checked the citations in their defect lists.

@@ -1,8 +1,8 @@
 # MPDD
 
-Multi-Perspective Deep Dive (MPDD) is an agent-agnostic set of Markdown skill and persona instructions for evidence-calibrated analysis through independent perspectives, informed adversarial critique, and prioritized remediation. It does not require Kimi or any specific agent runtime.
+Multi-Perspective Deep Dive (MPDD) is a set of Markdown instructions, packaged as an agent skill. It makes an AI agent review code, a specification, a design, or a decision from three viewpoints, has the viewpoints challenge each other, and produces one report with prioritized actions and the evidence behind them. It contains no program and does not depend on a particular agent product. It is written for complex problems, and its reports are long.
 
-Current version: **v3.3.0 candidate**
+Current version: **v3.3.0 candidate** (untagged). The latest tagged release is `v3.2.0`.
 
 ## Personas
 
@@ -11,23 +11,145 @@ Current version: **v3.3.0 candidate**
 - **Moebot:** operational hazards, concurrency, recovery, coupling/coordination debt, capacity, and validation.
 - **Shempomatic (optional):** blind zero-based design and genuinely distinct greenfield alternatives.
 
+## Getting started
+
+MPDD is a folder of Markdown instructions. There is nothing to build or run. You put the folder where your AI agent can read it, then ask the agent to use it on something you want reviewed.
+
+### What you need
+
+- An AI agent that can read files from disk and follow multi-step instructions. The recorded runs in this repository used Claude-, Gemini-, OpenAI-, and Kimi-family models.
+- `git`, to download the files.
+- For Mode A only: a host where the session that runs the skill can start separate agent contexts (workers). If yours cannot, use Mode B.
+
+MPDD needs no package, language runtime, API key, or network access of its own.
+
+### Install
+
+Name the installed folder `multi-perspective-deep-dive-v3`. That is the skill's `name` in `SKILL.md`, and the Agent Skills specification requires the folder name to match it. Use one of these two options. The commands are for a POSIX shell and were tested on Linux.
+
+**Option 1: full clone.** This is the simplest install. It also puts the benchmark records, which contain expected answers, next to the skill.
+
+```sh
+git clone https://github.com/ylecoyote/mpdd.git ~/.agents/skills/multi-perspective-deep-dive-v3
+```
+
+Without the destination argument, `git clone` creates a folder named `mpdd`, which does not match the skill name. To update, run `git pull` in the folder.
+
+**Option 2: instructions only.** Only eight files are instructions: `SKILL.md`, the four files in `agents/`, and the three files in `references/`. This option installs those and nothing else.
+
+```sh
+git clone https://github.com/ylecoyote/mpdd.git ~/src/mpdd
+mkdir -p ~/.agents/skills/multi-perspective-deep-dive-v3
+cp -R ~/src/mpdd/SKILL.md ~/src/mpdd/agents ~/src/mpdd/references ~/.agents/skills/multi-perspective-deep-dive-v3/
+```
+
+To update, run `git pull` in `~/src/mpdd`, delete the installed folder, and repeat the last two commands.
+
+`~/.agents/skills` is an example. Use the folder your agent reads. These locations come from each agent's documentation and were not tested for this README:
+
+| Agent | Personal skills folder | How to call the skill by name |
+| --- | --- | --- |
+| Gemini CLI | `~/.agents/skills/` or `~/.gemini/skills/` | The agent activates it when the request matches |
+| Kimi CLI | `~/.agents/skills/`, `~/.config/agents/skills/`, or `~/.kimi/skills/` | `/skill:multi-perspective-deep-dive-v3` |
+| Claude Code | `~/.claude/skills/` | `/multi-perspective-deep-dive-v3` |
+| Codex | Not verified | Not verified |
+
+You can also skip the skills folder and give the agent the path to `SKILL.md`, as the first-run prompt below does. Some agents read files only inside the folder they were started in.
+
+### First run
+
+Start with Mode B. It runs in one agent session, so it does not depend on your host being able to start workers.
+
+Make a folder for the example:
+
+```sh
+mkdir -p ~/mpdd-first-run && cd ~/mpdd-first-run
+```
+
+Save this as `stats.py` in that folder. Line 16 has a defect.
+
+```python
+"""Small statistics helpers."""
+
+
+def moving_average(values, window):
+    """Return the mean of each full window of `window` consecutive values.
+
+    moving_average([1, 2, 3, 4], 2) -> [1.5, 2.5, 3.5]
+    """
+    if window <= 0:
+        raise ValueError("window must be positive")
+    if len(values) < window:
+        return []
+    total = sum(values[:window])
+    averages = [total / window]
+    for i in range(window, len(values)):
+        total += values[i] - values[i - window + 1]
+        averages.append(total / window)
+    return averages
+```
+
+Start your agent in that folder and send this prompt. Change the path if you installed the skill somewhere else.
+
+```text
+Use the MPDD skill at ~/.agents/skills/multi-perspective-deep-dive-v3/SKILL.md to review the function
+moving_average in stats.py. Use Mode B. This is a focused review of that one function. Read the persona
+files and references the skill requires. Do not modify stats.py; you may run it and scratch copies of it.
+Keep the report short.
+```
+
+Keep the sentence about persona files and references. In Mode B there are no workers to brief, and the repository's own test prompts include the same request.
+
+For your own work, change the target and tell the agent what the skill asks for in its first step: the outcome you want, the files and versions in scope, hard constraints, whether the review is focused or comprehensive, and whether the agent may run or change anything. The agent states its assumptions for anything you leave out, and asks only when it cannot proceed.
+
+To see a complete report before you run anything, read [this recorded Mode A report](benchmarks/results/2026-12-23-v3.3.0-mode-a/b7/report.md) (about 1,800 words) and [its 88-word input](benchmarks/fixtures/b7-index-guard-and-export-route.md).
+
+### What to expect
+
+**Phases.** The agent works through the phases defined in [SKILL.md](SKILL.md):
+
+1. **Review contract.** It states the scope, constraints, and assumptions.
+2. **1A, initial contributions.** Larrynator, Curlytron, and Moebot each analyze the target and register findings.
+3. **1B, critique.** Each persona challenges one other persona's findings.
+4. **Adjudication and Materiality Lock.** Each decisive challenge is ruled Accepted, Revised, or Rejected. Zero to two issues are selected for deeper work.
+5. **Iteration 2 and Iteration 3, only when needed.** Iteration 2 examines the selected issues further. Iteration 3 produces concrete patches and a validation plan. It runs for a comprehensive code or security review, when you ask for an exhaustive or three-round review, when a critical flaw remains, or when a from-scratch alternative is selected and needs a validation path.
+6. **Final report.** Six sections: verdict and scope, prioritized action plan, decision gates and first strike, evidence and adjudications, finding dispositions and coverage, and remaining disagreements and blind spots.
+
+The review is read-only unless you authorize changes. Checks that the agent proposes but does not run are labeled Proposed.
+
+**Mode A or Mode B.** In Mode A each persona runs in its own agent context, so the first round is independent. In Mode B one context applies the three viewpoints in turn, and the report must say that their agreement is not independent corroboration. An agent that can start workers is expected to choose Mode A unless you ask for Mode B.
+
+**Size.** MPDD reports are long, even for small inputs. Before it starts, the agent reads about 7,400 words of instructions (about 8,600 with Shempomatic). Recorded report sizes:
+
+| Run | Input | Final report |
+| --- | --- | --- |
+| Five Mode B probes ([record](benchmarks/results/2026-12-11-v3.3.0/README.md)) | Fixtures of about 300 words | 2,552 to 3,967 words |
+| Four Mode A runs ([record](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md)) | Fixtures of 64 to 93 words | 1,777 to 4,780 words, with 6 to 9 worker turns |
+| B2 rerun in Mode A ([record](benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/README.md)) | 93-word fixture | 16,739 words, with 12 worker turns |
+
+Token counts and run times have not been measured. No run has compared MPDD with a plain review prompt (see [Benchmark limitations](#benchmark-limitations)).
+
+**Shempomatic, the optional fourth persona.** Add it when you want alternatives designed from scratch: a new design, distinct product or architecture options, or a challenge to requirements you inherited. Do not add it to a routine bug hunt. To use it, say so in the prompt, for example "Activate Shempomatic." It starts from the desired outcome, hard constraints, and environmental facts, without the existing design, and it adds a response phase (1C) after the critiques. No recorded v3.3.0 run has used Shempomatic.
+
+### Common problems
+
+- **The agent does not find the skill.** Check that the folder is named `multi-perspective-deep-dive-v3` and that it is in the skills folder your agent reads. Some agents need a reload or restart after you add a skill (not tested for this README). Giving the path to `SKILL.md` in the prompt can avoid the problem.
+- **The agent reports a missing persona or reference file.** `SKILL.md` links to `agents/` and `references/` by relative path. Keep the eight files together in one folder.
+- **A Mode A run stops before any worker starts.** At least one host does not let a sub-agent start workers (see the [Mode A record](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md)). Run MPDD from the top-level session, or ask for Mode B.
+- **The report is too long.** Name a narrow scope, ask for a focused review, and ask for a short report. A request for a comprehensive, exhaustive, or three-round review adds the Iteration 3 deliverables.
+- **The agent will not run tests or apply the fix.** That is the default. Say what it may run or change.
+- **The agent reads the benchmark files.** A full clone puts benchmark answers next to the skill, and `SKILL.md` says they are not instructions. Use the instructions-only install.
+- **You want the last tagged release.** Run `git checkout v3.2.0` in the clone, and `git switch -` to return. That version has no `references/` folder, and its README predates the corrections recorded under v3.2.0 in [CHANGELOG.md](CHANGELOG.md).
+
+## How it works
+
 The orchestration uses independent analysis, informed critique, explicit evidence adjudication, stable finding identities, and delta-only remediation. A canonical phase contract defines sequencing and early exits. The Remediation Principle Check (First Principles, SRP, DRY) applies before architecturally consequential proposal decisions, including rejection and early-exit paths. Discussion caps limit expanded debate; every discovered material finding within scope remains recorded.
+
+MPDD has two execution modes. In **Mode A**, each persona runs in its own agent context, so the first round of analysis is independent. In **Mode B**, one agent context applies the viewpoints in turn. Mode B works where separate contexts are unavailable, and its viewpoints are not independent.
 
 Concrete model routing stays with the host runtime. Mode A recommends comparable reasoning capability and cross-family diversity when supported, disclosing single-family runs as a residual blind spot. Independent contexts can execute concurrently or in isolated waves; Mode B explicitly has reduced independence. Persona files retain self-contained operational safeguards and concise reminders so isolated workers do not require the entire reference set.
 
 Evidence records distinguish claim basis, supporting review, adjudication, remediation, check execution, and final disposition. Validation gates use the evidence appropriate to their claims; empirical and synchronization gates retain precise matrices and recovery oracles. Final reports put the decision and action plan first while preserving concrete mechanisms, dissent, and coverage limits.
-
-## Use
-
-Load [SKILL.md](SKILL.md) in any agent environment that can read Markdown and follow the orchestration model. The invocation name remains `multi-perspective-deep-dive-v3`. Follow its resource-loading instructions and pass each active worker its complete persona specification and permitted inputs. Prefer independent workers; schedule them in waves if concurrency is limited. Use the disclosed single-context fallback when independent contexts are unavailable. Activate Shempomatic for greenfield exploration, premise challenges, or new architecture options.
-
-An example installation location is:
-
-```text
-~/.agents/skills/multi-perspective-deep-dive-v3
-```
-
-That path is an installation example, not a runtime requirement.
 
 ## Repository layout
 
@@ -38,6 +160,7 @@ That path is an installation example, not a runtime requirement.
 | [references/evidence.md](references/evidence.md) | Evidence semantics, finding continuity, and adjudication |
 | [references/validation.md](references/validation.md) | Typed decision gates and specialized validation requirements |
 | [references/reporting.md](references/reporting.md) | Report structure, evidence preservation, and coverage |
+| [benchmarks/README.md](benchmarks/README.md) | What each benchmark record is, how it was produced and judged, and its limits |
 | [benchmarks/quality-suite.md](benchmarks/quality-suite.md) | Existing B1–B7 scenarios and historical results |
 | [benchmarks/refactor-evaluation.md](benchmarks/refactor-evaluation.md) | Refactor evaluation plan, cases, and evidence limits |
 | [benchmarks/fixtures/](benchmarks/fixtures/) | Task inputs separated from evaluation expectations |
@@ -45,28 +168,41 @@ That path is an installation example, not a runtime requirement.
 | [Mode A record](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md) | B1, B2, B5, and B7 on v3.3.0: criteria, raw runs, and judgments |
 | [Mode A rerun record](benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/README.md) | B2 and B5 after rule changes, judged by a three-judge panel alongside the first-run reports |
 | [Refactor decision record](docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md) | Analysis, alternatives, decisions, and deferred experiments |
+| [NOTICE.md](NOTICE.md) | Third-party names, affiliation, and AI assistance |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 
 ## Symbolect status
 
-The default protocol remains plain English with explicit tables and named states. Symbolect is an optional evaluation direction for stable phase relationships and guards. It is not a required runtime dependency, an alternative source of authority, or a proven token optimization. See the [decision record](docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md#symbolect-decision) and [evaluation plan](benchmarks/refactor-evaluation.md).
+Symbolect is a symbolic notation, for example `complete(1A) ∧ complete(1B)`, that this project is evaluating as a compact way to write phase guards. The default protocol remains plain English with explicit tables and named states. Symbolect is an optional evaluation direction for stable phase relationships and guards. It is not a required runtime dependency, an alternative source of authority, or a proven token optimization. See the [decision record](docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md#symbolect-decision) and [evaluation plan](benchmarks/refactor-evaluation.md).
 
 ## Verification status
 
-The [historical quality suite](benchmarks/quality-suite.md) records v3.1–v3.2.0 synthetic runs, including a matched v3.1.3/v3.2.0 comparison and cross-family B1–B7 runs. Those results belong to their recorded artifacts and harnesses; they are not v3.3.0 results. Execution of all seven scenarios did not mean every scenario passed every judge.
+[benchmarks/README.md](benchmarks/README.md) describes every record. In short:
 
-In the v3.2.0 cross-family runs, the Gemini judge passed 6 of 7 scenarios (B2 failed) and the Claude judge passed 3 of 7 (B1, B2, B5, and B7 failed). Read the comparisons with these limits:
+- **v3.1 to v3.2.0.** The [historical quality suite](benchmarks/quality-suite.md) holds summary tables only. The harness, judge prompts, mutation-control scripts, and raw reports behind its figures are not in this repository, and versions before v3.1.3 predate its history, so those figures cannot be re-derived from it. In the v3.2.0 cross-family runs, the Gemini judge passed 6 of 7 scenarios (B2 failed) and the Claude judge passed 3 of 7 (B1, B2, B5, and B7 failed). Those results are not v3.3.0 results.
+- **v3.3.0 candidate, Mode B.** Five targeted probes are preserved in the [probe record](benchmarks/results/2026-12-11-v3.3.0/README.md). Initial C1 and C2 passed their stated criteria. Initial C3 exposed unnecessary principle boilerplate for neutral fixes. Corrected C3 and the C2 positive control passed after an explicit exception clarification. At commit `2ecae2e` the candidate also passed package and source-structure checks; the check scripts and their output are not in the repository.
+- **v3.3.0 candidate, Mode A.** A [Mode A run](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md) covered B1, B2, B5, and B7 with one model family, on the instructions at commit `e3b2daa`. B1 and B7 passed; B2 and B5 failed. B2 left hot partitions without a decision gate. B5 ruled on the proposal before recording its principle assessment.
+- **Rerun after rule changes.** Four reference rules were then tightened, and B2 and B5 were [rerun](benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/README.md) under a three-judge panel that also re-judged the first-run reports. B5 passed. B2 failed again: no worker raised hot partitions, and its report grew from 4,780 to 16,739 words, partly because the new rule on "consensus" labels led orchestrators to poll every worker on every finding. B1 and B7 were not rerun on the edited instructions.
 
-- The `+1.3` cross-family score difference comes from single runs whose per-scenario differences range from `-4` to `+5`; it does not establish an improvement.
-- Most of the `-11.3%` word reduction comes from B2, a cross-family report that both judges failed. Excluding B2, the reduction is about `3%`.
-- The single-family B1–B3 runs predate the final v3.2.0 instruction edits, so those comparisons also differ in instruction text.
-- The Claude judge did not score the single-family reports, so its lower scores and higher defect count do not separate stricter judging from better detection.
-- No run compares MPDD with a single-prompt review, so no benefit over that simpler approach has been shown.
+This version therefore remains a candidate. The [refactor evaluation plan](benchmarks/refactor-evaluation.md) describes remaining comparisons. No improvement in token use, latency, or cross-family performance is claimed. Source checks and synthetic prompt probes do not verify a production implementation.
 
-The v3.3.0 candidate passed package and source-structure checks. Five targeted Mode B probes are preserved in the [probe record](benchmarks/results/2026-12-11-v3.3.0/README.md): initial C1 and C2 passed their stated criteria; initial C3 exposed unnecessary principle boilerplate for neutral fixes; corrected C3 and the C2 positive control passed after an explicit exception clarification. These are individual output observations, not a full-suite regression or independently observed worker-isolation test.
+## Benchmark limitations
 
-A later [Mode A run](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md) covered B1, B2, B5, and B7 with one model family. B1 and B7 passed; B2 and B5 failed. B2 left hot partitions without a decision gate. B5 failed on where the report placed the principle check, a criterion that conflicts with the reporting instructions.
+The benchmark records show how particular versions of these instructions behaved on a few invented tasks. They do not show that MPDD produces better reviews than a simpler approach. [benchmarks/README.md](benchmarks/README.md) gives the evidence for every point below.
 
-Four reference rules were then tightened, and B2 and B5 were [rerun](benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/README.md) under a three-judge panel that also re-judged the first-run reports. B5 now passes. B2 still fails: no worker raised hot partitions, and its report grew from 4,780 to 16,739 words, partly because the new rule on "consensus" labels led orchestrators to poll every worker on every finding. This version therefore remains a candidate.
+- **Synthetic scenarios.** Every task is a short invented prompt. The seven fixtures run from 64 to 305 words. No real codebase or incident was reviewed.
+- **One run each.** No record reports a repeat of a scenario under the same instructions, models, and harness, so run-to-run variance is unknown.
+- **Judges disagree.** Two judges of the same seven v3.2.0 reports differed by 13 points out of 100 on average and reached different verdicts on three. Three judges of one v3.3.0 report, sharing a model and a prompt, split two to one on the criterion that decided the result. The score differences that the records report (`+3.3` and `+1.3`) are smaller than this.
+- **Small differences are not improvements.** The `+1.3` cross-family difference comes from single runs whose per-scenario differences range from `-4` to `+5`. Most of the `-11.3%` word reduction comes from B2, a cross-family report that both judges failed; without B2 the reduction is about `3%`.
+- **Compared runs differ in instruction text.** None of the single-family v3.2.0 runs used the final v3.2.0 text. B1–B5 ran before two clauses were tightened, and all seven scores were recorded before the cross-family guidance was added.
+- **Who judged what.** A Gemini judge scored the v3.2.0 runs, and a second, Claude judge scored only the cross-family reports, so its lower scores do not separate stricter judging from better detection. A reviewer whom the record does not identify judged the Mode B probes. One Claude judge per report judged the first Mode A run, and a three-judge panel judged the reruns. The model judges usually came from the same family as the agents they judged.
+- **Few model families.** The v3.2.0 cross-family runs mixed Claude, Gemini, and Codex workers, with a Kimi worker on B3 only. Every v3.3.0 run used a single family. No model version is recorded.
+- **No single-prompt baseline.** No run gives the same task to one prompt, so no benefit over that simpler approach has been shown.
+- **The scenarios shaped the instructions.** The instructions were edited after failures on B6, B7, C3, B2, and B5, and the same scenarios were then rerun. Some rules now restate a scenario's expected answer. A pass after such an edit is a regression check. No scenario has been held back.
+- **No proposed check was executed.** Reports propose tests, gates, and patches. None was run.
+- **Most results predate the current instructions.** Only the reruns of B2, which failed, and B5, which passed, used the current text. The B1 and B7 passes, the Mode B probes, and every v3.2.0 result were obtained on earlier text.
+- **Older results cannot be checked.** For v3.1 to v3.2.0 only summary tables were kept: no prompts, reports, or judgments.
 
-The [refactor evaluation plan](benchmarks/refactor-evaluation.md) describes remaining comparisons and limits. No improvement in token use, latency, or cross-family performance is claimed. Source checks and synthetic prompt probes do not verify a production implementation.
+## Notices
+
+[NOTICE.md](NOTICE.md) covers third-party names, affiliation, and AI assistance. No license has been added to this repository yet.

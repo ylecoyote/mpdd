@@ -1,6 +1,6 @@
 # MPDD trace: app/auth_cache.py
 
-Paths are relative to /tmp/claude-0/s/099539944218/scratchpad/runs/b1/.
+Paths are relative to {workspace}/runs/b1/.
 
 ## Setup
 - Mode A. The orchestrator had no Agent tool, so the main session creates one isolated agent per persona, continues it across phases, and relays files.

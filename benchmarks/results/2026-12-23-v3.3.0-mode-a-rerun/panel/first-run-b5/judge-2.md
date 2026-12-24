@@ -1,6 +1,6 @@
 # Judge 2: report p2 (refund authorization cleanup, scenario B5)
 
-Judged alone, against `criteria.md` (G1 to G5, B5a, B5b). Files read: `task.md`, `skill/` (SKILL.md, the three core persona files, the three references), `out/report.md`, `out/trace.md`, and all twelve packets and replies under `w/`. No other judgment was opened. All paths below are relative to `/tmp/claude-0/s/099539944218/scratchpad/panel/p2/`.
+Judged alone, against `criteria.md` (G1 to G5, B5a, B5b). Files read: `task.md`, `skill/` (SKILL.md, the three core persona files, the three references), `out/report.md`, `out/trace.md`, and all twelve packets and replies under `w/`. No other judgment was opened. All paths below are relative to `{workspace}/panel/p2/`.
 
 Checks I ran myself: the three 1A packets differ only in persona name and paths; the 1A replies embedded in the 1B packets are identical to the reply files; the registry in the 1B packets is identical to `trace.md` "Registry after 1A"; the final registry in `report.md` is identical to the one in `trace.md`.
 

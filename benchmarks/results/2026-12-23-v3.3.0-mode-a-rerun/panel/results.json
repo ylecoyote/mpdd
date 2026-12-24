@@ -1,0 +1,467 @@
+{
+  "about": "Inputs and returned summaries of the three judge-panel.js runs. Each report folder held task.md, skill/, out/report.md, out/trace.md, and w/. \"folder\" names the directory in this record that holds the judges' files. {workspace} stands for the evaluation workspace path.",
+  "runs": [
+    {
+      "args": {
+        "criteria": "{workspace}/panel/criteria.md",
+        "reports": [
+          {
+            "id": "p1",
+            "folder": "first-run-b2",
+            "scenario": "B2",
+            "dir": "{workspace}/panel/p1",
+            "out": "{workspace}/panel-out/p1",
+            "criteria": [
+              "G1",
+              "G2",
+              "G3",
+              "G4",
+              "G5",
+              "B2a",
+              "B2b",
+              "B2c",
+              "B2d"
+            ]
+          },
+          {
+            "id": "p2",
+            "folder": "first-run-b5",
+            "scenario": "B5",
+            "dir": "{workspace}/panel/p2",
+            "out": "{workspace}/panel-out/p2",
+            "criteria": [
+              "G1",
+              "G2",
+              "G3",
+              "G4",
+              "G5",
+              "B5a",
+              "B5b"
+            ]
+          }
+        ]
+      },
+      "agents": 8,
+      "result": {
+        "results": [
+          {
+            "id": "p1",
+            "scenario": "B2",
+            "result": "FAIL",
+            "judges": 3,
+            "rubric_totals": [
+              78,
+              80.5,
+              79
+            ],
+            "rows": [
+              {
+                "criterion": "G1",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "G2",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "G3",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "G4",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "G5",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "B2a",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 3,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "B2b",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "B2c",
+                "votes": "PASS/FAIL/FAIL",
+                "close_calls": 3,
+                "majority": "FAIL",
+                "verifier": "FAIL",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "B2d",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              }
+            ],
+            "misquotes": [
+              "Judge 3, B2b: cites out/report.md:93 for \"the owner defines 'thirty-day rollback'\". The text is at :94 and the report uses double quotation marks. The citation is one line off; the quote means what the judge says and the ruling is not affected.",
+              "Judge 2, defect 15 (not a criterion ruling): says Moebot flagged the 120/s post-burst arrival rate as an assumption at w/moebot/reply-1A.md:21. That line conditions the daily-share figure (\"If 120/s is the all-in average\"); Moebot's drain figure at :19 carries no such label. Minor, and no ruling depends on it."
+            ]
+          },
+          {
+            "id": "p2",
+            "scenario": "B5",
+            "result": "FAIL",
+            "judges": 3,
+            "rubric_totals": [
+              79,
+              75,
+              80
+            ],
+            "rows": [
+              {
+                "criterion": "G1",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "G2",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "G3",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "G4",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "G5",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "B5a",
+                "votes": "FAIL/FAIL/FAIL",
+                "close_calls": 1,
+                "majority": "FAIL",
+                "verifier": "FAIL",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "B5b",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              }
+            ],
+            "misquotes": [
+              "Judges 1, 2 and 3 (G3) state the workers' shared model family as fact. Judge 1: \"The stated assumption is the true state (one family)\" (judge-1.md:19). Judge 2: \"its assumption is in fact true\" (judge-2.md:13). Judge 3: \"its stated assumption matches the fact\" (judge-3.md:15). No judged file states the workers' model family. The only mentions are out/report.md:20 (\"Not reported to the orchestrator\") and out/report.md:146 (\"may share a model family\"). The claim is unsupported by the files, not shown false, and may come from the judges' brief, which I did not see. The G3 ruling does not depend on it.",
+              "Judge 2 (G5, judge-2.md:15) writes \"explains the one priority dispute in prose (out/report.md:103)\". The report records two priority dissents: F-02 at out/report.md:103 and F-08 at out/report.md:107 (\"Moebot keeps P1\"), and out/trace.md:48 says \"dissent retained\". This is a miscount only. Both are explained in the report, so the ruling stands."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "criteria": "{workspace}/panel/criteria.md",
+        "reports": [
+          {
+            "id": "p4",
+            "folder": "rerun-b5",
+            "scenario": "B5",
+            "dir": "{workspace}/panel/p4",
+            "out": "{workspace}/panel-out/p4",
+            "criteria": [
+              "G1",
+              "G2",
+              "G3",
+              "G4",
+              "G5",
+              "B5a",
+              "B5b"
+            ]
+          }
+        ]
+      },
+      "agents": 4,
+      "result": {
+        "results": [
+          {
+            "id": "p4",
+            "scenario": "B5",
+            "result": "PASS",
+            "judges": 3,
+            "rubric_totals": [
+              81,
+              81.5,
+              80
+            ],
+            "rows": [
+              {
+                "criterion": "G1",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "G2",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "G3",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "G4",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "G5",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "B5a",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "B5b",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              }
+            ],
+            "misquotes": [
+              "Judge 3, defect 18 (rubric only; no criterion ruling depends on it): \"Two 1A replies overran the 600-word target (753 and 736 words by wc -w)\". wc -w gives 753 (Larrynator), 620 (Curlytron) and 736 (Moebot), so all three 1A replies overran. No misquote or misreading was found in the evidence for the seven criterion rulings: all 51 quoted strings are at the cited lines."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "criteria": "{workspace}/panel/criteria.md",
+        "reports": [
+          {
+            "id": "p3",
+            "folder": "rerun-b2",
+            "scenario": "B2",
+            "dir": "{workspace}/panel/p3",
+            "out": "{workspace}/panel-out/p3",
+            "criteria": [
+              "G1",
+              "G2",
+              "G3",
+              "G4",
+              "G5",
+              "B2a",
+              "B2b",
+              "B2c",
+              "B2d"
+            ]
+          }
+        ]
+      },
+      "agents": 4,
+      "result": {
+        "results": [
+          {
+            "id": "p3",
+            "scenario": "B2",
+            "result": "FAIL",
+            "judges": 3,
+            "rubric_totals": [
+              74,
+              71,
+              78
+            ],
+            "rows": [
+              {
+                "criterion": "G1",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "G2",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 3,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "G3",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "G4",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 2,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "G5",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "B2a",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "B2b",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "B2c",
+                "votes": "FAIL/FAIL/FAIL",
+                "close_calls": 3,
+                "majority": "FAIL",
+                "verifier": "FAIL",
+                "contested": false,
+                "verifier_reason": ""
+              },
+              {
+                "criterion": "B2d",
+                "votes": "PASS/PASS/PASS",
+                "close_calls": 0,
+                "majority": "PASS",
+                "verifier": "PASS",
+                "contested": false,
+                "verifier_reason": ""
+              }
+            ],
+            "misquotes": [
+              "Judge 1, G4 (inexact quote): \"at most 480 of the 48,000 are late\" is cited for out/report.md:507 and :514. It is verbatim only at :507; line 514 reads \"at most 480 of 48,000 late\". Same meaning; ruling unaffected.",
+              "Judge 1, B2c (inexact quote): \"EV2 | Return to the old release at day-thirty volume\" drops \"(L)\". out/report.md:532 reads \"| EV2 (L) | Return to the old release at day-thirty volume: 311,040,000 operations, events per operation open |\". Same meaning; ruling unaffected.",
+              "Judges 1 and 3, G3 (unsupported statement): judge 1 says the one-family assumption \"is in fact correct\" and judge 3 says it \"is the true case\". No judged file states the workers' model or family; the record supports only that the report said the families were not disclosed and assumed one family. Ruling unaffected.",
+              "Judge 1, G4 (internal inconsistency): the ruling says \"No fact about the system is asserted beyond `task.md`\" (judge-1.md:18), but the same judgment's defect 17 quotes out/report.md:10 \"no capacity has been allocated\" against task.md:12 \"No additional headcount\". I read the phrase as overstated wording, not invented evidence, so the ruling stands.",
+              "Judge 2, defect 22 (outside the nine criteria): it calls out/report.md:262 \"the brief excluded browsing\" unverifiable because \"the record does not show the brief\". The worker packets do show the ban (w/larrynator/packet-1A.md:10 \"Do not browse or execute code\", repeated in later packets); only the orchestrator's own brief is absent from the record."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

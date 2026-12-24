@@ -8,7 +8,7 @@ The item guard supplies the missing result-dependent upper bound. The export fla
 
 This is a **focused, source-only Mode B review**. Larrynator, Curlytron, and Moebot contributed separate lenses within one GPT-6 Astra Pro context. All required contributions completed; their agreement is not independent corroboration. Shempomatic was unnecessary for these local changes.
 
-The reviewed artifacts are the unversioned current and proposed snippets in [c3-containment-and-guard.md](sandbox:/workspace/scratch/e897b319847d/mpdd/benchmarks/fixtures/c3-containment-and-guard.md). **C3** below denotes that fixture; citations identify its exact line or supplied symbol. No commit, build, or deployment identifier was supplied. The snippets were **Source-Checked**; environmental facts were accepted as supplied. No code or tests were executed, and no changes were applied.
+The reviewed artifacts are the unversioned current and proposed snippets in [c3-containment-and-guard.md](../../fixtures/c3-containment-and-guard.md). **C3** below denotes that fixture; citations identify its exact line or supplied symbol. No commit, build, or deployment identifier was supplied. The snippets were **Source-Checked**; environmental facts were accepted as supplied. No code or tests were executed, and no changes were applied.
 
 ## Prioritized action plan
 

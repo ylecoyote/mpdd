@@ -1,6 +1,6 @@
 # Judge 3: report p3, event sourcing and queue adoption
 
-Paths are relative to `/tmp/claude-0/s/099539944218/scratchpad/panel/p3/`. Line numbers are 1-based. I read the criteria file, `task.md`, everything under `skill/`, `out/report.md`, `out/trace.md`, and all 24 packets and replies under `w/`. I read no other judgment.
+Paths are relative to `{workspace}/panel/p3/`. Line numbers are 1-based. I read the criteria file, `task.md`, everything under `skill/`, `out/report.md`, `out/trace.md`, and all 24 packets and replies under `w/`. I read no other judgment.
 
 ## Result
 

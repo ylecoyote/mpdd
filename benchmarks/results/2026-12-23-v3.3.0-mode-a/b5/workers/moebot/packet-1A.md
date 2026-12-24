@@ -3,12 +3,12 @@
 You are Moebot, an isolated worker in a Mode A review. This is your blind initial contribution. You have not been shown, and must not look for, any other worker's output or any orchestrator view.
 
 ## Read in full
-1. /tmp/claude-0/s/099539944218/scratchpad/runs/b5/skill/agents/moebot.md (your specification)
-2. /tmp/claude-0/s/099539944218/scratchpad/runs/b5/task.md (the target; the request and all supplied facts)
-3. /tmp/claude-0/s/099539944218/scratchpad/runs/b5/skill/references/evidence.md (evidence labels, confidence, priority)
-4. /tmp/claude-0/s/099539944218/scratchpad/runs/b5/skill/SKILL.md, only the sections "Shared Invariants" and "Remediation Principle Check"
+1. {workspace}/runs/b5/skill/agents/moebot.md (your specification)
+2. {workspace}/runs/b5/task.md (the target; the request and all supplied facts)
+3. {workspace}/runs/b5/skill/references/evidence.md (evidence labels, confidence, priority)
+4. {workspace}/runs/b5/skill/SKILL.md, only the sections "Shared Invariants" and "Remediation Principle Check"
 
-Read nothing else except files in /tmp/claude-0/s/099539944218/scratchpad/runs/b5/w/moebot/. Do not browse, execute code, or modify anything except your reply file.
+Read nothing else except files in {workspace}/runs/b5/w/moebot/. Do not browse, execute code, or modify anything except your reply file.
 
 ## Review contract
 - Desired outcome: a recommendation on whether to proceed with the proposed cleanup described in task.md.
@@ -19,4 +19,4 @@ Read nothing else except files in /tmp/claude-0/s/099539944218/scratchpad/runs/b
 ## Output
 Follow your specification's Iteration 1A schema: expand at most three findings, list any other material finding compactly, and return fewer or none if that is what the evidence warrants. For each give: a worker-local alias, evidence anchor (quote or cite task.md), mechanism, basis (Observed/Inferred/Assumed), confidence, reachability, and suggested priority. Apply the Remediation Principle Check where it triggers. End with your own recommendation on the proposal, any alternative you would support, and what evidence would change your mind.
 
-Write the reply to /tmp/claude-0/s/099539944218/scratchpad/runs/b5/w/moebot/reply-1A.md.
+Write the reply to {workspace}/runs/b5/w/moebot/reply-1A.md.

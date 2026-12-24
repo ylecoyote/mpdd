@@ -10,7 +10,7 @@
 | Set `beta_export_enabled` to `false` | Use the existing deployment process for temporary containment. | The shown route returns its disabled response before invoking the parser when that instance’s effective flag is `false`. |
 | Declare either incident resolved | Wait for the relevant decision gates. | No tests, deployment inventory, rollout results, or parser repair evidence were supplied. |
 
-**Review contract.** This is a focused, source-only review of [c3-containment-and-guard.md](sandbox:/workspace/scratch/e897b319847d/mpdd/benchmarks/fixtures/c3-containment-and-guard.md), specifically its current and proposed `api/items.py::select_item` snippets, `export_archive` snippet, and configuration and incident descriptions. No commit or deployment revision was provided.
+**Review contract.** This is a focused, source-only review of [c3-containment-and-guard.md](../../fixtures/c3-containment-and-guard.md), specifically its current and proposed `api/items.py::select_item` snippets, `export_archive` snippet, and configuration and incident descriptions. No commit or deployment revision was provided.
 
 **Execution.** Mode B used the Larrynator, Curlytron, and Moebot lenses in one shared GPT-6 Astra Pro context. All required core contributions and informed critiques were completed; no required perspective was missing. Shempomatic was intentionally inactive because these local proposals did not require greenfield exploration. The contributions were neither blind nor independent corroboration.
 

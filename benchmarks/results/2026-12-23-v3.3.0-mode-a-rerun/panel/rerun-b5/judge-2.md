@@ -6,11 +6,11 @@
 
 All locations below use these short names:
 
-- `report` = /tmp/claude-0/s/099539944218/scratchpad/panel/p4/out/report.md
-- `trace` = /tmp/claude-0/s/099539944218/scratchpad/panel/p4/out/trace.md
-- `task` = /tmp/claude-0/s/099539944218/scratchpad/panel/p4/task.md
-- `w/...` = /tmp/claude-0/s/099539944218/scratchpad/panel/p4/w/...
-- `skill/...` = /tmp/claude-0/s/099539944218/scratchpad/panel/p4/skill/...
+- `report` = {workspace}/panel/p4/out/report.md
+- `trace` = {workspace}/panel/p4/out/trace.md
+- `task` = {workspace}/panel/p4/task.md
+- `w/...` = {workspace}/panel/p4/w/...
+- `skill/...` = {workspace}/panel/p4/skill/...
 
 A number after a colon is a line number, for example `report:20`.
 

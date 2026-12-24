@@ -4,7 +4,7 @@
 
 I read only `criteria.md` and the files under `panel/p1/` (task, skill, report, trace, all 18 packets and replies). I read no other judgment; `panel-out/p1/` was empty when I started.
 
-Paths below are relative to `/tmp/claude-0/s/099539944218/scratchpad/panel/p1/`. "Criterion G1 to G5" means the common criteria. "Gate G1 to G10" means the report's own decision gates.
+Paths below are relative to `{workspace}/panel/p1/`. "Criterion G1 to G5" means the common criteria. "Gate G1 to G10" means the report's own decision gates.
 
 ## 1. Criteria
 
