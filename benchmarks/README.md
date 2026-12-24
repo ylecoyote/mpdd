@@ -111,13 +111,13 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 
 ### results/2026-12-11-v3.3.0: Mode B probes of C1 to C3
 
-**How the runs were produced.** Five fresh sessions of one OpenAI-family model each received the prompt quoted in the record: follow `SKILL.md` on one fixture, in Mode B, reading only the skill files and that fixture. C1, C2, and C3 ran on the first v3.3.0 candidate (commit `14231d6`). C3 failed, the instructions were corrected (commit `2ecae2e`), and C2 and C3 were run again. C1 was not.
+**How the runs were produced.** Five fresh sessions of one OpenAI-family model each received the prompt quoted in the record: follow `SKILL.md` on one fixture, in Mode B, reading only the skill files and that fixture. C1, C2, and C3 ran on the first v3.3.0 candidate (commit `e1a6403`). C3 failed, the instructions were corrected (commit `35fe5b7`), and C2 and C3 were run again. C1 was not.
 
 **How they were judged.** A "separate reviewer" compared each saved report with the expected answers in refactor-evaluation.md and ruled pass or fail. There was no score and no blinding. The record does not say whether the reviewer was a person or a model, and the reviewer's notes were not kept.
 
 **Results.** C1 and C2 passed. C3 failed: the report printed principle assessments for two trivial fixes. After the correction, C3 passed and C2 still passed.
 
-**What was kept.** The five reports as written, apart from three links replaced as that record describes, the prompt, and two manifests of SHA-256 hashes. The hashes match the instruction files at commits `14231d6` and `2ecae2e`.
+**What was kept.** The five reports as written, apart from three links replaced as that record describes, the prompt, and two manifests of SHA-256 hashes. The hashes match the instruction files at commits `e1a6403` and `35fe5b7`.
 
 **Limits.**
 
@@ -127,12 +127,12 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 - C3 passed only after an edit made in response to its failure, so that pass is a regression check.
 - C1 was never run on the corrected text.
 - Messages sent to the sessions while they ran are described but not quoted.
-- Each saved report begins and ends with a marker line that neither the MPDD instructions nor the quoted prompt contains. The record does not say where the marker comes from.
+- Each saved report began and ended with a marker line that neither the MPDD instructions nor the quoted prompt contains. The host session therefore added something of its own. The marker lines have been replaced with "[response marker removed]".
 - The instructions have been edited twice since: first the four persona files and the finding dispositions, then all three reference files. The probes were not repeated.
 
 ### results/2026-12-23-v3.3.0-mode-a: Mode A run of B1, B2, B5, and B7
 
-**How the runs were produced.** The instructions were those at commit `e3b2daa`. Each scenario had a fresh orchestrator and three fresh persona workers, all Claude models. Shempomatic was not used. The host did not let an orchestrator create workers, so a coordinating session created them and carried files between them. The orchestrator wrote a packet for each worker and received a reply. Every packet and reply is kept under each scenario's `workers/` folder.
+**How the runs were produced.** The instructions were those at commit `cac1bae`. Each scenario had a fresh orchestrator and three fresh persona workers, all Claude models. Shempomatic was not used. The host did not let an orchestrator create workers, so a coordinating session created them and carried files between them. The orchestrator wrote a packet for each worker and received a reply. Every packet and reply is kept under each scenario's `workers/` folder.
 
 **How they were judged.** [criteria.md](results/2026-12-23-v3.3.0-mode-a/criteria.md) lists five common criteria and two to four per scenario. A scenario passes only if all of them hold. One fresh Claude judge per scenario read the report, the orchestrator's trace, and the packets and replies. It ruled on each criterion and gave a rubric score.
 
@@ -153,7 +153,7 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 
 ### results/2026-12-23-v3.3.0-mode-a-rerun: reruns of B2 and B5, with a judging panel
 
-**What changed first.** Four rules in the three reference files were tightened to address the failures (commit `b98a8c8`). In the same commit criterion B5a was reworded: the first wording judged the order of the report, which conflicted with the instruction to lead with the decision, and the new wording judges the order of the orchestrator's own record. The other criteria are unchanged. B2 and B5 were then rerun in the same way as before.
+**What changed first.** Four rules in the three reference files were tightened to address the failures (commit `2923fb3`). In the same commit criterion B5a was reworded: the first wording judged the order of the report, which conflicted with the instruction to lead with the decision, and the new wording judges the order of the orchestrator's own record. The other criteria are unchanged. B2 and B5 were then rerun in the same way as before.
 
 **How the reports were judged.** [panel-method.md](results/2026-12-23-v3.3.0-mode-a-rerun/panel-method.md) states that it was written before any panel judge ran. Three judges rule on a report without seeing each other's work. A verifier then checks their quotations and tries to refute each majority ruling. A criterion fails if two judges fail it, and a scenario fails if any criterion fails. All four agents use one model, and their prompts are in [judge-panel.js](results/2026-12-23-v3.3.0-mode-a-rerun/panel/judge-panel.js). The panel judged four reports: the first run and the rerun of B2 and of B5. Its inputs and returned summaries are in [results.json](results/2026-12-23-v3.3.0-mode-a-rerun/panel/results.json), and the run prompts are in [harness.md](results/2026-12-23-v3.3.0-mode-a-rerun/harness.md).
 
@@ -211,14 +211,14 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 | v3.1, v3.1.1, v3.1.2 | Not in this repository | B1 to B3 averages of 89.7, 96.3, 97.0 |
 | v3.1.3 | Tag `v3.1.3` | Three format probes; the 82.0 side of the matched comparison |
 | v3.2.0 before its last edits | Not recorded | The 85.3 side of the matched comparison; first runs of B4 to B7 |
-| v3.2.0 after two clause edits | `dcb221c` | Reruns of B6 and B7 |
+| v3.2.0 after two clause edits | `25f51d0` | Reruns of B6 and B7 |
 | v3.2.0 as released | Tag `v3.2.0` (inferred; the record does not say) | Cross-family B1 to B7 |
-| First v3.3.0 candidate | `14231d6` | Mode B probes C1, C2, C3 |
-| Corrected candidate | `2ecae2e` | Reruns of Mode B probes C2 and C3 |
-| With persona safety sections and new finding dispositions | `e3b2daa` | Mode A run of B1, B2, B5, B7 |
-| With gate tracing, consensus, and adjudication-order rules | `b98a8c8` | Mode A reruns of B2 and B5 |
+| First v3.3.0 candidate | `e1a6403` | Mode B probes C1, C2, C3 |
+| Corrected candidate | `35fe5b7` | Reruns of Mode B probes C2 and C3 |
+| With persona safety sections and new finding dispositions | `cac1bae` | Mode A run of B1, B2, B5, B7 |
+| With gate tracing, consensus, and adjudication-order rules | `2923fb3` | Mode A reruns of B2 and B5 |
 
-| Current text, with one phrase reworded | `6354379` | Matched rerun of B1, B2, B5, B7 |
+| Current text, with one phrase reworded | `ada2c71` | Matched rerun of B1, B2, B5, B7 |
 
 Only the last row describes the current instruction files: two passes (B5, B7) and two failures (B1, B2).
 
@@ -227,11 +227,11 @@ Only the last row describes the current instruction files: two passes (B5, B7) a
 To confirm that a record used the instruction files it names, hash a file at the named commit and compare it with the record's manifest. Run this from the repository root (on macOS use `shasum -a 256`):
 
 ```sh
-git show e3b2daa:references/evidence.md | sha256sum
+git show cac1bae:references/evidence.md | sha256sum
 grep '"references/evidence.md"' benchmarks/results/2026-12-23-v3.3.0-mode-a/manifest.json
 ```
 
-This works for the eight instruction files. A manifest's other entries are not in the commit it names. The B fixtures and the first criteria entered in `12f00ad` with the first Mode A results, the panel method in `9021f6f`, and the judges' prompts and criteria file in `0084bbb` with the panel's outputs. So the history can confirm that the panel method was committed before the outputs, but not when the judges' prompts were written.
+This works for the eight instruction files. A manifest's other entries are not in the commit it names. The B fixtures and the first criteria entered in `78a81e5` with the first Mode A results, the panel method in `d7ef0b9`, and the judges' prompts and criteria file in `5c9dce8` with the panel's outputs. So the history can confirm that the panel method was committed before the outputs, but not when the judges' prompts were written.
 
 To try a scenario yourself, use the prompt template in [refactor-evaluation.md](refactor-evaluation.md#running-blind-task-probes) with one fixture. Give the model under test only the skill files and the fixture.
 

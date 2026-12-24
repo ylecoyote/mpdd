@@ -25,7 +25,7 @@ Word counts are of the reports as written. The stored B5 rerun report is one wor
 
 ## What changed between the runs
 
-- **Instructions:** commit `b98a8c8` tightened four rules in `references/`. Trace every potentially blocking finding to a gate that tests it. Do not derive a requirement from a figure the analysis found invalid. Write the principle assessment before its ruling. Reserve "consensus" for findings that every persona supported.
+- **Instructions:** commit `2923fb3` tightened four rules in `references/`. Trace every potentially blocking finding to a gate that tests it. Do not derive a requirement from a figure the analysis found invalid. Write the principle assessment before its ruling. Reserve "consensus" for findings that every persona supported.
 - **Criteria:** B5a was reworded before the rerun, because its first wording conflicted with the instruction to lead reports with the decision. The B2 criteria did not change.
 - **Judging:** a [panel](panel-method.md) replaced the single judge. Its method was committed and pushed at 23:11 UTC on 2026-12-23, before the first panel judge was started. The repository history can confirm the commit time, not the start time.
 
@@ -35,7 +35,7 @@ Word counts are of the reports as written. The stored B5 rerun report is one wor
 - **Panel:** three independent judges ruled on each report. A verifier then checked their quotes and tried to refute each majority ruling. It refuted none. The prompts and the decision rule are in [judge-panel.js](panel/judge-panel.js), and the panel's inputs and returned summaries are in [results.json](panel/results.json). The judges' files use the folder labels `p1` to `p4`, which [harness.md](harness.md) maps to the four reports.
 - **Version label:** judges were not told which instruction version produced a report. Each was given the instruction files that run followed, so this is not blinding. They received the [criteria lines](panel/criteria-for-judges.md) without commentary.
 - **Models:** all agents were from one model family. The run agents used the same model as the first run. The panel used a different version, which is why it re-judged the first-run reports. Model identifiers are not recorded in this repository. The reasoning-effort setting differed between the runs, as the findings above describe.
-- **Files:** inputs are hashed in the [manifest](manifest.json). Its commit covers the eight instruction files; the panel method entered the repository in `9021f6f`, and the judges' prompts and criteria file in `0084bbb`, together with the outputs. Raw outputs are verbatim, with two exceptions: a model version name was replaced with "[model version removed]" in the B5 rerun report and in the judgments that quote it, and the evaluation workspace path was replaced with `{workspace}`.
+- **Files:** inputs are hashed in the [manifest](manifest.json). Its commit covers the eight instruction files; the panel method entered the repository in `d7ef0b9`, and the judges' prompts and criteria file in `5c9dce8`, together with the outputs. Raw outputs are verbatim, with two exceptions: a model version name was replaced with "[model version removed]" in the B5 rerun report and in the judgments that quote it, and the evaluation workspace path was replaced with `{workspace}`.
 
 ## Limits
 

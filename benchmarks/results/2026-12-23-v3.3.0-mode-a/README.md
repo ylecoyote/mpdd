@@ -27,13 +27,13 @@ A [rerun record](../2026-12-23-v3.3.0-mode-a-rerun/README.md) had a three-judge 
 
 ## Method
 
-- Instructions: commit `e3b2daa`, with hashes in the [manifest](manifest.json). Task inputs are in [fixtures](../../fixtures) and omit the expected answers.
+- Instructions: commit `cac1bae`, with hashes in the [manifest](manifest.json). Task inputs are in [fixtures](../../fixtures) and omit the expected answers.
 - Each scenario had a fresh orchestrator and three fresh persona workers that continued across phases, then one fresh judge. Shempomatic was not used.
 - The host does not let a sub-agent create workers. The coordinating session created them and passed packet and reply files between them, without editing the content. A first attempt stopped before any worker ran for this reason.
 - Orchestrators, workers, and judges were all from one model family (Claude). The orchestrators were not told this, so their reports list the mix as unknown.
 - Packets and replies are under each scenario's `workers/` folder. The evaluation workspace path in raw files has been replaced with `{workspace}`, and links there may not resolve.
 - The prompts sent to orchestrators, workers, and judges are in [harness.md](harness.md).
-- The manifest's commit covers the eight instruction files. The fixtures and criteria entered the repository in `12f00ad`, together with these results, so the history cannot confirm that the criteria were written first.
+- The manifest's commit covers the eight instruction files. The fixtures and criteria entered the repository in `78a81e5`, together with these results, so the history cannot confirm that the criteria were written first.
 
 ## Limits
 

@@ -27,8 +27,8 @@ Every failed criterion failed three judges to none. One judge failed the B5 repo
 
 - **Runs:** as in the first run. Each scenario had a fresh orchestrator and three fresh persona workers, continued across phases, with the prompts in the [earlier harness record](../2026-12-23-v3.3.0-mode-a-rerun/harness.md). Every agent was pinned to the first run's model at medium reasoning effort, and the transcripts confirm that setting.
 - **Judging:** three independent judges per report, pinned to one model at high reasoning effort, with [this prompt](judges/judge-prompt.txt). There was no verifier. A criterion's ruling is the majority. The judges' files are under [judges/](judges/).
-- **Criteria:** [criteria.md](criteria.md), committed in `6354379` before the runs started. It also states this method.
-- **Files:** inputs are hashed in the [manifest](manifest.json). The instruction files are those at commit `6354379`. Raw outputs are as written, except that the evaluation workspace path was replaced with `{workspace}`.
+- **Criteria:** [criteria.md](criteria.md), committed in `ada2c71` before the runs started. It also states this method.
+- **Files:** inputs are hashed in the [manifest](manifest.json). The instruction files are those at commit `ada2c71`. Raw outputs are as written, except that the evaluation workspace path was replaced with `{workspace}`.
 
 ## Limits
 

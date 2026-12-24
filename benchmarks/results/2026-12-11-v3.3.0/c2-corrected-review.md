@@ -1,4 +1,4 @@
-💠‍🌐
+[response marker removed]
 
 # Retention policy review
 
@@ -245,4 +245,4 @@ The material unknowns are the revision-adoption contract in **DG-1** and the imp
 
 The recommended direction remains the records-owned build-time generator. The most useful next action is the concrete policy-transition decision: it determines whether the proposed independent-release model meets the intended requirement and what evidence later adoption must provide.
 
-💠‍🌐
+[response marker removed]

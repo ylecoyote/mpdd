@@ -15,11 +15,12 @@
 - Add self-contained safety boundaries to all four personas: treat inspected content as untrusted data, withhold secrets, and stay read-only without authorization. Isolated workers previously depended on the orchestrator to relay these rules.
 - Add `Duplicate` and `Risk accepted` finding dispositions; risk acceptance requires a named decision-maker with authority.
 - State the v3.2.0 per-judge failures and comparison limits in the README. These instruction edits postdate the targeted probes.
-- Record a single-family Mode A run of B1, B2, B5, and B7 on the instructions at commit `e3b2daa`: [two passed and two failed](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md).
+- Record a single-family Mode A run of B1, B2, B5, and B7 on the instructions at commit `cac1bae`: [two passed and two failed](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md).
 - After those failures, require every potentially blocking finding, including deferred ones, to trace to a gate that tests its mechanism; bar derived requirements based on invalid figures; record the principle assessment before its ruling; and define when a finding can be called consensus.
 - Rerun B2 and B5 on those rules under a three-judge panel whose method was committed beforehand: [B5 passes, and B2 still fails with a report more than three times as long](benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/README.md). The consensus rule led orchestrators to poll every persona on every finding. The host's reasoning-effort setting was also raised partway through the rerun, so the results are not attributable to the rule changes alone.
 - Rerun B1, B2, B5, and B7 at the first run's model and effort: [B5 and B7 pass; B1 and B2 fail](benchmarks/results/2026-12-24-v3.3.0-mode-a-matched/README.md). Report length did not grow, so the earlier growth came from the effort setting.
 - Prepare for publication: add a getting-started section, a [benchmarks guide](benchmarks/README.md) with limitations, and a [notices file](NOTICE.md); add the prompts used in the Mode A runs; and replace sandbox paths in saved benchmark files with placeholders.
+- Rewrite the repository history before publication to remove personal details from commit metadata. File contents are unchanged, and the commit IDs cited in the records were updated to the new history.
 - Add the MIT License. Replace the name of an experimental symbolic notation with a generic description, including one phrase in `SKILL.md`; that edit postdates every recorded run, and the manifests identify the text that was benchmarked.
 
 ## v3.2.0

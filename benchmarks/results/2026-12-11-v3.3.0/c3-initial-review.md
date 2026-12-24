@@ -1,4 +1,4 @@
-💠‍🌐
+[response marker removed]
 
 # Executive verdict and scope
 
@@ -214,4 +214,4 @@ The material gaps are the unexecuted item and route checks, the missing deployme
 
 The most useful next evidence remains the **complete serving-instance check of the startup-loaded export flag**, because it directly determines whether the proposed containment has reached the system that handles requests.
 
-💠‍🌐
+[response marker removed]

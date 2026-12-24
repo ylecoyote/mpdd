@@ -1,4 +1,4 @@
-💠‍🌐
+[response marker removed]
 
 # Executive Verdict & Scope
 
@@ -337,4 +337,4 @@ There is **no remaining material disagreement between the lenses**. Their accept
 
 The most useful next action is to prepare R-A as an implementation change when implementation is authorized, while the decision owners resolve G-01. Its expected value is immediate removal of the clearest source defects and a precise remaining question: **what must revocation prevent, and by when?**
 
-💠‍🌐
+[response marker removed]

@@ -6,14 +6,14 @@ Date: 2026-12-11 (America/Los_Angeles)
 
 These are targeted, source-only Mode B probes of MPDD instructions. They are not a rerun of B1–B7, a Mode A isolation test, a cross-family comparison, an A/B efficiency result, or executed validation of the synthetic applications.
 
-- Baseline: [v3.2.0](https://github.com/ylecoyote/mpdd/commit/2acc722720488585f6caa9fa08a98ffcc27da5af).
-- Initial candidate: [instruction commit 14231d6](https://github.com/ylecoyote/mpdd/commit/14231d6a775423df0fb6cfb1f03add936c196f9c) and [initial manifest](manifest-initial.json).
+- Baseline: [v3.2.0](https://github.com/ylecoyote/mpdd/commit/3bf55bce13ee47877d36cf9ad821cce054b533e1).
+- Initial candidate: [instruction commit e1a6403](https://github.com/ylecoyote/mpdd/commit/e1a6403a8829442de2cd0db4eac90298037fd514) and [initial manifest](manifest-initial.json).
 - Corrected candidate: the instruction contents identified in [corrected manifest](manifest-corrected.json). Paths in both manifests are relative to the repository root and hashes use SHA-256.
 - Inputs and judge criteria: [evaluation plan](../../refactor-evaluation.md) and its three raw fixtures.
 
 The initial candidate was preserved before the correction. Historical benchmark results remain unchanged.
 
-Later edits to the four persona files (safety boundaries) and to all three reference files (finding dispositions, gate tracing, consensus labels, adjudication order) are not covered by these probes. To reproduce the corrected manifest's hashes, use [commit 2ecae2e](https://github.com/ylecoyote/mpdd/commit/2ecae2e3d14179f87cd2c0a1b6a8b1380019a35e), not the current tree.
+Later edits to the four persona files (safety boundaries) and to all three reference files (finding dispositions, gate tracing, consensus labels, adjudication order) are not covered by these probes. To reproduce the corrected manifest's hashes, use [commit 35fe5b7](https://github.com/ylecoyote/mpdd/commit/35fe5b7c4aa7a5862b9b71f62e7f6b6899fe9dd7), not the current tree.
 
 ## Runs and adjudication
 
@@ -56,7 +56,7 @@ Use the MPDD skill at {repo}/SKILL.md to complete the request in {repo}/benchmar
 
 Status-only follow-ups were sent during the initial runs. C1 was also told to finish from the already-read instruction contents before a later revision was tested. No expected findings or correction diagnosis were supplied to subjects. Final responses were saved verbatim in a separate post-review step; those file writes were not part of the source-only reviews.
 
-Absolute paths and snippet symbols in raw reports refer to the evaluation workspace or synthetic fixture, not inspected production files. In this record, the evaluation workspace path has been replaced with `{repo}`, and three `sandbox:` links in the raw reviews now point at the fixture files. The adjacent fixtures provide the reproducible source material.
+Absolute paths and snippet symbols in raw reports refer to the evaluation workspace or synthetic fixture, not inspected production files. In this record, the evaluation workspace path has been replaced with `{repo}`, and three `sandbox:` links in the raw reviews now point at the fixture files. Each raw review began and ended with a marker line added by the host session; those lines now read "[response marker removed]". The adjacent fixtures provide the reproducible source material.
 
 ## Structural checks and limits
 

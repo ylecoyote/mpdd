@@ -1,4 +1,4 @@
-💠‍🌐
+[response marker removed]
 
 ## Executive verdict and scope
 
@@ -192,4 +192,4 @@ The following registry preserves the original mechanisms and claim bases. Adjudi
 
 The remaining uncertainties are concrete: the final patch has no test results, live containment lacks deployment evidence, and the parser’s defect and repair remain unexamined. Those limits do not prevent recommending the two proposals. They prevent claiming that the item incident is corrected, that every beta-serving instance is contained, or that the parser is safe to re-enable.
 
-💠‍🌐
+[response marker removed]

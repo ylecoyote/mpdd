@@ -1,4 +1,4 @@
-💠‍🌐
+[response marker removed]
 
 # Retention-policy ownership review
 
@@ -234,4 +234,4 @@ The material unknowns are the effective-revision requirement in G-01 and the imp
 
 The planning recommendation is supported: **use the records-owned build-time generator, preserve both local enforcement functions, and make revision semantics and implementation evidence explicit before adoption.**
 
-💠‍🌐
+[response marker removed]

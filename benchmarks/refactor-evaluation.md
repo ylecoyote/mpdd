@@ -12,7 +12,7 @@ Keep [quality-suite.md](quality-suite.md) as the historical B1–B7 record. Its 
 
 | Variant | Instruction package | Comparison purpose |
 | --- | --- | --- |
-| A | Unmodified v3.2.0 at `2acc722720488585f6caa9fa08a98ffcc27da5af` | Historical protocol baseline, rerun under the current harness |
+| A | Unmodified v3.2.0 at `3bf55bce13ee47877d36cf9ad821cce054b533e1` | Historical protocol baseline, rerun under the current harness |
 | B | Clarified, modularized plain-English v3.3.0 | Effect of protocol and applicability changes |
 | C | B with equivalent compact conventional tables or pseudocode | Effect of explicit compact structure |
 | D | C with equivalent selected relationships encoded in a symbolic notation | Additional effect of the notation |
