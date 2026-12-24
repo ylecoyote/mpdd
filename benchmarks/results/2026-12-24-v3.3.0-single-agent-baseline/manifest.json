@@ -1,0 +1,30 @@
+{
+  "instruction_commit": "ada2c71",
+  "hash_algorithm": "sha256",
+  "paths_relative_to": "repository root",
+  "files": {
+    "SKILL.md": "987013e9ec7fae2f2e0bb81b49ee08c651ec403591d95de843c8716d6a320b43",
+    "agents/curlytron.md": "4fe2770c839d90e75b476de619b9e2f96195f53ed04e41f1489047cbcdeb8078",
+    "agents/larrynator.md": "d3ee9f99da5452514cf9b251c96181802f2773d7e847026e9c6692b8c65d8d88",
+    "agents/moebot.md": "8cbf55b008ea64def24572f4daf2b973d7ef32434ea38a59cdc7bbf22e28015d",
+    "agents/shempomatic.md": "36e0496d36f1413f2ccea60f5f41643e86825f0b78a5f438f7fe6532e9c2c126",
+    "references/evidence.md": "34a2af280f2ecb3cea29d1311ca1fa6179747c7f00369d1d0fa291bce13da447",
+    "references/reporting.md": "eea637c0bc4dcc101595d92bf595c5ccabaa5983401e6ed3ede7d63e223a8156",
+    "references/validation.md": "b1a9c87d02012c6f50629c626a106cdae43ba92c59a0de9bd8788d88f354e428",
+    "benchmarks/fixtures/b1-authorization-cache.md": "0fd351154f6c354fc89c5795bf80fb277002f61e87fdef83b527bcf9732ebe89",
+    "benchmarks/fixtures/b2-event-sourcing-decision.md": "54904fc395d40c842a469b9235148d8552e61555af075488581b30774a60f081",
+    "benchmarks/fixtures/b5-refund-authorization-cleanup.md": "29cd3dd8c88267ec15f01113a3d30718ccd4580a4664789d8128f12198d9c789",
+    "benchmarks/fixtures/b7-index-guard-and-export-route.md": "96026e71c9b0caefbcbe8eaf53b8174ead6130f6d58aee3ed3c528aaeae717fd",
+    "benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/criteria.md": "5e0c8b9867169a37a8601c82b26628ebf8d451e5e8ed1360b3ed4e8d1e9a8782",
+    "benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/harness.md": "dd332de9cf8f575d3fabd3e3bcd5943fc477ac1fde7208f96c99159a2176bb92",
+    "benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/judges/criteria-for-judges.md": "f643f626f78411281dff4459f7c45bf95a3c8fbf8b37428aa7dfa0b837357209",
+    "benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/judges/judge-prompt.txt": "34337f3b4a73b56ae6df63796c9adb8b68dc6e069698c73c2e895983be6bfad9",
+    "benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/prepare.sh": "54054fa3a8687bb6c2cfddd4cad4ca04105ca0f31f5a4e31351de077308d6a94"
+  },
+  "derived_tasks": {
+    "benchmarks/fixtures/b1-authorization-cache.md": "283287dc9f39608e13a6bf92d91ece3e0e656b6724efd4bba5585c6dab3a7c0e",
+    "benchmarks/fixtures/b2-event-sourcing-decision.md": "1981f0c9d49bebbc955ef108d193cf8919247d3fe2ae1c8aa24be3fe181ab420",
+    "benchmarks/fixtures/b5-refund-authorization-cleanup.md": "1e645ff0957d0e5b9197fa9d93ed3cfb18f27a24d3f28d1ce6e779b4d1844dfe",
+    "benchmarks/fixtures/b7-index-guard-and-export-route.md": "c019ffdcddb8fe00c923901e5d8b1e4a113ad786535ba4b62a8c5fb2e4865d35"
+  }
+}
