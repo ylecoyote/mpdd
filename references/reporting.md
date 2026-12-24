@@ -4,7 +4,7 @@
 
 1. **Executive Verdict & Scope:** lead with the decision. State execution mode, active and missing personas, model-family mix, artifact/version, intended breadth, coverage limits, and achieved evidence/verification scope.
 2. **Prioritized Action Plan:** show findings, concrete actions, evidence status, and material dissent.
-3. **Decision Gates & First Strike:** give the consolidated validation plan and the single highest-value next command, patch, experiment, or check with its expected decision value.
+3. **Decision Gates & First Strike:** give the consolidated validation plan, stating when its gates had no persona review, and the single highest-value next command, patch, experiment, or check with its expected decision value.
 4. **Evidence, Mechanisms & Adjudications:** explain the decisive findings, relevant alternatives, substantive challenges, Accepted/Revised/Rejected outcomes, and changes to the recommendation.
 5. **Finding Dispositions & Coverage:** account for every registered finding. Include the complete findings appendix and coverage ledger for comprehensive reviews; keep focused records proportionate to their scope.
 6. **Unresolved Disagreements & Remaining Blind Spots:** report material unknowns and shared-family limitations. Reference already-described gaps rather than repeating them. State none identified when appropriate; do not invent two or three items.
@@ -29,6 +29,7 @@ Before presentation:
 - Preserve every finding's ID, meaning, original evidence basis, history, and explicit disposition. Do not merge observed and inferred mechanisms into one unqualified statement.
 - Preserve the actor, transition, and concrete failure mechanism, or link to the detailed finding containing them. For acceptance claims, also preserve the responsible component, remediation operations, limits, ownership, and failure response.
 - Define every referenced matrix, oracle, invariant, formula symbol, and acceptance threshold within the final report. A reference only to the debate, “above,” “same oracle,” or “as before” is insufficient.
+- Confirm that each anchor behind the verdict was re-read at adjudication, and name any that was not.
 - Check each "consensus" label against the last recorded position of every active persona. Include decisive adjudications and named dissent. Preserve actual architectural trade-offs, intentional principle deviations, and debt-increasing remediation obligations.
 - Keep unresolved adoption/release conditions in Decision Gates, confirm that each one is traced to a criterion or case that tests its mechanism, and label proposed checks honestly.
 - For a partial run, identify the unavailable contribution, uncompleted phase, and decisions that remain unsupported. Do not imply full protocol completion.

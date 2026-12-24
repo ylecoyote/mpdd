@@ -11,7 +11,7 @@
 
 Use Artifact Mode for code, configuration, and specifications: cite exact filepath:line, symbol, or configuration keys and the concrete failure or transition. In Strategy Mode, use quantitative bounds, explicit bottlenecks, sourced precedents, or falsifiable assumptions. Use both in Hybrid Mode.
 
-Label decisive claims Observed, Inferred, or Assumed. A source can establish a configuration value while its operational consequence remains inferred. Report confidence (High, Medium, Low) independently of priority. Cite external factual and historical claims; identify unsourced recollections as unverified. Validate the anchors that determine the verdict.
+Label decisive claims Observed, Inferred, or Assumed. A source can establish a configuration value while its operational consequence remains inferred. Report confidence (High, Medium, Low) independently of priority. Cite external factual and historical claims; identify unsourced recollections as unverified. Validate the anchors that determine the verdict: at adjudication the orchestrator re-reads each cited source behind a decisive claim. A worker's citation alone leaves support Unreviewed; that re-reading moves it to Source-Checked.
 
 State units and formal-model boundary conditions, including initial state, constant-rate assumptions, and nominal versus operational bounds. Do not derive a requirement, capacity, or threshold from a figure the analysis has found invalid or merely nominal for that purpose, even as a conditional example. Keep reachability, exploitability, or feasibility Unknown when evidence does not establish them. Use Not applicable when the dimension genuinely does not apply, rather than pretending it is known.
 
@@ -31,6 +31,15 @@ Give the existing aggregate columns explicit meanings:
 These are distinct dimensions, not a single ordered ladder. They can be rendered as labeled text inside the two aggregate columns or as structured subfields; do not add mandatory numerical scores. Keep evidence anchors, worker aliases, history, remediation details, and checks in the detailed finding linked by its ID.
 
 For example, F-07 can have basis Inferred, support Source-Checked, adjudication Accepted, confidence Medium, priority P1, and disposition Action planned. Its fix can still be Proposed and its check unexecuted. Acceptance of a claim does not verify its remediation.
+
+Rulings are made on challenges, and status.adjudication records what those rulings did to the finding's claim:
+
+- A challenge ruled Accepted is upheld, Revised is upheld in part, and Rejected is not upheld.
+- The finding is Accepted when its claim stands as registered: every decisive challenge was Rejected, or none was raised and its decisive anchors were re-read.
+- The finding is Revised when an upheld challenge narrowed or changed the claim. Append the change to its history.
+- The finding is Rejected when an upheld challenge defeats the claim.
+- When several challenges were ruled differently, Rejected takes precedence over Revised, and Revised over Accepted.
+- Leave the finding Pending, and say so, when it was neither challenged nor re-read.
 
 - Assign each canonical finding the next unused F-01, F-02, and so on. Preserve worker-origin aliases when deduplicating.
 - Keep IDs, their original mechanisms, and provenance immutable. Do not recycle or repurpose them.
@@ -71,7 +80,9 @@ Preserve material dissent. Agreement is neither independent corroboration in Mod
 Use priority independently of confidence:
 
 - **P0 — Blocker:** an established immediate release, decision, security, safety, or operational blocker requiring first action.
-- **P1 — High leverage:** material risk or improvement that does not currently block the decision or release.
+- **P1 — High leverage:** material risk or improvement that is not an established blocker.
 - **P2 — Optimization:** longer-term simplification, hardening, or efficiency improvement.
 
 A low-confidence catastrophic hypothesis may justify an urgent cheap falsification check. Do not describe the hypothesized defect as an established blocker without supporting evidence.
+
+A finding that could block an adoption or release path, but is not established, keeps its P1 or P2 priority. The Decision Gate that tests it holds that path until the gate is answered. Report the finding with its gate named and state that the path is held by the gate, not by the priority.

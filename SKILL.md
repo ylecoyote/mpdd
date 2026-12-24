@@ -93,10 +93,10 @@ This table defines phase precedence. Apply shared invariants and the proposal-de
 | 1A: Initial contributions | Scope and permitted packets ready | Receive every active contribution before 1B; register all material findings |
 | 1B: Core informed critique | All required 1A outputs available | Complete core critiques; proceed to 1C when Shempomatic is active, otherwise adjudication |
 | 1C: Shempomatic response | Active Shempomatic and every core 1B critique available | Responses and refined concepts; then adjudication |
-| Adjudication and Materiality Lock | Required 1A, 1B, and conditional 1C complete | Resolve decisive challenges; select zero to two issues for deeper work |
+| Adjudication and Materiality Lock | Required 1A, 1B, and conditional 1C complete | Re-read the anchors behind decisive claims; resolve decisive challenges; select zero to two issues for deeper work |
 | 2: Second-order analysis | Locked issues can benefit from further analysis | New interactions, resolutions, or explicit evidence gaps |
-| 3: Concrete remediation | A trigger below applies | Required concrete artifacts and consolidated validation plan |
-| Final synthesis | Required phases or a disclosed partial-run boundary reached | Registry continuity, dispositions, evidence-scoped decision, actions, and limits |
+| 3: Concrete remediation | A trigger below applies | Required concrete artifacts and persona checks for the validation plan |
+| Final synthesis | Required phases or a disclosed partial-run boundary reached | Registry continuity, dispositions, consolidated validation plan, evidence-scoped decision, actions, and limits |
 
 ### Contribution Routing and Caps
 
@@ -131,11 +131,13 @@ Convergence can eliminate another exchange, but cannot cancel these deliverables
 - **Moebot:** new regression, fuzzing, chaos, migration, or rollout checks.
 - **Shempomatic:** when selected, a compact reference flow, cheapest falsification experiment, and applicable ownership gate.
 
-Merge checks into one plan with Decision Gates and Later Hardening. Keep adoption/release blockers in Decision Gates. Use a method appropriate to each claim; empirical gates require the detailed workload/fault matrix rules in the validation reference. Preserve unresolved thresholds instead of inventing authoritative values. Execute checks only when authorized and available; otherwise label them Proposed and the implementation unverified.
+The orchestrator merges these checks into the validation plan during synthesis.
 
 ## 4. Synthesize for a Decision
 
 Use the reporting reference to present the verdict, prioritized actions, decision gates, detailed evidence and dissent, and applicable coverage/disposition records. Keep the final report understandable without the debate transcript. Include the execution mode, active roster, model-family mix, artifact version, and achieved evidence scope.
+
+Write the validation plan on every path, whether or not Iteration 3 ran. Merge any persona checks into one plan with Decision Gates and Later Hardening. Keep adoption/release blockers in Decision Gates. Use a method appropriate to each claim; empirical gates require the detailed workload/fault matrix rules in the validation reference. Preserve unresolved thresholds instead of inventing authoritative values. Execute checks only when authorized and available; otherwise label them Proposed and the implementation unverified. When no persona supplied checks, write the gates from the validation reference's common gate contract.
 
 Check every registered finding's identity and disposition. Preserve distinct observed/inferred mechanisms, unknowns, and decisive adjudications. Report remaining material blind spots and the single most useful next action with expected decision value. Do not add speculative items to meet a count.
 

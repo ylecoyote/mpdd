@@ -11,7 +11,6 @@
 set -eu
 
 REC=benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline
-MATCHED=benchmarks/results/2026-12-24-v3.3.0-mode-a-matched
 SCENARIOS="b1 b2 b5 b7"
 TAB=$(printf '\t')
 
@@ -125,7 +124,7 @@ prepare_runs() {
       mkdir "$WS/runs/r-$s-$n/refs"
       cp references/evidence.md references/validation.md references/reporting.md "$WS/runs/r-$s-$n/refs/"
     done
-    for n in 2 3; do
+    for n in 1 2 3; do
       d=$WS/runs/a-$s-$n
       mkdir "$d" "$d/out" "$d/w" "$d/skill"
       cp "$fx" "$d/task.md"
@@ -133,7 +132,7 @@ prepare_runs() {
       cp -R agents references "$d/skill/"
     done
   done
-  echo "prepared 32 run folders under $WS/runs (arm A repeat 1 is the matched rerun)"
+  echo "prepared 36 run folders under $WS/runs"
 }
 
 # --- judge ------------------------------------------------------------------
@@ -148,11 +147,7 @@ prepare_judge() {
   for s in $SCENARIOS; do
     for arm in p r a; do
       for n in 1 2 3; do
-        if [ "$arm" = a ] && [ "$n" = 1 ]; then
-          src=$MATCHED/$s/report.md
-        else
-          src=$WS/runs/$arm-$s-$n/out/report.md
-        fi
+        src=$WS/runs/$arm-$s-$n/out/report.md
         if [ -s "$src" ]; then
           printf '%s\t%s\t%s\t%s\n' "$(sha "$src")" "$arm-$s-$n" "$s" "$src" >> "$TMP/reports"
         else

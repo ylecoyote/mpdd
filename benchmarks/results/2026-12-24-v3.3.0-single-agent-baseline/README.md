@@ -16,7 +16,7 @@ Does MPDD's persona protocol produce better reviews than one agent given the sam
 | --- | --- | --- |
 | P (plain) | One agent, the task only | 12 new |
 | R (references) | One agent, the task and `references/` | 12 new |
-| A (Mode A) | Orchestrator and three persona workers, the full skill | 4 from the [matched rerun](../2026-12-24-v3.3.0-mode-a-matched/README.md), 8 new |
+| A (Mode A) | Orchestrator and three persona workers, the full skill | 12 new |
 
 Each arm covers B1, B2, B5, and B7 three times. Three judges rule on each of the 36 reports from the task and the report alone, without being told the arm.
 
@@ -34,7 +34,7 @@ Each arm covers B1, B2, B5, and B7 three times. Three judges rule on each of the
 ## What still has to happen
 
 1. Run arms P and R: 24 single-agent runs.
-2. Run arm A repeats 2 and 3: 8 Mode A runs. Without them the record reports arm A from one repeat and draws no "benefit shown" ruling.
+2. Run arm A: 12 Mode A runs. The [matched rerun](../2026-12-24-v3.3.0-mode-a-matched/README.md) is not reused, because it ran on earlier instruction text.
 3. Judge all 36 reports: 108 judge runs.
 4. Publish the outputs, the judge files, the key, and the results under the predeclared rule.
 

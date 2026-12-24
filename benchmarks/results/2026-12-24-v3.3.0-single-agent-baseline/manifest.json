@@ -1,25 +1,25 @@
 {
-  "instruction_commit": "ada2c71",
+  "instruction_commit": "working tree after f9ecf6a; set to the commit that records these edits",
   "hash_algorithm": "sha256",
   "paths_relative_to": "repository root",
   "files": {
-    "SKILL.md": "987013e9ec7fae2f2e0bb81b49ee08c651ec403591d95de843c8716d6a320b43",
+    "SKILL.md": "6fa1e2997c3136bbd6b86b7808c13808420d9176850b3516f70fcb15656946af",
     "agents/curlytron.md": "4fe2770c839d90e75b476de619b9e2f96195f53ed04e41f1489047cbcdeb8078",
     "agents/larrynator.md": "d3ee9f99da5452514cf9b251c96181802f2773d7e847026e9c6692b8c65d8d88",
     "agents/moebot.md": "8cbf55b008ea64def24572f4daf2b973d7ef32434ea38a59cdc7bbf22e28015d",
     "agents/shempomatic.md": "36e0496d36f1413f2ccea60f5f41643e86825f0b78a5f438f7fe6532e9c2c126",
-    "references/evidence.md": "34a2af280f2ecb3cea29d1311ca1fa6179747c7f00369d1d0fa291bce13da447",
-    "references/reporting.md": "eea637c0bc4dcc101595d92bf595c5ccabaa5983401e6ed3ede7d63e223a8156",
+    "references/evidence.md": "ca1e666dd6a98d3472e01bd51c85208c8a8aa52019f09e3e8139f7642e0af742",
+    "references/reporting.md": "6658fe02cfb0f6896334f3ef56a55f818bfa3e8ff339571d72a400d2dae9789e",
     "references/validation.md": "b1a9c87d02012c6f50629c626a106cdae43ba92c59a0de9bd8788d88f354e428",
     "benchmarks/fixtures/b1-authorization-cache.md": "0fd351154f6c354fc89c5795bf80fb277002f61e87fdef83b527bcf9732ebe89",
     "benchmarks/fixtures/b2-event-sourcing-decision.md": "54904fc395d40c842a469b9235148d8552e61555af075488581b30774a60f081",
     "benchmarks/fixtures/b5-refund-authorization-cleanup.md": "29cd3dd8c88267ec15f01113a3d30718ccd4580a4664789d8128f12198d9c789",
     "benchmarks/fixtures/b7-index-guard-and-export-route.md": "96026e71c9b0caefbcbe8eaf53b8174ead6130f6d58aee3ed3c528aaeae717fd",
-    "benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/criteria.md": "5e0c8b9867169a37a8601c82b26628ebf8d451e5e8ed1360b3ed4e8d1e9a8782",
-    "benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/harness.md": "dd332de9cf8f575d3fabd3e3bcd5943fc477ac1fde7208f96c99159a2176bb92",
+    "benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/criteria.md": "e8f12272c8041d82eb9d393e189d4f468d31615446145e8b5a1b9737988f22d5",
+    "benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/harness.md": "d09ae8d2b3d53d7c393c2a6eaa59a5e260090e43f4079755bc134c0ec9f7a13d",
     "benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/judges/criteria-for-judges.md": "f643f626f78411281dff4459f7c45bf95a3c8fbf8b37428aa7dfa0b837357209",
     "benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/judges/judge-prompt.txt": "34337f3b4a73b56ae6df63796c9adb8b68dc6e069698c73c2e895983be6bfad9",
-    "benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/prepare.sh": "54054fa3a8687bb6c2cfddd4cad4ca04105ca0f31f5a4e31351de077308d6a94"
+    "benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/prepare.sh": "71d0b28a4de30a9171aa290c04d604ab308b2522f2f6c3197375a353180fa7b6"
   },
   "derived_tasks": {
     "benchmarks/fixtures/b1-authorization-cache.md": "283287dc9f39608e13a6bf92d91ece3e0e656b6724efd4bba5585c6dab3a7c0e",

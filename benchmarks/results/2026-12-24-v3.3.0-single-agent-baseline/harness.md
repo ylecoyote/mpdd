@@ -14,7 +14,7 @@ Run it from the repository root. It checks every input against [manifest.json](m
 | --- | --- |
 | P | `task.md`, `out/` |
 | R | `task.md`, `refs/` (the three reference files), `out/` |
-| A, repeats 2 and 3 | `task.md` (the fixture as written), `skill/` (`SKILL.md`, `agents/`, `references/`), `w/`, `out/` |
+| A | `task.md` (the fixture as written), `skill/` (`SKILL.md`, `agents/`, `references/`), `w/`, `out/` |
 
 For arms P and R, `task.md` is the fixture with "Use MPDD to" removed, as [criteria.md](criteria.md) describes.
 
@@ -36,7 +36,7 @@ Complete the request in {workspace}/runs/<run>/task.md. Use the definitions and 
 
 ## Arm A
 
-Repeat 1 is the [matched rerun](../2026-12-24-v3.3.0-mode-a-matched/README.md). Repeats 2 and 3 use the orchestrator and worker prompts in the [earlier harness record](../2026-12-23-v3.3.0-mode-a-rerun/harness.md) without change, with `runs/<run>/` as the base folder.
+All three repeats use the orchestrator and worker prompts in the [earlier harness record](../2026-12-23-v3.3.0-mode-a-rerun/harness.md) without change, with `runs/<run>/` as the base folder.
 
 ## Judging
 

@@ -20,7 +20,7 @@ Arm R is the primary baseline. It keeps MPDD's evidence, validation, and reporti
 
 - **Scenarios:** B1, B2, B5, and B7, from the fixtures hashed in [manifest.json](manifest.json).
 - **Repeats:** three per scenario per arm, each in a fresh context. Arms P and R are 12 runs each.
-- **Arm A:** the [matched rerun](../2026-12-24-v3.3.0-mode-a-matched/README.md) counts as repeat 1. Its instruction files are identical to those hashed here. Two new repeats per scenario (8 runs) use the prompts in the [earlier harness record](../2026-12-23-v3.3.0-mode-a-rerun/harness.md).
+- **Arm A:** three new repeats per scenario (12 runs). The [matched rerun](../2026-12-24-v3.3.0-mode-a-matched/README.md) is not reused: it ran on the instruction files as they stood at commit `f9ecf6a`, before four edits to `SKILL.md`, `references/evidence.md`, and `references/reporting.md`. The new runs use the prompts in the [earlier harness record](../2026-12-23-v3.3.0-mode-a-rerun/harness.md).
 - **Settings:** every subject, orchestrator, and worker is pinned to the first run's model at medium reasoning effort, as in the matched rerun.
 - **Task text:** each fixture opens with "Use MPDD to". Arms P and R cannot be told to use MPDD, so `prepare.sh` removes those three words and capitalizes the next word. Nothing else in the task changes. The manifest hashes both forms.
 - **Prompts:** in [harness.md](harness.md). No other text reaches a subject.
@@ -30,7 +30,7 @@ Arm R is the primary baseline. It keeps MPDD's evidence, validation, and reporti
 
 - Three independent judges per report, pinned to one model at high reasoning effort, with [this prompt](judges/judge-prompt.txt). There is no verifier.
 - Judges read the task and the report only. They are not given the process record, the instruction files, or the arm. They receive [criteria-for-judges.md](judges/criteria-for-judges.md), which holds the outcome criteria and pass rule, and never this file. Every report is shown beside the task with "Use MPDD to" removed, so the task does not reveal the arm. This differs from every earlier record, so scores here are not comparable with earlier scores.
-- The same judges rule on all 36 reports, including the four matched-rerun reports. Reports are judged in a shuffled order under neutral IDs.
+- The same judges rule on all 36 reports. Reports are judged in a shuffled order under neutral IDs.
 - A criterion's ruling is the majority of the three judges.
 
 ## Criteria
@@ -53,7 +53,7 @@ The wording is unchanged from the [matched rerun](../2026-12-24-v3.3.0-mode-a-ma
 
 ### Protocol criteria, not applied in this record
 
-G2, G3, B2d, B5a, B7a, and B7c depend on MPDD's finding registry, mode disclosure, status vocabulary, adjudication record, or iteration lock. A report written without the protocol cannot be scored on them fairly, and they need the process record, which these judges do not see. They are not judged here. The matched rerun reports them for arm A.
+G2, G3, B2d, B5a, B7a, and B7c depend on MPDD's finding registry, mode disclosure, status vocabulary, adjudication record, or iteration lock. A report written without the protocol cannot be scored on them fairly, and they need the process record, which these judges do not see. They are not judged here. The matched rerun reported them for arm A on the earlier instruction text.
 
 ### Rubric, reported separately
 
@@ -78,7 +78,7 @@ Let `a`, `r`, and `p` be the number of passing reports out of 12 in arms A, R, a
 
 The same rule applies to R against P for the references. The threshold of 3 is a convention chosen in advance. It is not a significance test: three repeats per cell cannot support one. If any arm's repeats disagree in two or more scenarios, the record says the noise floor is too high to rank the arms, whatever the totals.
 
-If the two new arm A repeats are not run, arm A has one repeat per scenario. The record then reports `a` out of 4 beside `r` and `p` out of 12 and draws no "benefit shown" ruling.
+If arm A is not run in full, the record reports the arm A results that exist beside `r` and `p` out of 12 and draws no "benefit shown" ruling.
 
 A cost ratio is reported beside every ruling. A ruling of "benefit shown" does not say the benefit is worth the cost.
 
