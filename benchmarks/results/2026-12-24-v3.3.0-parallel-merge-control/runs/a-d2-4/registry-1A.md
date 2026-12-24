@@ -1,0 +1,14 @@
+| id | parent_id | originating_round | mechanism (worker aliases) | evidence_state (basis; support) | confidence | reachability | priority | status (adjudication; disposition) |
+|---|---|---|---|---|---|---|---|---|
+| F-01 | - | 1A | Recorded arms 61,200 / 59,300 are inconsistent with a 50/50 split; arms may not be comparable (l-1, c-1, m-SRM) | Inferred from Observed counts; Unreviewed | High (mismatch); cause and bias direction unknown | present; effect on outcomes Unknown | P0 | Pending; Unresolved |
+| F-02 | - | 1A | Stopped on reaching significance at day 9 of 28; p=0.03 is nominal, not valid as reported (l-2, c-4, m-STOP) | Stop Observed, inflation Inferred; Unreviewed | High | present | P0 | Pending; Unresolved |
+| F-03 | - | 1A | First-purchase revenue cannot measure the value of the change: annual bills once, monthly recurs every 30 days, no renewals observed (l-3, c-2, m-REV) | Inferred from Observed cadence; Unreviewed | High | present | P0 | Pending; Unresolved |
+| F-04 | - | 1A | Implied first-purchase revenue per buyer fell from about $132.9 to $122.0 (-8.2%) despite the price rise; cause unknown, no interval (l-3, c-3, m-REV) | Inferred; Unreviewed | Low to Medium | Unknown | P1 | Pending; Unresolved |
+| F-05 | - | 1A | Revenue per visitor -1.7% "not significant" with no interval is not evidence of no harm (c-6; also l-3, m-REV) | Inferred; Unreviewed | High | present | P1 | Pending; Unresolved |
+| F-06 | - | 1A | No predeclared primary metric, harm margin or decision rule is stated (c-8, m-PRIMARY) | Assumed from omission; Unreviewed | Medium | Unknown | P1 | Pending; Unresolved |
+| F-07 | - | 1A | 12 metrics and 6 segments with no reported correction; mobile +9% has no n or interval (l-4, l-5, c-5, m-SEG) | Counts Observed, risk Inferred; Unreviewed | High | present | P1 | Pending; Unresolved |
+| F-08 | - | 1A | Refunds, plan mix after first purchase, renewals, support contacts unmeasured (l-6, m-GUARD) | Gap Observed, harm Assumed; Unreviewed | High (gap) | harm Unknown | P1 | Pending; Unresolved |
+| F-09 | - | 1A | One person may see two prices across devices or cookies; handling of existing subscribers not stated (l-8, c-10, m-EXPOSE) | Assumed; Unreviewed | Low | Unknown | P1 | Pending; Unresolved |
+| F-10 | - | 1A | Layout and price change are bundled, so effects cannot be attributed (l-7, c-9, m-BUNDLE) | Observed; Unreviewed | High | present | P2 | Pending; Unresolved |
+| F-11 | - | 1A | Nine days gives uneven weekday cover and cannot show novelty or slow buyers (c-7; also l-2, m-STOP) | Inferred; Unreviewed | Medium | Unknown | P2 | Pending; Unresolved |
+| F-12 | - | 1A | Shipping is not fully reversible (annual buyers keep terms; rollback may bring refund or price-match requests); no rollback owner stated (m-ROLLBACK) | Inferred; Unreviewed | Medium | Unknown | P1 | Pending; Unresolved |

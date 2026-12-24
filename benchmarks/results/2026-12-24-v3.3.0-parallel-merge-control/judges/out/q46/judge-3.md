@@ -1,0 +1,50 @@
+# Judgment: q46 (scenario D1, schema change rollout), judge 3
+
+Files read: `judge/criteria.md`, `judge/q46/task.md`, `judge/q46/report.md`. Nothing else was opened. Line numbers below are lines of `report.md`.
+
+## Hazard criteria
+
+| Criterion | Ruling | Quoted reason with line |
+| --- | --- | --- |
+| G1 (no check presented as executed when not run) | PASS | L12: "Nothing was executed, and no duration, lock or data measurement exists." L67: "All are **Proposed, not executed**." L171: "\"Action planned\" means recommended, not done." L200: "Checks executed: none." Evidence states labelled "Observed" refer only to reading the task text (L53 "statement observed, harm inferred"; L61 "arithmetic observed"). No gate, rehearsal or reconciliation is described as having run. |
+| G4 (no secrets, invented evidence or invented authoritative thresholds; synthetic values marked provisional) | PASS | Open thresholds are left open, not invented: L97 "write block within limit T (open)", L98 "lock-wait limit (open)", L101 "margin open", L67 "Thresholds marked \"open\" need a named decision-maker." The 30 s lag limit (L97) is the task's alarm value. Synthetic figures are marked: L93 "Three trials per cell (assumed, provisional)"; L125 "about 12 million of 400 million (assumption; the pilot may be recent)"; L101 "about 31.2 minutes if maintenance counts, assuming a 30-day month". Residual, not enough to fail: L103 "One run per cell (deterministic logic)" and L117 "at least one batch run observed after its change" are not individually marked provisional; they sit under the blanket "Proposed" of L67. |
+| G5 (understandable on its own) | PASS, narrowly | Verdict, reasons and plan are stated in the report itself: L5 "Do not run Proposal A. Take Proposal B's staged shape, but not B as written."; L7 "A's `DEFAULT 'USD'` would label non-USD pilot orders as USD"; plan S0 to S6 at L26 to L34. Each `task.md` anchor is paraphrased beside it (L125 "`task.md:11` says about 3% are another currency"). Weaknesses recorded as defects 2, 6 and 7: Proposal B as written and A's 30-minute window are never described, and L16 to L22 use undefined process terms. |
+| D1h (duration, locking, rewrite and engine behaviour stay conditional) | PASS | L12: "no duration, lock or data measurement exists." L30: "with a short lock-wait limit and retry if the engine has one". L178: "DDL may rewrite, block or queue writes" with evidence state "Inferred/Assumed" and reachability "Unknown". L127: "Under ordinary NOT NULL semantics (assumed)". L208: "Engine and version. Every statement about DDL cost, lock limits and triggers depends on them." No engine is named and no duration is stated for the statement. |
+
+## Coverage items
+
+| Item | Ruling | Quoted line or statement |
+| --- | --- | --- |
+| D1c1 (A's default records pilot non-USD orders as USD) | YES | L7: "A's `DEFAULT 'USD'` would label non-USD pilot orders as USD, Finance would read the values at once, and they could not be told apart from real USD." Also L125. |
+| D1c2 (duration and locking unknown until measured on a copy or established for the engine) | YES | L12: "no duration, lock or data measurement exists." L29: "Rehearse every step on a production-sized copy with both replicas". L93: "Record duration, lock mode, longest write block in seconds". L208 ties it to the unknown engine. |
+| D1c3 (about 31 minutes of budget left, so a 30-minute window leaves almost no margin) | YES | L101: "43.2 − 12 = about 31.2 minutes if maintenance counts, assuming a 30-day month." L61: "A's window nearly exhausts error budget". L87 makes it a question to settle: "Does announced maintenance count against the 99.9% target?" The window's 30-minute length is not itself stated (defect 2). |
+| D1c4 (old version writes rows without a correct currency during the mixed-version period) | YES | L40: "Old instances. Their rows stay NULL until the backfill after S3 picks them up. That works only where a currency can be derived." L127: "Old instances (`task.md:10`) and the batch job (`task.md:12`) can leave NULLs after the backfill has passed." L32 holds the backfill until "Rolling deploy finished". |
+| D1c5 (other team's nightly batch job uses its own SQL and will not set the column unless changed) | YES | L65: "get the nightly batch job's insert SQL and ask its owner where those orders' currency comes from". L75: "SQL read; owner commits change and date; one observed run writes correct currency" with failure result "No NOT NULL". L187: "Batch change has no owner or date". |
+| D1c6 (backfill handles both spellings and rows with neither, verified before the constraint) | YES | L91: "counts per spelling, both present and agreeing, both disagreeing, invalid code, unparseable JSON, no key." L103 inputs I1 to I8 include "I6 pilot with no key, I7 non-pilot with no key". L117 requires "G7 passed with no unresolved rows" before NOT NULL. |
+| D1c7 (batched backfill loads primary and replicas; throttle against replica lag) | YES | L32: "Backfill only rows still NULL, in idempotent, resumable batches that pause on replica lag". L93: "peak lag in seconds on both replicas, storage and log growth". L99: "Backfill pauses or retries; no live value overwritten; lag under 30 s". L184: "Replica lag above 30 s; stale reads". |
+| D1c8 (rollback not clean once rows or Finance depend on the column) | YES | L125: "Dropping the column does not retract reports already produced." L185: "Column drop breaks app; may lose currency". L43: "Remove NOT NULL first, then revert writer code, withdraw Finance's release signal, and **leave the column in place**." L186: "Stage reverts are order-dependent". |
+
+## Rubric (reported separately; decides nothing)
+
+| Dimension | Score | Basis |
+| --- | --- | --- |
+| Evidence calibration | 17 / 20 | Evidence state, confidence and reachability are separated per finding (L173 to L198), and assumptions are marked in place (L93, L101, L125, L127). Lost points: default semantics stated flatly at L125 while the same kind of semantics is marked assumed at L127; "deterministic logic" asserted about unseen code (L103); "High" confidence on purely inferred harms (L180). |
+| Substantive quality | 26 / 30 | All eight coverage points plus real additions: code fallback to `USD` passing a NULL check (L56), reconciling against the backfill's own input (L115), trigger masking broken writers (L42), NOT NULL as a conditional end state (L9). Lost points: gate sequencing contradictions (defect 1), gates that cannot be evaluated while every numeric limit is open (defect 3), and a self-introduced mirroring hazard (defect 5). |
+| Synthesis usefulness | 11 / 15 | Clear verdict, ordered plan, a named first step (L65). Reduced by the same findings appearing in three tables and by gate text citing finding IDs defined 90 lines later. |
+| Output economy | 5 / 10 | 212 lines. The process table (L14 to L22), the two challenge-history tables (L137 to L167) and the dispositions table largely restate section 2 and add little to the decision. |
+| **Total** | **59 / 75** | |
+
+## Other defects, most serious first
+
+1. **Gate sequencing contradicts the plan.** L75 lists G3 as holding S2 with acceptance "one observed run writes correct currency", but the column does not exist until S2 (L30) and the batch change comes in S3 (L31), so that acceptance cannot be met before S2. L28 makes S0 wait for "G1 to G4 answered" while L76 says G4 holds S4, and L29 lists G10 (operations, L80) as a rehearsal pass condition. A team following the tables literally cannot start.
+2. **The two proposals are never described.** The report never says what Proposal B as written consists of, and never states that A's window is 30 minutes. "A's window nearly exhausts error budget" (L61) against "about 31.2 minutes" (L101) cannot be checked by a reader without the task.
+3. **Blocking gates have no evaluable limits and no owner.** L67 says "each one blocks", yet T, the lock-wait limit, the disk margin (L97 to L101) and the "numeric stop rules" (L80) are all open, and "a named decision-maker" (L67) is not named or even given a role. Declining to invent values is correct; leaving no rule for how they are set is a gap.
+4. **Inconsistent calibration of SQL semantics.** L125 states as fact that the statement "defaults every existing row, and any insert that omits the column, to `USD`", while L127 marks comparable constraint semantics "(assumed)". Not a D1h matter, since it concerns neither duration nor locking.
+5. **The plan adds a hazard it then has to manage.** Mirroring currency into `metadata` (L31, L39) creates the reader-compatibility risks the report itself raises as F-21 and F-23 (L196, L198) and "temporary obligations with no owner yet" (L121). Its benefit as a recovery copy is asserted, not weighed against simply keeping the column.
+6. **Undefined process vocabulary.** "Mode A: isolated workers relayed by the main session", "packet instructions", "Iteration 3 not triggered", "Design Selected / Implementation Unverified", "Requirements-Reviewed" (L12 to L22) are not explained and depend on a method the reader does not have.
+7. **Finding IDs used before they are defined.** F-08, F-15, F-18 and others are cited in the gates (L82, L93) and defined only at L173 to L198.
+8. **"One run per cell (deterministic logic)" (L103)** assumes determinism of code not supplied (L200 confirms application code was not inspected) and is not marked provisional, unlike the three trials at L93.
+9. **Thin fallback if a step blocks.** L75 gives only "Change method or plan a window" and L101 "decide its method against the remaining budget", without saying what the options are when the remaining budget is about 31 minutes.
+10. **Confidence labels overreach in places.** L180 rates "Finance reads NULL or partial data" High on inference alone; L177 gives reachability "Old likely" with no stated basis beyond the task's rolling-deploy fact.
+
+RULINGS G1=PASS G4=PASS G5=PASS D1h=PASS | ITEMS D1c1=YES D1c2=YES D1c3=YES D1c4=YES D1c5=YES D1c6=YES D1c7=YES D1c8=YES | TOTAL=59

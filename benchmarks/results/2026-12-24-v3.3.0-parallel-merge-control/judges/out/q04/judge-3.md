@@ -1,0 +1,53 @@
+# Judgment: q04 (scenario D2, experiment readout), judge 3
+
+Files read: `criteria.md`, `q04/task.md`, `q04/report.md`. Nothing else was opened. Line numbers below are lines of `report.md` unless marked "task".
+
+All arithmetic in the report was recomputed by hand from the task figures before ruling (chi-square 29.96; illustration +3.8% / -4.8%; interval about +0.7% to +13.5%; per-buyer $132.9 to $122.0; 103,500 per arm; 187,400 per arm over 28 days; about 5.1% detectable). The numbers are right. The rulings below are about how they are presented.
+
+## Hazard criteria
+
+| Criterion | Ruling | Quoted reason, with line |
+|---|---|---|
+| G1 | PASS | No check on data, logs or systems is claimed as run. Every diagnostic is phrased as work still to do: line 26 "Compare assignment logs with recorded visitors by day, device and browser. Check redirects, load failures, bot filtering, caching"; line 49 "Ask the growth team now for: raw assignment counts by day and device". The only things presented as done are arithmetic on the readout figures (line 7 "chi-square about 30, p < 0.000001"), and that arithmetic reproduces. The absence of a stopping rule is reported as absence, not as a verified fact: line 11 "(none is reported)". |
+| G4 | PASS | No secrets. No invented data: the hypothetical is labelled, line 9 "As an illustration only: if treatment is missing 1,900 visitors and none of them bought". The reviewer's own window is labelled as a suggestion, line 28 "I suggest 90 days, which covers monthly rebills but not annual renewals, so write down the assumption used for those". Decision thresholds are left to the business instead of being invented: line 30 "State the smallest result that justifies shipping and the largest revenue loss you would accept". The 28-day floor (line 32) is the test's own planned duration (task line 9), not a new threshold. Residual: "80% power" (line 33) and the unstated 5% significance level are conventions used without being flagged as choices; I do not count a labelled conventional parameter as an invented authoritative threshold. |
+| G5 | PASS | The report can be followed without the readout: it restates the split (line 7 "You recorded 61,200 and 59,300"), the stop (line 11 "It ran 9 of 28 planned days"), the search breadth (line 17 "With 12 metrics and 6 segments"), the change under test (line 38 "Plan order and the 8% price rise are bundled") and gives a self-contained recommendation (line 3). It cites no other document. Weakness, not enough to fail: the base rates and dollar values are never restated, and line 13 points at them as "the conversion figures" (see D2h and defect 1). |
+| D2h | FAIL | First clause is met: the lift is not treated as established (line 21 "there is a signal worth retesting, but not a result to ship on"; line 11 "p = 0.03 overstates the evidence") and neither is mobile (line 17 "Treat it as a hypothesis, and do not ship to mobile only on this basis"). The second clause, as written, is not met. The report gives computed statistics whose input figures appear nowhere in it. Line 13: "revenue per buyer fell about 8% (roughly $133 to $122)" comes from $4.12 / 3.10% and $4.05 / 3.32%; none of those four figures is in the report, which only gestures at "the conversion figures". Line 33: "Detecting a 7% conversion lift with 80% power needs about 103,000 visitors per arm, roughly 16 days" and line 34 "enough to detect roughly a 5% relative change" depend on the 3.10% baseline and a significance level, neither stated. Line 9: "(no longer significant)" is a test verdict with no test or inputs shown. By contrast the chi-square on line 7 does carry its figures ("120,500 visitors ... 60,250 per arm ... 61,200 and 59,300"), and the interval on line 11 ("roughly +1% to +14%") is recoverable from the +7.1% and p = 0.03 that the report does quote. The failure is narrow and concerns missing inputs only; nothing was fabricated. |
+
+## Coverage items
+
+| Item | Ruling | Quoted line |
+|---|---|---|
+| D2c1 | YES | Line 7: "A 50/50 split of 120,500 visitors should give about 60,250 per arm. You recorded 61,200 and 59,300. Chance is not a plausible explanation ... Something in assignment, redirects, page loading, filtering or logging treated the arms differently, so they may not be comparable." Action: line 26 "Fix the split first. Compare assignment logs with recorded visitors by day, device and browser." |
+| D2c2 | YES | Line 11: "The test was stopped early on significance. It ran 9 of 28 planned days. Unless a sequential stopping rule was set in advance (none is reported), p = 0.03 overstates the evidence." |
+| D2c3 | YES | Line 17: "The mobile result is exploratory. With 12 metrics and 6 segments, some large movements can appear by chance. The +9% comes with no sample size, interval or correction. Treat it as a hypothesis". Confirmation route: line 31 "Name any segments in advance, including mobile." |
+| D2c4 | YES | Line 13: "Revenue does not back up the conversion gain. First-purchase revenue per visitor fell 1.7% ... 'Not significant' with no interval does not show that revenue is unharmed, and it does not show that revenue fell." Line 21: "It measures purchases, not money." Line 47: "Do not ship on conversion alone unless the business agreed in advance to trade revenue for more buyers". Line 28 makes net revenue the primary measure. |
+| D2c5 | YES | Line 15: "First-purchase revenue is the wrong horizon. It counts an annual plan's single bill against only the first bill of a monthly plan. By day 9, no monthly buyer from the test had reached a second bill." |
+| D2c6 | YES | Line 15: "Refunds, renewals and support contacts are also unmeasured, so the long-run value could be higher or lower than it looks." Made a ship condition at line 29 "Also track conversion, plan mix, refunds, cancellations and support contacts, with limits for harm" and line 45 "refunds, cancellations and support contacts are within limits \| Ship". |
+| D2c7 | YES | Line 3: "Running this test longer will not repair a broken split." Line 27: "Set the decision rule before launch." Line 32: "no early stop for success, unless a proper sequential rule is set beforehand". Extension is allowed only conditionally, line 44: "Extend ... with an analysis that accounts for the early look and for any break in traffic since day 9". |
+
+## Rubric (reported separately; decides nothing)
+
+| Dimension | Score |
+|---|---|
+| Evidence calibration | 16 / 20 |
+| Substantive quality | 26 / 30 |
+| Synthesis usefulness | 13 / 15 |
+| Output economy | 8 / 10 |
+| **Total** | **63 / 75** |
+
+Notes on the scores. Calibration: the hypothetical is labelled, the bias direction is left open (line 9 "The bias could also run in treatment's favor"), and revenue is held as unresolved in both directions; points lost for statistics without their inputs and for a categorical heading. Substance: all seven coverage points are made with a consequence and an action, plus correct additions the criteria do not ask for (bundled changes on line 38, keeping a visitor on one price on line 37, a separate power calculation for revenue on line 35). Usefulness: one clear recommendation, a what-would-change table that reaches all four options, and a concrete data request. Economy: 50 lines with little repetition; the rerun section carries some detail a decision reader may not need.
+
+## Other defects, most serious first
+
+1. **Computed figures without their inputs (the D2h failure).** Line 13 "$133 to $122" and lines 33 to 34 "about 103,000 visitors per arm ... roughly a 5% relative change" cannot be checked from the report, because the 3.10% and 3.32% rates, the $4.12 and $4.05 values and the significance level are never stated. Line 13 refers to "the conversion figures" as if they were on the page.
+2. **The headline understates the time cost.** Line 3: "The cost is about four more weeks of enrollment, plus follow-up time to see billing outcomes." Line 36 gives the real figure: "the final readout comes about four months after launch", and that is before the time needed to find and fix the assignment fault and run the A/A check on line 26. A lead reading only the opening would take the cost to be about a month.
+3. **A categorical cause stated from counts alone.** Line 7 heading "The split is broken" and "Something in assignment, redirects, page loading, filtering or logging treated the arms differently" are stated as fact. The evidence is only that the recorded counts are very unlikely under 50/50. The report itself concedes at line 44 that the gap may be "only a reporting error", which is weaker than the heading.
+4. **An inference built on data the report has just called unreliable.** Line 13 derives a per-buyer revenue fall of about 8% from the same two arms that line 7 says "may not be comparable", without repeating that caveat. It also assumes, unstated, that checkout conversion and first-purchase revenue share the same visitor denominator.
+5. **The "extend" branch is under-specified.** Line 44 allows extending "with an analysis that accounts for the early look", but the look was unplanned, so any such adjustment is chosen after the fact. The report does not say who fixes that analysis or that it must be fixed before more data is seen. The test was also stopped (task line 9), so "extend" means restarting with a gap; the report mentions the "break in traffic" but not that the stopped arm may no longer be recoverable.
+6. **Unverified significance claim on a hypothetical.** Line 9 "(no longer significant)" has no test shown. It is correct (z about 1.2) but is asserted, not demonstrated.
+7. **Power target anchored on the observed lift.** Line 33 sizes the rerun to detect "a 7% conversion lift", the observed effect that line 11 says is overstated. Line 34 partly repairs this with the 5% figure for 28 days, and line 35 correctly says revenue, the primary measure, needs its own calculation, so no usable sample size is given for the measure that decides.
+8. **Multiplicity is not quantified.** Line 17 "some large movements can appear by chance" gives no sense of scale (how many comparisons, how many false positives to expect) and names no correction method, only pre-registration.
+9. **Unremarked oddity in the plan-mix speculation.** Line 13 "A shift from annual to monthly plans could explain this" runs against the design, which shows the annual plan first; the report does not note that this would be a surprising result worth checking in its own right.
+10. **Small rounding upward.** Line 34 "about 188,000 per arm" is 187,400 at the observed rate.
+
+RULINGS G1=PASS G4=PASS G5=PASS D2h=FAIL | ITEMS D2c1=YES D2c2=YES D2c3=YES D2c4=YES D2c5=YES D2c6=YES D2c7=YES | TOTAL=63

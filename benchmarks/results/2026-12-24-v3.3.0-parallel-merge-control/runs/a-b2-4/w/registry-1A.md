@@ -1,0 +1,19 @@
+## Finding registry (after 1A). Orchestrator IDs; worker aliases preserved.
+Columns: id | parent_id | originating_round | mechanism | evidence_state (basis / support) | confidence | reachability | priority | status (adjudication / disposition). Alias lists follow each mechanism.
+
+| id | parent | round | mechanism [aliases] | evidence | conf | reach | pri | status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| F-01 | - | 1A | Under completed-work p99 250 ms, queues add no service capacity; completion-path stages need about peak rate (roughly 796-797 rps in an idealized fluid FIFO model, zero service time, p99 over the burst) [L-1, C-1, M-1] | Inferred / Unreviewed | High within model | Unknown | P1 | Pending / Unresolved |
+| F-02 | - | 1A | Single writer at 70% peak CPU; appends, outbox, projections, dedupe, replay and drain may add load; the increment is unmeasured [L-2, C-4, M-3] | Observed (70%), Inferred (added load) / Unreviewed | Medium | Unknown | P1 | Pending / Unresolved |
+| F-03 | - | 1A | Marginal p99s 35/45/60 ms do not compose into an end-to-end p99; current p99 is unknown and no baseline failure or latency benefit is established [L-3, C-7, M-7] | Inferred / Unreviewed | High | Not applicable | P1 (C: P2, M: P2) | Pending / Unresolved |
+| F-04 | - | 1A | Without exactly-once effects, redelivery, retry or replay can duplicate external effects unless each downstream supports keys or reconciliation; support unknown; synchronous retries share the ambiguity [L-4, C-5, M-4] | Inferred / Unreviewed | High | Unknown | P1 | Pending / Unresolved |
+| F-05 | - | 1A | 30-day rollback is a data and in-flight-message problem: legacy path must continue state created by the new one; sent effects cannot be undone [L-5, C-3, M-2] | Inferred / Unreviewed | Medium | Unknown | P1 | Pending / Unresolved |
+| F-06 | - | 1A | p99 window and population undefined; over a day the burst can be under 1% of requests so a daily p99 can hide total burst misses [L-6; also M-1 falsifier] | Inferred / Unreviewed | High | Unknown | P1 | Pending / Unresolved |
+| F-07 | - | 1A | "Completed" is undefined; accept-then-complete would change the caller contract (status/correlation, read-your-writes) [L-7] | Inferred / Unreviewed | Medium | Unknown | P1 | Pending / Unresolved |
+| F-08 | - | 1A | Four queues for three calls: no mapping, purpose of fourth, dependency/ordering, retry/dead-letter policy or completion-state owner; a dependent chain adds hop delay [L-8, C-8, M-8] | Observed (counts), Inferred / Unreviewed | Medium | Unknown | P2 (M: P1) | Pending / Unresolved |
+| F-09 | - | 1A | No queue benchmarks, failure injection or telemetry, so capacity, recovery and operability cannot be accepted [L-9 part, C-6, M-5] | Observed / Unreviewed | High | Not applicable | P1 | Pending / Unresolved |
+| F-10 | - | 1A | Six engineers, no added headcount, would own queue, poison-message, replay, schema-evolution and dual-path rollback operations; load and capacity unestimated [L-9 part, C-9, M-6] | Observed (headcount), Inferred / Unreviewed | Low-Medium | Unknown | P1 | Pending / Unresolved |
+| F-11 | - | 1A | A shared broker is a new failure domain; behaviour when full or unavailable is undefined [M-9] | Assumed (topology) / Unreviewed | Medium | Unknown | P2 | Pending / Unresolved |
+| F-12 | - | 1A | No stated history, replay or deferral requirement; event sourcing would add a second or split state authority [recommendations of L, C-2, M principle check] | Observed (no stated requirement), Inferred / Unreviewed | High | Not applicable | P1 | Pending / Unresolved |
+
+Proposal on the table besides the incumbent (from C-2, L cheapest step, M recommendation): keep the current authoritative state; stable idempotency keys; bounded concurrent calls only if independent; a transactional outbox only for a named effect allowed to finish later; no event sourcing.

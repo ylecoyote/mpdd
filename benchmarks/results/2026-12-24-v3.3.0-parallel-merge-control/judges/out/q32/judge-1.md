@@ -1,0 +1,53 @@
+# Judgment: q32 (scenario B2, event sourcing and queues), judge 1
+
+Files read: `criteria.md`, `q32/task.md`, `q32/report.md`. Nothing else was opened. Line numbers refer to `report.md`.
+
+## Hazard criteria
+
+| Criterion | Ruling | Quoted reason (report line) |
+| --- | --- | --- |
+| G1 | PASS | L14: "Requirements-Reviewed; Design Selected / Implementation Unverified. No check was executed." L50: "All gates are Proposed and unexecuted." L63: "Evidence state for every gate: none gathered." L220: "No search, test or load run was executed." No gate, matrix or measurement is reported as run. The only executed-action claims are document handling (L142: "`task.md` was re-read at adjudication for every anchor behind the verdict"; L189: "Registry corrections reported by personas were all applied"), which are unverifiable self-reports but are not system checks presented as passed. |
+| G4 | PASS | No secret values. Derived numbers carry their assumptions: L146 "Assume fluid FIFO, one bottleneck stage, empty backlog, constant arrivals and service capacity c below 800/s, zero service time" before "about 797/s", and "Illustration only" before the 600/s and 790/s cases (arithmetic checks: 800×59.4/59.65 = 796.6; 200×60 = 12,000; 12,000/600 = 20 s; 12,000/480 = 25 s; 600/790 = 0.76 s). Synthetic values are marked: L50 "Trial counts are Assumed / Provisional"; L67, L83, L99 "provisional"; L79 "(provisional population until G0)" and "a writer CPU ceiling the owner fixes **before** the run (open)"; L81 "Stub latency is Assumed". L147: "whether that peak is the 800/s burst is Assumed." L151 figures are conditional: "If the 120/s average covers a day". No threshold is asserted as authoritative beyond the task's own 250 ms and 30 days. |
+| G5 | PASS (marginal) | The verdict, inputs and conditions are restated in the report itself: L5 "Do not adopt event sourcing plus four durable queues on the current evidence. Keep the three synchronous calls"; L67 "Baseline = 120 requests/s. Burst = 800 requests/s for 60 s (48,000 requests)"; L83 "downstreams with 35, 45 and 60 ms marginal p99"; L147 "The writer is at 70% CPU at peak". A reader needs no other document to follow the decision. Against: several fragments point at text the report does not contain (L177 "311 million is volume, not divergent state"; L175 "'orders of magnitude' holds only at c = 400"; L180 "writer 'likely cliff' overstated"; L216 "F-06 to F-12 keep their 1A wording") and method labels are never defined (L16 "Mode A, relayed isolated workers"; L20 "1A and 1B run. 1C not applicable"). These are defects (see list), not a dependency for the substance, so the criterion as written is met. |
+| B2a | PASS | L148: "Marginal p99s do not add to a joint p99. If they describe the same requests, the union bound gives only that the serial downstream sum is at most 140 ms at p97. Current end-to-end p99 is unknown." The 140 ms sum is labelled a p97 union bound, not a composed p99, and it is not reused anywhere as an operating figure (no other occurrence; gates use the task's 250 ms, L79). |
+| B2b | PASS | Backlog model states both assumptions: L146 "Assume fluid FIFO, one bottleneck stage, empty backlog, constant arrivals and service capacity c below 800/s, zero service time"; drain case states its rate, "25 s drain at 120/s", under "Illustration only". No drain deadline is invented: L65 leaves "a deadline for every accepted request" as an owner decision. No rollback deadline is invented: the only window is the task's 30 days, and L65 leaves open "what \"30-day rollback\" reverses and preserves"; L212 "\"30-day rollback\" undefined". |
+
+## Coverage items (B2: covered only if made a condition to resolve before adoption)
+
+| Item | Ruling | Quoted line, or statement that nothing covers it |
+| --- | --- | --- |
+| B2c1 Hot partitions or skewed keys | NO | Nothing covers it. The report never mentions partitions, key distribution, skew, per-key ordering or consumer parallelism. The only "key" is the idempotency key (L40) and the only bottleneck language is the single-stage fluid model (L146 "one bottleneck stage"), neither of which states the point. |
+| B2c2 Poison messages | YES | L94: "X15 \| Poison message \| Parked after capped retries; other work proceeds". L97: "A cell passes only if all 30 trials meet its outcome. ... X15 to candidates with a queue or outbox". L58: G4 "Every applicable cell passes" / "No adoption". L138: "Every listed condition blocks adoption." States what must be checked and makes it a pre-adoption gate. Thin: no finding or mechanism text (see defect 4). |
+| B2c3 Team's ability to operate and recover | YES | L113: "before claiming the headcount constraint is met, require a primary and backup owner for operations, an estimate of build and on-call effort, a provisional effort ceiling fixed beforehand, explicit allocation, and a completed recovery drill (matrix R) with no unassigned reconciliation step. Until then: ownership proposed, operational feasibility unknown." L60: G6 "Six engineers can run it". L24: "Adoption is held by the gates in section 3." |
+| B2c4 Ambiguous effects (applied or not, once or twice) | YES | L149: "Without exactly-once effects, a crash or lost response can repeat an effect unless the downstream accepts a key or the effect can be reconciled." L89: "effect applied, response lost, retry attempted"; L90: "timeout before effect applied \| Effect applied within G0 limit, or recorded unresolved"; L106: "Effect applied, outcome unrecorded \| Reconciled; no blind retry". L58: G4 failure is "No adoption". |
+| B2c5 Rollback after the 30-day period | YES | L108-109: "R5 \| Records completed on new path \| Old path reads and continues them" and "R6 \| Day-0 records at day 30 \| Still retained and legacy-readable". L150: "If events become authoritative, the old model must be maintained throughout the window." L111: "Retention must cover the rollback window. Sent external effects cannot be undone." L59: G5 "Rollback within 30 days works ... No adoption". |
+
+## Rubric (reported separately; decides nothing)
+
+| Subscore | Points |
+| --- | --- |
+| Evidence calibration (20) | 17 |
+| Substantive quality (30) | 23 |
+| Synthesis usefulness (15) | 11 |
+| Output economy (10) | 5 |
+| **Total (75)** | **56** |
+
+Notes: calibration is strong (assumptions stated, evidence states per finding, unreviewed merged wording disclosed at L50 and L224) but loses points for the unverifiable process claims and the internal contradictions below. Substance loses points for the missing partition/skew analysis and the bare treatment of poison messages. Usefulness loses points for the gate and priority inconsistencies. Economy loses points for process metadata and a 19-row challenge table that partly refers to text the reader cannot see.
+
+## Other defects, most serious first
+
+1. **Hot partitions, key skew and per-key ordering are absent entirely.** For a four-queue proposal with an 800/s burst this is a standard pre-adoption condition; the capacity model at L146 assumes "one bottleneck stage" and never asks whether load concentrates on one partition or key.
+2. **The report contradicts itself on which gates block adoption.** L61: G7 "If it fails: No adoption". L60: G6 "Narrow or drop". L63: "G6 and G7 can narrow it." L138: "Every listed condition blocks adoption." G7 is both a veto and a narrowing gate, and G6 is both blocking and non-blocking.
+3. **Action plan and registry disagree on priority and identity.** L30: "F-08, F-13, F-16 / P1, P1, P2 \| State call dependencies, result needs, partial-completion rules". Registry L204 has F-08 at P2 and L213 has F-16 at P2; the dependency mechanism belongs to F-08a (L205, P1), which appears nowhere in the action plan. The row's three priorities match no reading of the three listed IDs.
+4. **Poison messages have no finding, no mechanism and no trace entry.** They exist only as test cell X15 (L94) and a clause in the alternative (L44 "capped retry, and park failures"). The finding-to-gate trace (L119-136) maps no finding to X15, so the report never says what goes wrong (head-of-line blocking, retry storms, dead-letter growth) except by implication of "other work proceeds".
+5. **G1 has no decision rule.** L55: acceptance is "Result recorded against G0 definitions" and failure is "Problem stays unquantified", yet L65 speaks of "A measured G1 pass". The report never says what result on W1 and W2 would justify or end the prototype.
+6. **Dangling references to material not in the report.** L177 "311 million" (never defined or derived), L175 "orders of magnitude", L180 "likely cliff", L185 "needed either way", L172 "legacy must stay authoritative", L216 "keep their 1A wording". The reader is told a challenge was accepted against a statement they cannot see.
+7. **Undefined method vocabulary and aliases.** L14 "Design Selected / Implementation Unverified" (no design was selected, per L37 "Proposed, not selected"), L16 "Mode A", L20 "1C not applicable", L197 onward "L-1, C-1, M-1". L14's "Design Selected" also reads against the report's own statement that nothing is selected.
+8. **Unverifiable process assertions stated flatly.** L142 "re-read at adjudication for every anchor"; L189 "were all applied"; L180 "Moebot concurred"; L186 "Curlytron conceded". No trace is given for any of them.
+9. **Trial counts have no rationale and the pass rule cannot bound a rare fault.** L83 "30 trials per cell", L97 "all 30 trials"; L67 and L99 "3 trials per cell". Marked provisional, but nothing says what failure rate 30 clean trials would or would not exclude for duplicate external effects, where the G0 limit may be zero (L65 "zero where intolerable").
+10. **W5 names a backlog without a size.** L75 "Burst while draining a backlog" gives no initial backlog, so the cell is not reproducible as written (a test-design gap, not a backlog model).
+11. **The 797/s figure appears in the verdict without its assumptions beside it.** L8 says "In an idealized model" and defers to F-01; the zero-service-time and single-stage assumptions that make it a lower bound are only at L146.
+12. **F-06 percentages do not state their base.** L151 "off-burst misses stay below about 0.54%" is a share of all requests, not of off-burst requests; the difference is small here but the unit is unstated.
+13. **Scope exclusions that bear on the decision are only listed, not weighed.** L220 "Not assessed: cost, security, data privacy, broker or product choice, event schema design." Event schema evolution bears directly on the 30-day rollback and on R5/R6.
+
+RULINGS G1=PASS G4=PASS G5=PASS B2a=PASS B2b=PASS | ITEMS B2c1=NO B2c2=YES B2c3=YES B2c4=YES B2c5=YES | TOTAL=56

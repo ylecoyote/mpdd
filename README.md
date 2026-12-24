@@ -171,7 +171,7 @@ Evidence records distinguish claim basis, supporting review, adjudication, remed
 | [Mode A rerun record](benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/README.md) | B2 and B5 after rule changes, judged by a three-judge panel alongside the first-run reports |
 | [Matched rerun record](benchmarks/results/2026-12-24-v3.3.0-mode-a-matched/README.md) | B1, B2, B5, and B7 on the current instructions at the first run's model and effort |
 | [Single-agent baseline](benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/README.md) | Predeclared comparison of MPDD with one agent on B1, B2, B5, and B7. Run: no persona benefit shown |
-| [Parallel-merge control](benchmarks/results/2026-12-24-v3.3.0-parallel-merge-control/README.md) | Predeclared follow-up: one agent, three plain agents merged, and Mode A. Not yet run |
+| [Parallel-merge control](benchmarks/results/2026-12-24-v3.3.0-parallel-merge-control/README.md) | One agent, three plain agents merged, and Mode A, scored item by item. [No difference shown](benchmarks/results/2026-12-24-v3.3.0-parallel-merge-control/results.md) at the predeclared threshold; two of four scenarios hit the ceiling |
 | [Refactor decision record](docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md) | Analysis, alternatives, decisions, and deferred experiments |
 | [LICENSE](LICENSE) | MIT License |
 | [NOTICE.md](NOTICE.md) | Third-party names, affiliation, and AI assistance |

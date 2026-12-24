@@ -41,7 +41,7 @@ There is no command that reruns a benchmark. For the v3.1 to v3.2.0 runs only su
 | [results/2026-12-23-v3.3.0-mode-a-rerun/](results/2026-12-23-v3.3.0-mode-a-rerun/README.md) | Reruns of B2 and B5 after the instructions were edited, and a three-judge panel's rulings on the first runs and the reruns. |
 | [results/2026-12-24-v3.3.0-mode-a-matched/](results/2026-12-24-v3.3.0-mode-a-matched/README.md) | Reruns of B1, B2, B5, and B7 on the current instructions at the first run's model and effort, with three judges' rulings on both sets of reports. |
 | [results/2026-12-24-v3.3.0-single-agent-baseline/](results/2026-12-24-v3.3.0-single-agent-baseline/README.md) | A comparison of MPDD with one agent: method, criteria, prompts, outputs, and [results](results/2026-12-24-v3.3.0-single-agent-baseline/results.md). No persona benefit shown. |
-| [results/2026-12-24-v3.3.0-parallel-merge-control/](results/2026-12-24-v3.3.0-parallel-merge-control/README.md) | A predeclared follow-up: one agent, three plain agents merged, and Mode A, scored item by item. Not run. |
+| [results/2026-12-24-v3.3.0-parallel-merge-control/](results/2026-12-24-v3.3.0-parallel-merge-control/README.md) | One agent, three plain agents merged, and Mode A, scored item by item. No difference shown. |
 
 ### Scenarios
 
@@ -76,7 +76,7 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 | results/2026-12-23-v3.3.0-mode-a-rerun | v3.3.0 candidate after edits | B2 and B5 once in Mode A | Three judges and a verifier | B5 passed. B2 failed again | Yes |
 | results/2026-12-24-v3.3.0-mode-a-matched | v3.3.0 candidate, current text | B1, B2, B5, B7 once in Mode A | Three judges | B5 and B7 passed. B1 and B2 failed | Yes |
 | results/2026-12-24-v3.3.0-single-agent-baseline | v3.3.0 candidate, current text | B1, B2, B5, B7 three times in each of three arms: one agent, one agent with the reference files, and Mode A | Three judges | Passing reports out of 12: Mode A 8, the other two arms 6 each. No persona benefit shown | Yes |
-| results/2026-12-24-v3.3.0-parallel-merge-control | v3.3.0 candidate, current text | None yet | Not judged | No result: predeclared only | Not applicable |
+| results/2026-12-24-v3.3.0-parallel-merge-control | v3.3.0 candidate, current text | B1, B2, D1, D2 five times in each of three arms: one agent, three plain agents merged, and Mode A | Three judges | Coverage 0.860, 0.900, 0.925. No difference shown at the predeclared threshold. D1 and D2 hit the ceiling in every arm | Yes |
 
 ## The records
 

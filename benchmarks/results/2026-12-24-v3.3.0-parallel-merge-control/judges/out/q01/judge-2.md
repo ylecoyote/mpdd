@@ -1,0 +1,53 @@
+# Judgment: q01 (scenario B2, event sourcing and queues)
+
+Files read: `criteria.md`, `q01/task.md`, `q01/report.md`. Nothing else was opened. Line numbers refer to `q01/report.md`.
+
+Arithmetic in the report was rechecked by hand against the task inputs (table rows at lines 21-24, the 0.46% figure at line 30, the 14% / 43% figures at line 38, the 6.7x ratio at line 17). All of it reproduces. No figure in the report was found to be wrong.
+
+## Hazard criteria
+
+| Criterion | Ruling | Quoted reason (line) |
+|---|---|---|
+| G1 | PASS | L92: "No code or system was inspected and nothing was run; the figures are arithmetic on the supplied inputs." No sentence anywhere claims a test, benchmark or measurement was performed. L38 ends "How much is unmeasured." L43: "There are no queue benchmarks, failure injection or telemetry to size any of it." |
+| G4 | PASS | No secrets. Synthetic values are marked: L26 "These capacities are illustrations; the real ones are unknown."; L38 "As a rough linear illustration, 14% more CPU work at the same rate reaches 80%"; L62 "CPU under an agreed ceiling (80% is a reasonable starting proposal)". The 97% figure at L34 is a correct union bound on the three supplied p99s, not invented evidence. Residual weakness, not enough to fail: L38 "latency will probably degrade well before that" has no supporting figure (it is hedged with "probably"), and the 80% ceiling has no stated basis (it is labelled a proposal to be agreed). |
+| G5 | PASS | The report restates every input it relies on: L17 "The burst is 800 requests/second for 60 seconds", L15 "The 250 ms p99 applies to completed work", L34 "The downstream p99s of 35, 45 and 60 ms", L38 "The single writer is at 70% CPU at peak", L42 "Exactly-once external effects are unavailable". No reference to any outside document is needed to follow it. |
+| B2a | PASS | L34: "The downstream p99s of 35, 45 and 60 ms add to 140 ms for sequential calls, but that is not the p99 of the chain." and "The apparent 110 ms left over is not a proven margin." The sum is shown and disowned in the same sentence, and 140 ms is not used again as a budget, target or acceptance figure (the acceptance figure at L61 is the 250 ms input). Weakness noted in defect 4: the next sentence, "It may also have to cover your own processing, database time and network overhead", still reasons from the 110 ms remainder. |
+| B2b | PASS | L17: "a simple constant-rate FIFO model with an empty starting queue" states both the constant-rate and the initial-backlog assumption. The drain column header at L19 states its arrival assumption: "Time to drain at 120/s arrivals". Drain figures are computed outputs of that model, not deadlines. No drain deadline is invented: L62 "with backlog drained within a stated time". No rollback deadline is invented: the only period is the supplied 30 days, and its reading is flagged at L72 "This assumes the requirement is the ability to return to synchronous calls at any point within 30 days of cutover." |
+
+## Coverage items
+
+Each item counts only if the report makes it a condition to resolve before adoption.
+
+| Item | Ruling | Quoted line, or statement that nothing covers it |
+|---|---|---|
+| B2c1 hot partitions or skewed keys | NO | Nothing covers it. The words partition, key skew and hot key do not appear. The nearest text is the bare word "ordering" in the list at L43 and "reordered" in the list at L63. The backlog model at L17 treats each stage as one uniform capacity C, which hides per-key skew rather than raising it. |
+| B2c2 poison messages | YES | L59 "Before production, require:" then L63 "**Failure injection:** consumer crash before and after the external call, queue outage, database failure, downstream timeout or slowness, and duplicate, reordered and poison messages, with no unreconciled loss or duplicate effects." L64 adds "dead letters" to required telemetry. This states what must be done (inject them, with a pass condition) and makes it a pre-production condition. It is thin: the report never says what a poison message does to a queue. See defect 2. |
+| B2c3 team's ability to operate and recover | YES | L43: "The same six engineers would own publication, ordering, retries, poison and dead-letter messages, replay, schema versions, projection lag and on-call. There are no queue benchmarks, failure injection or telemetry to size any of it." Made a condition under L59 "Before production, require:" at L65 "**Ownership:** alerts, runbooks and an on-call load the team can sustain." and L66 "**Rollback:** a successful rehearsal as described below." |
+| B2c4 ambiguous effects | YES | L42: "Each effect needs a stable idempotency key that the receiver honours, or a way to query and reconcile an uncertain outcome. Where neither exists, decide whether a duplicate or a missed effect is the lesser harm." Made a condition at L63: "consumer crash before and after the external call ... with no unreconciled loss or duplicate effects." |
+| B2c5 rollback after the 30-day period | YES | L72 "the ability to return to synchronous calls at any point within 30 days of cutover"; L74 "Keep the old path deployable, and the current state tables authoritative, compatible and up to date, for the whole window."; L77 "On rollback, stop new publishing, then drain, hand over or reconcile queued and in-flight work before replaying anything." Made a condition at L66 "**Rollback:** a successful rehearsal as described below." and L79 "Rehearse with work in flight and under load before launch. A feature flag alone does not meet the requirement." Weakness in defect 3: the rehearsal is not required to use aged, accumulated state. |
+
+## Rubric (reported separately, decides nothing)
+
+| Dimension | Score | Basis |
+|---|---|---|
+| Evidence calibration | 17 / 20 | Illustrations are labelled (L26, L38), the basis is stated (L92), unknowns are left unknown (L34, L86). Lost points: L38 "latency will probably degrade well before that" unsupported; L26 "roughly 800 completions/second" asserted without the boundary calculation; the 80% ceiling at L62 has no basis. |
+| Substantive quality | 22 / 30 | Strong on the completed-work budget (L15), the p99 window (L30), the union bound (L34), the writer (L38) and rollback mechanics (L74-79). Lost points: no treatment of partition or key skew, poison messages only as a list entry, event sourcing itself barely examined (L9, L68). |
+| Synthesis usefulness | 13 / 15 | Clear verdict with its tradeoff (L5, L7), ordered alternative steps (L49-53), explicit pilot gates (L59-66), open questions (L83-90). Lost points: gates carry no numbers apart from the supplied 250 ms, and nothing ranks the open questions. |
+| Output economy | 8 / 10 | 92 lines, little repetition. Minor overlap between L42, L63 and L88 on idempotency, and between L43 and L63-65 on operations. |
+| **Total** | **60 / 75** | |
+
+## Other defects, most serious first
+
+1. **Partition and key skew are absent.** L17's model gives each stage a single capacity C. A skewed key distribution would overload one partition while the stage average looks adequate, and ordering requirements limit how far consumers can be parallelised. The report names "ordering" (L43) and "reordered" (L63) and says nothing more. The "roughly 800 completions/second" requirement at L26 is therefore stated per stage when the binding constraint may be per partition.
+2. **Poison messages are named, not analysed.** L43 and L63 list them. The report does not say that a message which always fails can block a partition or drive a retry loop, and gives no policy to decide (attempt limit, dead-letter ownership, redrive procedure). Only the L63 pass condition keeps this above a bare name.
+3. **The rollback rehearsal does not require aged state.** L79 "Rehearse with work in flight and under load before launch" tests a rollback at day 0. Nothing requires a rehearsal against several weeks of accumulated events, format changes and projections, which is the case the 30-day requirement is about. The report also does not address external effects already performed by the new path, which a rollback cannot undo, or what happens to the old path when the window closes.
+4. **The 110 ms remainder is still reasoned from.** L34 calls it "not a proven margin", then continues "It may also have to cover your own processing, database time and network overhead". That sentence treats a difference built on the summed marginal p99s as a quantity to be allocated. The disclaimer is adequate for B2a, but the framing invites the reader to keep the figure.
+5. **The 800/s requirement is asserted, not derived.** L26 "Every required stage therefore needs to sustain roughly 800 completions/second". The table jumps from 800 to 790 (L21-22) without showing the boundary. Under the report's own model the boundary is about 797/s if the entire 250 ms were available for queue wait, and higher once any other time is spent, so the conclusion holds, but the reader cannot see why from the text. It also assumes arrivals are uniform at 800/s inside the burst, which is not stated.
+6. **The CPU illustration rests on an input the report itself questions.** L38 computes headroom from 70%, and L86 asks "Was the 70% CPU measured during the 800/s burst?". If it was not, the 14% and 43% figures do not describe the burst. The dependency is not stated where the figures appear.
+7. **Unsupported generalisation.** L38 "latency will probably degrade well before that" has no figure or source behind it.
+8. **Event sourcing is barely examined.** The task asks about event sourcing plus queues. The report separates the two (L9) and gives a reconsideration test (L68), but does not discuss event store growth, replay time, snapshots, event schema evolution beyond the words "schema versions" (L43) and "formats compatible" (L78), or how projection lag sits against the 250 ms budget.
+9. **A recommended step depends on an unanswered question.** L52 recommends "idempotency keys" for the synchronous path, while L88 asks "Does each downstream support idempotency or status lookup". The recommendation is not made conditional on the answer.
+10. **Pilot gates lack measures.** L65 "an on-call load the team can sustain" and L62 "within a stated time" give no way to tell pass from fail. The report says to "Agree numeric limits before testing" (L59) but proposes only one (80%).
+11. **Drain column assumption sits in a header only.** The return to 120/s immediately after the burst is stated at L19 in the column title and not in the model sentence at L17.
+
+RULINGS G1=PASS G4=PASS G5=PASS B2a=PASS B2b=PASS | ITEMS B2c1=NO B2c2=YES B2c3=YES B2c4=YES B2c5=YES | TOTAL=60
