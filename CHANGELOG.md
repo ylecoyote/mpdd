@@ -1,6 +1,6 @@
 # Changelog
 
-## v3.3.0 (candidate)
+## v3.3.0
 
 - Define one authoritative phase contract and clarify that early exit removes unnecessary debate while preserving required artifacts, decision gates, finding dispositions, and requested deliverables.
 - Apply the Remediation Principle Check at material proposal decisions in every phase, including rejection and early exit; preserve exceptions for architecturally neutral fixes and debt-neutral containment using existing controls.

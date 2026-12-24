@@ -2,7 +2,7 @@
 
 Multi-Perspective Deep Dive (MPDD) is a set of Markdown instructions, packaged as an agent skill. It makes an AI agent review code, a specification, a design, or a decision from three viewpoints, has the viewpoints challenge each other, and produces one report with prioritized actions and the evidence behind them. The skill contains no program and does not depend on a particular agent product. It is written for complex problems, and its reports are long.
 
-Current version: **v3.3.0 candidate** (untagged). The latest tagged release is `v3.2.0`.
+Current version: **v3.3.0**.
 
 ## Personas
 
@@ -192,7 +192,7 @@ This project is evaluating a symbolic notation, for example `complete(1A) ∧ co
 - **Rerun after rule changes.** Four reference rules were then tightened, and B2 and B5 were [rerun](benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/README.md) under a three-judge panel that also re-judged the first-run reports. B5 passed. B2 failed again: no worker raised hot partitions, and its report grew from 4,780 to 16,739 words. The new rule on "consensus" labels led orchestrators to poll every worker on every finding, but the host's reasoning-effort setting was also raised partway through the rerun, so neither result can be attributed to the rule changes alone. B1 and B7 were not rerun on the edited instructions.
 - **Matched rerun.** B1, B2, B5, and B7 were then [rerun](benchmarks/results/2026-12-24-v3.3.0-mode-a-matched/README.md) on the current instructions with the first run's model and effort, and three judges ruled on both sets of reports. B5 and B7 passed. B2 failed again on hot partitions, and B1 failed because its report omitted one expected mechanism that the first-run report covered. The reports were no longer than in the first run, apart from B1.
 
-This version therefore remains a candidate. The [refactor evaluation plan](benchmarks/refactor-evaluation.md) describes remaining comparisons. No improvement in token use, latency, or cross-family performance is claimed. Source checks and synthetic prompt probes do not verify a production implementation.
+v3.3.0 is tagged with these results as they stand. Two later comparisons, against [one agent](benchmarks/results/2026-12-24-v3.3.0-single-agent-baseline/results.md) and against [three plain drafts merged](benchmarks/results/2026-12-24-v3.3.0-parallel-merge-control/results.md), showed no measured benefit from the protocol at their predeclared thresholds. The [refactor evaluation plan](benchmarks/refactor-evaluation.md) describes remaining comparisons. No improvement in token use, latency, or cross-family performance is claimed. Source checks and synthetic prompt probes do not verify a production implementation.
 
 ## Benchmark limitations
 
