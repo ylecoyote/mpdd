@@ -1,6 +1,6 @@
 # Harder scenarios: single-agent pilot
 
-**Status: method written before the pilot ran. This is a calibration of four new scenarios, not a result about MPDD.**
+**Status: run on 2026-12-24. One agent covered every item in every report, so none of the four scenarios is kept as it is. See [results.md](results.md). The method below was written before the pilot ran. This is a calibration of four new scenarios, not a result about MPDD.**
 
 ## Why
 

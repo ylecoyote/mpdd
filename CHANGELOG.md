@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add the README banner graphic.
+- Design four harder scenarios (E1 to E4) and [pilot them on one agent](benchmarks/results/2026-12-24-hard-scenarios-pilot/results.md). The agent covered every item in every report, 123 of 123, and 122 of 123 when all four were joined into one task. None of the four is kept as it is: at this size a list of defects that can be read from the text leaves no room for a comparison.
+
 ## v3.3.0
 
 - Define one authoritative phase contract and clarify that early exit removes unnecessary debate while preserving required artifacts, decision gates, finding dispositions, and requested deliverables.

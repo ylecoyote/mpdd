@@ -1,0 +1,17 @@
+id	run	scenario
+r01	p-e3-2	E3
+r02	p-e1-1	E1
+r03	p-e4-3	E4
+r04	p-e2-2	E2
+r05	p-e1-3	E1
+r06	p-e4-1	E4
+r07	p-e3-1	E3
+r08	p-e2-3	E2
+r09	p-e4-2	E4
+r10	p-e1-2	E1
+r11	p-e2-1	E2
+r12	p-e3-3	E3
+r21	p-eall-1	EALL
+r22	p-eall-2	EALL
+r23	p-eall-3	EALL
+r90	p-e1-1 first third (judge control)	E1

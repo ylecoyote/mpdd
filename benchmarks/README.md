@@ -42,6 +42,7 @@ There is no command that reruns a benchmark. For the v3.1 to v3.2.0 runs only su
 | [results/2026-12-24-v3.3.0-mode-a-matched/](results/2026-12-24-v3.3.0-mode-a-matched/README.md) | Reruns of B1, B2, B5, and B7 on the current instructions at the first run's model and effort, with three judges' rulings on both sets of reports. |
 | [results/2026-12-24-v3.3.0-single-agent-baseline/](results/2026-12-24-v3.3.0-single-agent-baseline/README.md) | A comparison of MPDD with one agent: method, criteria, prompts, outputs, and [results](results/2026-12-24-v3.3.0-single-agent-baseline/results.md). No persona benefit shown. |
 | [results/2026-12-24-v3.3.0-parallel-merge-control/](results/2026-12-24-v3.3.0-parallel-merge-control/README.md) | One agent, three plain agents merged, and Mode A, scored item by item. No difference shown. |
+| [results/2026-12-24-hard-scenarios-pilot/](results/2026-12-24-hard-scenarios-pilot/README.md) | Four new scenarios (E1 to E4) piloted on one agent to see whether they leave room to show a difference. They do not: [the agent covered every item](results/2026-12-24-hard-scenarios-pilot/results.md). |
 
 ### Scenarios
 
