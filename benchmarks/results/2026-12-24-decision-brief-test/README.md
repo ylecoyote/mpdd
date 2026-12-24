@@ -76,6 +76,16 @@ Written after the 160 judgments were scored and some of their reasons were read.
 - **Scoring.** The same rule. The result is labelled as a follow-up.
 - **Judge model check.** The host served 20 of the 24 overlap judgments with Claude Opus 5.5, not 5.6. All 12 counted judgments from the first amendment were served by 5.6. The 20 are run again on 5.6, and both sets are kept. For the 80 new judgments, the serving model is read from the transcripts before any judgment is opened, and one that another model served is run again.
 
+## Third amendment, before the standalone form was scored
+
+The rule above could not be met, so it is replaced here.
+
+- **What happened.** Opus 5.5 served 14 of the 80 standalone judgments. Those 14 were set aside unread and run again with the model pinned to 5.6. Opus 5.5 served all 14 again. It also served 14 of the 20 repeated overlap judgments. Every affected run asked for 5.6 in its first request and 5.5 from the second request on. The transcripts record no reason. The 14 are spread over the scenarios: 2 in B1, 5 in B2, 4 in D1, and 3 in D2, out of 20 each.
+- **No more reruns.** The standalone form is judged by Opus 5.6 (66 judgments) and Opus 5.5 (14).
+- **What counts.** The first judgment of each pair and order counts, because the rerun did not fix what it was meant to fix. The ruling is also worked out with the 14 rerun judgments in place of the first ones, and on only the pairs where 5.6 served both judgments. If the three rulings differ for a comparison, it is reported as not settled.
+- **Overlap.** Agreement with the Fable judgments is reported by the model that served each judgment, not as a single Opus 5.6 figure.
+- **One judgment was partly seen.** While the cause was being traced, the transcript of the `z038b` rerun was printed, including its final line. That is a rerun, so it is not in the counted set. No other standalone judgment had been read when this was written.
+
 ## Limits
 
 - **Not an end-to-end run.** The writer is a fresh agent working from the record. The original orchestrator had the whole review in context. A full run under the new instructions may write a better or a worse report than these.
