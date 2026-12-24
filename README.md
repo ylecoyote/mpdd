@@ -169,6 +169,7 @@ Evidence records distinguish claim basis, supporting review, adjudication, remed
 | [Targeted probe record](benchmarks/results/2026-12-11-v3.3.0/README.md) | Frozen input manifests, raw reviews, observed failure, correction, and results |
 | [Mode A record](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md) | B1, B2, B5, and B7 on v3.3.0: criteria, raw runs, and judgments |
 | [Mode A rerun record](benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/README.md) | B2 and B5 after rule changes, judged by a three-judge panel alongside the first-run reports |
+| [Matched rerun record](benchmarks/results/2026-12-24-v3.3.0-mode-a-matched/README.md) | B1, B2, B5, and B7 on the current instructions at the first run's model and effort |
 | [Refactor decision record](docs/decisions/2026-12-11-mpdd-v3.3-protocol-refactor.md) | Analysis, alternatives, decisions, and deferred experiments |
 | [LICENSE](LICENSE) | MIT License |
 | [NOTICE.md](NOTICE.md) | Third-party names, affiliation, and AI assistance |
@@ -186,6 +187,7 @@ This project is evaluating a symbolic notation, for example `complete(1A) ∧ co
 - **v3.3.0 candidate, Mode B.** Five targeted probes are preserved in the [probe record](benchmarks/results/2026-12-11-v3.3.0/README.md). Initial C1 and C2 passed their stated criteria. Initial C3 exposed unnecessary principle boilerplate for neutral fixes. Corrected C3 and the C2 positive control passed after an explicit exception clarification. At commit `2ecae2e` the candidate also passed package and source-structure checks; the check scripts and their output are not in the repository.
 - **v3.3.0 candidate, Mode A.** A [Mode A run](benchmarks/results/2026-12-23-v3.3.0-mode-a/README.md) covered B1, B2, B5, and B7 with one model family, on the instructions at commit `e3b2daa`. B1 and B7 passed; B2 and B5 failed. B2 left hot partitions without a decision gate. B5 ruled on the proposal before recording its principle assessment.
 - **Rerun after rule changes.** Four reference rules were then tightened, and B2 and B5 were [rerun](benchmarks/results/2026-12-23-v3.3.0-mode-a-rerun/README.md) under a three-judge panel that also re-judged the first-run reports. B5 passed. B2 failed again: no worker raised hot partitions, and its report grew from 4,780 to 16,739 words. The new rule on "consensus" labels led orchestrators to poll every worker on every finding, but the host's reasoning-effort setting was also raised partway through the rerun, so neither result can be attributed to the rule changes alone. B1 and B7 were not rerun on the edited instructions.
+- **Matched rerun.** B1, B2, B5, and B7 were then [rerun](benchmarks/results/2026-12-24-v3.3.0-mode-a-matched/README.md) on the current instructions with the first run's model and effort, and three judges ruled on both sets of reports. B5 and B7 passed. B2 failed again on hot partitions, and B1 failed because its report omitted one expected mechanism that the first-run report covered. The reports were no longer than in the first run, apart from B1.
 
 This version therefore remains a candidate. The [refactor evaluation plan](benchmarks/refactor-evaluation.md) describes remaining comparisons. No improvement in token use, latency, or cross-family performance is claimed. Source checks and synthetic prompt probes do not verify a production implementation.
 
@@ -203,7 +205,7 @@ The benchmark records show how particular versions of these instructions behaved
 - **No single-prompt baseline.** No run gives the same task to one prompt, so no benefit over that simpler approach has been shown.
 - **The scenarios shaped the instructions.** The instructions were edited after failures on B6, B7, C3, B2, and B5, and the same scenarios were then rerun. Some rules now restate a scenario's expected answer. A pass after such an edit is a regression check. No scenario has been held back.
 - **No proposed check was executed.** Reports propose tests, gates, and patches. None was run.
-- **Most results predate the current instructions.** Only the reruns of B2, which failed, and B5, which passed, used the current text. The B1 and B7 passes, the Mode B probes, and every v3.2.0 result were obtained on earlier text.
+- **Most results predate the current instructions.** Only the matched rerun used the current text: B5 and B7 passed, and B1 and B2 failed. The Mode B probes and every v3.2.0 result were obtained on earlier text.
 - **Older results cannot be checked.** For v3.1 to v3.2.0 only summary tables were kept: no prompts, reports, or judgments.
 
 ## License and notices

@@ -179,6 +179,16 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 - The verifier file for the rerun B2 report was committed after the other panel files and replaced once with its final text.
 - `judge-panel.js` depends on the host's agent runtime, so it documents the prompts but cannot be run as it stands.
 
+### results/2026-12-24-v3.3.0-mode-a-matched: matched rerun of B1, B2, B5, and B7
+
+**How the runs were produced.** As in the first Mode A run, on the current instructions, with every agent pinned to that run's model and reasoning effort. This is the only pair of runs that differs in instruction text alone.
+
+**How they were judged.** Three judges per report, at one fixed setting and without a verifier, ruled on the four first-run reports and the four new ones. The criteria and method were committed before the runs.
+
+**Results.** B5 and B7 passed. B2 failed B2c again. B1 failed B1a, which its first-run report had passed. Reports were not longer than in the first run, apart from B1, which ran a third round.
+
+**Limits.** One run per scenario and version; one model family; judges not blind to the instruction version; known scenarios.
+
 ## Limits that apply to every record
 
 1. **Invented tasks.** Each scenario is a short prompt. The seven fixtures are 64 to 305 words long and contain at most 29 lines of code. No real repository, system, or incident was reviewed.
@@ -208,7 +218,9 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 | With persona safety sections and new finding dispositions | `e3b2daa` | Mode A run of B1, B2, B5, B7 |
 | With gate tracing, consensus, and adjudication-order rules | `b98a8c8` | Mode A reruns of B2 and B5 |
 
-The instruction files have not changed since `b98a8c8`. Only the last row describes them: one pass (B5) and one failure (B2).
+| Current text, with one phrase reworded | `6354379` | Matched rerun of B1, B2, B5, B7 |
+
+Only the last row describes the current instruction files: two passes (B5, B7) and two failures (B1, B2).
 
 ## Checking and extending the records
 

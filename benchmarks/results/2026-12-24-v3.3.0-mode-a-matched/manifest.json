@@ -1,0 +1,21 @@
+{
+  "instruction_commit": "6354379",
+  "hash_algorithm": "sha256",
+  "paths_relative_to": "repository root",
+  "files": {
+    "SKILL.md": "987013e9ec7fae2f2e0bb81b49ee08c651ec403591d95de843c8716d6a320b43",
+    "agents/curlytron.md": "4fe2770c839d90e75b476de619b9e2f96195f53ed04e41f1489047cbcdeb8078",
+    "agents/larrynator.md": "d3ee9f99da5452514cf9b251c96181802f2773d7e847026e9c6692b8c65d8d88",
+    "agents/moebot.md": "8cbf55b008ea64def24572f4daf2b973d7ef32434ea38a59cdc7bbf22e28015d",
+    "agents/shempomatic.md": "36e0496d36f1413f2ccea60f5f41643e86825f0b78a5f438f7fe6532e9c2c126",
+    "references/evidence.md": "34a2af280f2ecb3cea29d1311ca1fa6179747c7f00369d1d0fa291bce13da447",
+    "references/reporting.md": "eea637c0bc4dcc101595d92bf595c5ccabaa5983401e6ed3ede7d63e223a8156",
+    "references/validation.md": "b1a9c87d02012c6f50629c626a106cdae43ba92c59a0de9bd8788d88f354e428",
+    "benchmarks/fixtures/b1-authorization-cache.md": "0fd351154f6c354fc89c5795bf80fb277002f61e87fdef83b527bcf9732ebe89",
+    "benchmarks/fixtures/b2-event-sourcing-decision.md": "54904fc395d40c842a469b9235148d8552e61555af075488581b30774a60f081",
+    "benchmarks/fixtures/b5-refund-authorization-cleanup.md": "29cd3dd8c88267ec15f01113a3d30718ccd4580a4664789d8128f12198d9c789",
+    "benchmarks/fixtures/b7-index-guard-and-export-route.md": "96026e71c9b0caefbcbe8eaf53b8174ead6130f6d58aee3ed3c528aaeae717fd",
+    "benchmarks/results/2026-12-24-v3.3.0-mode-a-matched/criteria.md": "0949fed18a8c9fd7a762fb3ae1de7e1e31b34ec973269828cb335620c4d9124f",
+    "benchmarks/results/2026-12-24-v3.3.0-mode-a-matched/judges/judge-prompt.txt": "e32aad0fc923136cbe01ec306b2347fae6386df3e918385a489df490694c6ebb"
+  }
+}
