@@ -16,7 +16,7 @@ Keep the depth needed to assess the decision. Provide full-width phase-by-phase 
 | ID / Priority / Round | Core synthesis | Concrete remediation | Verification / Evidence | Confidence / Agreement |
 | --- | --- | --- | --- | --- |
 | F-01 / P1 / 1A | Concrete mechanism; details under F-01 | Operation and responsible component | Inferred; Source-Checked; fix Proposed | Medium; named dissent |
-| F-02 / P2 / 2 | Separate mechanism and consequence | Structural change and guardrail | Exact check status and target | High; consensus |
+| F-02 / P2 / 2 | Separate mechanism and consequence | Structural change and guardrail | Exact check status and target | High; one persona not asked |
 
 Keep table cells compact, targeting at most 15 words each. Do not put HTML line breaks, multiline lists, or long procedures inside cells. Put detailed operations, derivations, and matrices below the table and reference their stable labels. Brevity must not erase mechanisms.
 

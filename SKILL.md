@@ -8,7 +8,7 @@ Use Larrynator, Curlytron, and Moebot by default. Add Shempomatic for zero-based
 
 ## Authority and Resource Loading
 
-This file owns phase order, shared invariants, and proposal-decision guards. Persona specifications own each lens and contribution shape. References own detailed evidence, validation, and presentation definitions. Retain concise local safeguards in persona files so isolated workers remain usable; resolve a conflicting restatement using its owning contract. User instructions and host permissions take precedence.
+This file owns phase order, contribution caps, shared invariants, and proposal-decision guards. Persona specifications own each lens and contribution shape. References own detailed evidence, validation, and presentation definitions. Retain concise local safeguards in persona files so isolated workers remain usable; resolve a conflicting restatement using its owning contract. User instructions and host permissions take precedence.
 
 | Resource | Read when |
 | --- | --- |
@@ -22,7 +22,7 @@ Include the relevant definitions in a worker's permitted-input packet; do not as
 
 ## 1. Establish the Review Contract
 
-Establish the desired outcome, artifacts and versions, hard constraints, non-goals, available evidence, and intended breadth (focused or comprehensive). Identify the decision stage: exploration, prototype selection, adoption, or release. Ask only when a missing input prevents useful progress; otherwise state bounded assumptions.
+Establish the desired outcome, artifacts and versions, hard constraints, non-goals, available evidence, and intended breadth (focused or comprehensive). Identify the decision stage: exploration, prototype selection, adoption, or release. Choose the anchoring mode defined in the evidence reference (Artifact, Strategy, or Hybrid) and state it in every worker packet. Ask only when a missing input prevents useful progress; otherwise state bounded assumptions.
 
 Before spawning, confirm the active persona specifications and required references are available. If a required instruction resource is missing, report the blocked scope rather than inventing its contents or claiming a complete run.
 
@@ -45,7 +45,7 @@ id | parent_id | originating_round | mechanism | evidence_state | confidence | r
 
 ### Remediation Principle Check — Global Proposal-Decision Guard
 
-Before selecting or rejecting a material remediation or architectural alternative, evaluate First Principles, SRP, and DRY. Apply this guard in every phase and on early-exit paths. Trigger it when a proposal materially changes state, invariants, responsibility boundaries, authoritative rules, abstractions, dependencies, synchronization, or operational coordination, regardless of finding priority. Assess an unchanged proposal once; reassess materially revised consequences.
+Before selecting or rejecting a material remediation or architectural alternative, evaluate First Principles, SRP, and DRY. Apply this guard in every phase and on early-exit paths. Trigger it when a proposal materially changes state, invariants, responsibility boundaries, authoritative rules, abstractions, dependencies, synchronization, or operational coordination, regardless of finding priority. Each actor assesses an unchanged proposal once and reassesses materially revised consequences; the adjudication record carries the assessment that supports the ruling.
 
 - **First Principles:** Which requirement or invariant necessitates the mechanism? Does it eliminate, contain, tolerate, or recover from the failure class, or compensate for symptoms?
 - **SRP:** Which logical authority owns the responsibility, state, or invariant? Does the proposal clarify ownership or introduce competing responsibilities and independent reasons to change?
@@ -70,7 +70,7 @@ Run isolated workers concurrently when capacity permits, or in isolated waves wh
 
 Keep debating workers at comparable reasoning capability. Prefer different model families when the host supports and authorizes that routing; otherwise use available comparable workers and disclose shared-family limitations. Do not prescribe vendor names or treat family diversity as proof of independence.
 
-Declare a bounded retry/recreation policy; one retry for an apparently transient worker failure is a reasonable default. Record received, failed, or missing contributions. If a required contribution remains unavailable, stop its dependent phases and report the completed evidence as a partial run, with the missing perspective and blocked decisions explicit. Do not invent a substitute contribution or silently describe a reduced roster as a complete run.
+Declare a bounded retry/recreation policy in the review contract; one retry for an apparently transient worker failure is a reasonable default. Record received, failed, or missing contributions. If a required contribution remains unavailable, stop its dependent phases and report the completed evidence as a partial run, with the missing perspective and blocked decisions explicit. Do not invent a substitute contribution or silently describe a reduced roster as a complete run.
 
 ### Mode B: Single-Context Orthogonal Fallback
 
@@ -80,7 +80,7 @@ If Shempomatic is active, produce its initial concepts before any core findings,
 
 ### Context Continuity
 
-For 1B, supply the complete 1A contributions and registry, including Shempomatic's concepts when active. For 1C, supply the complete 1A contributions, every core 1B critique, the current registry and available adjudications, plus the optional incumbent. Carry registry additions, aliases, and dispositions through every later handoff.
+For 1B, supply the complete 1A contributions and registry, including Shempomatic's concepts when active. For 1C, supply the complete 1A contributions, every core 1B critique, the current registry and available adjudications, plus the incumbent when one exists. Carry registry additions, aliases, and dispositions through every later handoff.
 
 Before Iteration 2, each worker must have its original output, the complete required 1A/1B/1C context, registry, adjudications, and lock. A continuing worker may receive only additions when its retained context demonstrably contains the rest. Recreated, compacted, or uncertain contexts require reconstruction. Never send only the lock or replace minority evidence with an orchestrator summary.
 
@@ -96,17 +96,17 @@ This table defines phase precedence. Apply shared invariants and the proposal-de
 | Adjudication and Materiality Lock | Required 1A, 1B, and conditional 1C complete | Re-read the anchors behind decisive claims; resolve decisive challenges; select zero to two issues for deeper work |
 | 2: Second-order analysis | Locked issues can benefit from further analysis | New interactions, resolutions, or explicit evidence gaps |
 | 3: Concrete remediation | A trigger below applies | Required concrete artifacts and persona checks for the validation plan |
-| Final synthesis | Required phases or a disclosed partial-run boundary reached | Registry continuity, dispositions, consolidated validation plan, evidence-scoped decision, actions, and limits |
+| Final synthesis | Required phases or a disclosed partial-run boundary reached | Rulings on challenges raised after the lock, registry continuity, dispositions, consolidated validation plan, evidence-scoped decision, actions, and limits |
 
 ### Contribution Routing and Caps
 
 | Phase | Contribution |
 | --- | --- |
 | 1A | Core: expand at most three high-leverage findings, normally two or three when warranted; submit additional material findings compactly. Shempomatic: two or three genuinely distinct concepts, at most 200 words each; do not fabricate weak options to meet a count. No peer critique yet. |
-| 1B | Larrynator critiques Curlytron; Curlytron critiques Moebot; Moebot critiques Larrynator. When Shempomatic is active, all core personas also examine its concepts. Use one or two sharp sentences per material challenge. |
+| 1B | Larrynator critiques Curlytron; Curlytron critiques Moebot; Moebot critiques Larrynator. When Shempomatic is active, all core personas also examine its concepts. Use one or two sharp sentences per material challenge. Each persona also confirms that registration kept the meaning of its own findings. |
 | 1C | Shempomatic responds to every material core critique and adds up to two inherited-assumption challenges. Refine or concede existing concepts; do not restart brainstorming. |
-| 2 | Each active persona contributes one or two focused bullets on the lock. Reverse the core triangle: Larrynator critiques Moebot, Moebot critiques Curlytron, Curlytron critiques Larrynator. |
-| 3 | Give each persona one compact assigned artifact and at most three new bullets, targeting 180 words excluding code and consolidated matrices. Supply only new remediation or validation detail. |
+| 2 | Each active persona contributes one or two focused bullets per locked issue. Reverse the core triangle: Larrynator critiques Moebot, Moebot critiques Curlytron, Curlytron critiques Larrynator. |
+| 3 | Give each persona one compact assigned artifact and at most three new bullets, targeting 180 words excluding code, decision gates, and consolidated matrices. Supply only new remediation or validation detail. |
 
 Allow evidence-backed redirection toward an acute security, safety, or operational hazard. Do not amplify agreement into evidence.
 
@@ -114,9 +114,9 @@ Allow evidence-backed redirection toward an acute security, safety, or operation
 
 Select locked issues by impact, likelihood, decision leverage, and evidence quality. They can be conflicts, bottlenecks, evidence gaps, or high-risk trade-offs. Keep the registry IDs. A lock is a focus limit, not a limit on actions or late critical findings.
 
-When Shempomatic produces a materially different viable alternative, include the incumbent-versus-alternative decision in the lock. If that comparison is already resolved, record the common criteria, evidence, and adjudication before taking an early-exit path.
+When Shempomatic produces a materially different viable alternative, include the incumbent-versus-alternative decision in the lock, even when that makes a third locked issue. If that comparison is already resolved, record the common criteria, evidence, and adjudication before taking an early-exit path.
 
-If no material issue needs more debate, record **No Material Friction** and proceed to required concrete work or synthesis. Preserve unresolved acceptance gates even when discussion has converged.
+If no material issue needs more debate, record **No Material Friction** and proceed to required concrete work or synthesis. This is the early-exit path. Preserve unresolved acceptance gates even when discussion has converged.
 
 In Iteration 2, examine second-order interactions introduced by fixes. When Shempomatic offers a viable alternative, compare it with the incumbent using outcome fit, correctness, cost, migration/recovery risk, evidence quality, and ownership burden. Select a prototype conditionally when appropriate; do not equate that with proven operational feasibility. Apply the validation reference's capacity gate when staffing is a hard constraint.
 
@@ -124,11 +124,11 @@ In Iteration 2, examine second-order interactions introduced by fixes. When Shem
 
 Produce Iteration 3 deliverables for a comprehensive code/security review, an explicit exhaustive or three-round request, a remaining critical architectural/security/safety/operational flaw, or a selected greenfield alternative needing a concrete validation path.
 
-Convergence can eliminate another exchange, but cannot cancel these deliverables. Do not invent additional debate when a patch, invariant, reference flow, or validation path can be supplied directly.
+Convergence can eliminate another exchange, but cannot cancel these deliverables. When a triggered deliverable has nothing to supply, say so explicitly. Do not invent additional debate when a patch, invariant, reference flow, or validation path can be supplied directly.
 
-- **Larrynator:** unresolved invariant, signature, state transition, or patch delta; include formal-model units and boundary conditions.
+- **Larrynator:** unresolved invariant, signature, state transition, or patch delta; state units and boundary conditions for any formal bound.
 - **Curlytron:** new simplifications or unifications, retaining concrete implementation mechanics.
-- **Moebot:** new regression, fuzzing, chaos, migration, or rollout checks.
+- **Moebot:** new regression, fuzzing, chaos, migration, or rollout checks, or artifact checks and requirement decisions when the decision is not empirical.
 - **Shempomatic:** when selected, a compact reference flow, cheapest falsification experiment, and applicable ownership gate.
 
 The orchestrator merges these checks into the validation plan during synthesis.

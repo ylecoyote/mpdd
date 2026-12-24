@@ -65,6 +65,8 @@ Keep each material remediation and check associated with its target finding, cla
 | Reproduced | The specific failure was demonstrated with recorded inputs or steps |
 | Verified | The applicable stated check passed against the identified final artifact, with method and result recorded |
 
+Requirements-Reviewed and Source-Checked are support values for a finding. Proposed, Verified, and Failed are states of a remediation or check. Reproduced records a demonstrated failure in the detailed finding; it does not change the finding's support value.
+
 Record an executed failed check as Failed, not Proposed or Verified. A reproduced defect can coexist with an unverified fix. A passed unrelated or stale-version check cannot verify the final remediation. Preserve the check's scope and limitations; a source-only review does not establish runtime behavior.
 
 For requirements-only design selection, report Requirements-Reviewed and Design Selected / Implementation Unverified. Merely reading a requirements document does not justify Source-Checked for implementation claims.
