@@ -66,6 +66,16 @@ Written after 148 of the 160 judgments were finished and before any was scored o
 - **Scoring.** The rule above is applied to all 80 pairs. It is also applied to the 74 pairs judged by Fable 5.2 alone. If a comparison's ruling differs between the two, it is reported as **not settled**.
 - **Split rule.** One report, `a-d1-2`, has the words "review record" in its title as well as in the Part 2 heading. It was split at the Part 2 heading. This was done when the pair folders were built, before judging.
 
+## Second amendment, after the first scoring
+
+Written after the 160 judgments were scored and some of their reasons were read. What follows is therefore a follow-up, not part of the predeclared test.
+
+- **A fault in the brief form.** The brief was cut from the report just before the record, but its sentences that point to the record were left in. The judge was handed a document that refers to something missing. Of the 69 judgments that went against a brief, 57 mention the missing record and 52 do so in the stated reason for the choice (a word search). A real reader of the report has the record. The brief-form result is reported, but it is not used as evidence about the format.
+- **Corrected form: standalone brief.** [strip_pointers.py](strip_pointers.py) deletes from each brief the "Part 1" label and every phrase, sentence, or line that points to the record. It only deletes. It adds and rewords nothing, and it stops if a deletion does not match exactly once or a pointer is left behind.
+- **Judging.** The same 40 pairs, prompt, and two reading orders as the brief form: 80 judgments, in a new shuffled order from a fixed seed. The judge is Claude Opus 5.6, because Fable 5.2 is not available before the host's limit resets.
+- **Scoring.** The same rule. The result is labelled as a follow-up.
+- **Judge model check.** The host served 20 of the 24 overlap judgments with Claude Opus 5.5, not 5.6. All 12 counted judgments from the first amendment were served by 5.6. The 20 are run again on 5.6, and both sets are kept. For the 80 new judgments, the serving model is read from the transcripts before any judgment is opened, and one that another model served is run again.
+
 ## Limits
 
 - **Not an end-to-end run.** The writer is a fresh agent working from the record. The original orchestrator had the whole review in context. A full run under the new instructions may write a better or a worse report than these.
