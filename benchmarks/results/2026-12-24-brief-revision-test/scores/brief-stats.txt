@@ -1,0 +1,44 @@
+report	words, whole	words, brief	action steps	table	codes	persona names	mentions of reviewers or record
+n-h1	3660	1633	17	yes	0	0	1
+n-h2	1700	629	5	yes	0	0	0
+n-h3	2641	1056	9	yes	0	0	0
+n-h4	4555	1949	30	yes	0	0	1
+n-h5	4302	1777	31	yes	0	0	1
+n-h6	3224	1549	18	yes	0	0	3
+n-h7	3902	1562	16	yes	0	0	2
+n-h8	2671	1178	13	yes	0	0	2
+n-h9	3551	1447	31	yes	0	0	2
+n-h10	2867	1251	16	yes	0	0	0
+n-h11	3046	1115	8	yes	0	0	1
+n-h12	1726	656	4	yes	0	0	1
+n-h13	3548	1433	27	yes	0	0	1
+n-h14	2764	1260	19	yes	0	0	1
+n-h15	2487	913	8	yes	0	0	1
+n-h16	2298	885	9	yes	0	0	1
+n-h17	4775	1914	31	yes	0	0	1
+n-h18	1993	790	5	yes	0	0	1
+n-h19	2949	1182	19	yes	0	0	1
+n-h20	3013	1224	15	yes	0	0	1
+o-h1	3377	992	6	no	0	0	5
+o-h2	1933	578	4	no	0	0	1
+o-h3	2531	935	4	no	0	0	4
+o-h4	3898	1262	9	no	0	0	4
+o-h5	3839	1328	12	no	0	0	3
+o-h6	3807	1286	6	yes	0	0	4
+o-h7	3809	1145	3	yes	0	0	1
+o-h8	3125	1077	7	no	0	0	2
+o-h9	3798	1043	7	no	0	0	4
+o-h10	2994	1017	7	no	0	0	3
+o-h11	2793	817	3	no	0	0	3
+o-h12	1870	672	2	no	0	0	2
+o-h13	3210	898	6	no	0	0	2
+o-h14	2939	1047	5	no	0	0	2
+o-h15	2970	988	4	no	0	0	4
+o-h16	2309	802	5	no	0	0	3
+o-h17	4978	1317	9	no	0	0	3
+o-h18	2516	873	5	no	0	0	2
+o-h19	3123	1035	7	no	0	0	1
+o-h20	3057	1048	7	no	0	0	3
+N: median words whole 2981, brief 1237.5 (range 629 to 1949); median action steps 16 (range 4 to 31); with a table 20; with a code 0; with a persona name 0; mentioning reviewers or record 17, 22 times
+O: median words whole 3090, brief 1026 (range 578 to 1328); median action steps 6 (range 2 to 12); with a table 2; with a code 0; with a persona name 0; mentioning reviewers or record 20, 56 times
+N brief shorter in 3 of 20; fewer action steps in O 19, equal 1, fewer in N 0

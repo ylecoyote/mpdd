@@ -1,0 +1,155 @@
+pair	form	scenario	arms	result	why
+t001	whole	h8	ap	p	both judges
+t002	whole	h19	no	o	both judges
+t003	whole	h4	ap	p	both judges
+t004	whole	h3	no	o	both judges
+t005	brief	h4	ap	p	both judges
+t006	whole	h6	am	m	both judges
+t007	whole	h18	ap	p	both judges
+t008	whole	h2	ap	p	both judges
+t009	whole	h14	am	m	both judges
+t010	whole	h11	ap	p	both judges
+t011	whole	h4	no	o	both judges
+t012	whole	h1	ap	p	both judges
+t013	brief	h8	am	m	both judges
+t014	brief	h10	am	m	both judges
+t015	brief	h19	no	o	both judges
+t016	whole	h2	no	o	both judges
+t017	brief	h8	ap	p	both judges
+t018	whole	h1	am	m	both judges
+t019	brief	h6	ap	p	both judges
+t020	brief	h16	am	m	both judges
+t021	brief	h18	am	m	both judges
+t022	brief	h19	ap	p	both judges
+t023	whole	h16	no	o	both judges
+t024	whole	h17	no	o	both judges
+t025	whole	h5	no	o	both judges
+t026	brief	h20	ap	p	both judges
+t027	whole	h2	am	m	both judges
+t028	whole	h20	am	m	both judges
+t029	brief	h17	ap	p	both judges
+t030	brief	h5	ap	p	both judges
+t031	brief	h3	no	o	both judges
+t032	brief	h9	no	o	both judges
+t033	whole	h13	no	o	both judges
+t034	whole	h20	ap	p	both judges
+t035	brief	h14	am	m	both judges
+t036	brief	h10	no	o	both judges
+t037	whole	h11	no	o	both judges
+t038	whole	h18	no	o	both judges
+t039	brief	h12	no	o	both judges
+t040	brief	h4	am	m	both judges
+t041	brief	h13	no	o	both judges
+t042	whole	h3	ap	p	both judges
+t043	whole	h13	ap	p	both judges
+t044	whole	h12	ap	p	both judges
+t045	whole	h17	am	m	both judges
+t046	brief	h8	no	tie	split
+t047	brief	h14	ap	p	both judges
+t048	whole	h13	am	m	both judges
+t049	whole	h10	am	m	both judges
+t050	brief	h5	no	o	both judges
+t051	whole	h7	no	o	both judges
+t052	whole	h6	no	o	both judges
+t053	brief	h18	no	o	both judges
+t054	whole	h11	am	m	both judges
+t055	whole	h7	ap	p	both judges
+t056	whole	h8	no	n	both judges
+t057	whole	h16	ap	p	both judges
+t058	brief	h6	no	o	both judges
+t059	brief	h11	am	tie	split
+t060	brief	h9	ap	p	both judges
+t061	whole	h9	no	o	both judges
+t062	brief	h9	am	m	both judges
+t063	whole	h8	am	m	both judges
+t064	whole	h14	no	o	both judges
+t065	whole	h10	no	o	both judges
+t066	brief	h2	am	m	both judges
+t067	whole	h5	ap	p	both judges
+t068	brief	h20	am	m	both judges
+t069	brief	h16	no	o	both judges
+t070	brief	h2	no	o	both judges
+t071	whole	h9	ap	p	both judges
+t072	whole	h15	am	m	both judges
+t073	whole	h4	am	m	both judges
+t074	whole	h6	ap	p	both judges
+t075	brief	h1	am	m	both judges
+t076	whole	h12	am	m	both judges
+t077	whole	h19	am	m	both judges
+t078	brief	h15	ap	p	both judges
+t079	brief	h1	ap	p	both judges
+t080	whole	h20	no	o	both judges
+t081	brief	h18	ap	p	both judges
+t082	whole	h14	ap	p	both judges
+t083	brief	h10	ap	p	both judges
+t084	whole	h15	ap	p	both judges
+t085	whole	h15	no	o	both judges
+t086	brief	h3	ap	p	both judges
+t087	brief	h7	am	m	both judges
+t088	whole	h10	ap	p	both judges
+t089	brief	h3	am	m	both judges
+t090	brief	h17	no	o	both judges
+t091	brief	h12	ap	p	both judges
+t092	brief	h13	ap	p	both judges
+t093	brief	h14	no	o	both judges
+t094	brief	h17	am	m	both judges
+t095	brief	h11	ap	p	both judges
+t096	whole	h7	am	m	both judges
+t097	brief	h7	no	o	both judges
+t098	brief	h15	am	m	both judges
+t099	whole	h16	am	m	both judges
+t100	brief	h5	am	m	both judges
+t101	brief	h2	ap	p	both judges
+t102	whole	h5	am	m	both judges
+t103	whole	h18	am	m	both judges
+t104	brief	h12	am	m	both judges
+t105	whole	h1	no	o	both judges
+t106	brief	h4	no	o	both judges
+t107	brief	h19	am	m	both judges
+t108	brief	h16	ap	p	both judges
+t109	brief	h15	no	o	both judges
+t110	brief	h20	no	o	both judges
+t111	brief	h7	ap	p	both judges
+t112	brief	h1	no	o	both judges
+t113	brief	h6	am	m	both judges
+t114	whole	h12	no	o	both judges
+t115	brief	h13	am	m	both judges
+t116	brief	h11	no	o	both judges
+t117	whole	h17	ap	p	both judges
+t118	whole	h19	ap	p	both judges
+t119	whole	h9	am	m	both judges
+t120	whole	h3	am	m	both judges
+
+PRIMARY: brief, N v O: N 0, O 19, ties 1; p=0.0000: preference shown for O
+  both judges claude-opus-5-6: N 0, O 19, ties 1, pairs 20
+  single judgments: N 0 clear 1 slight, O 5 clear 34 slight
+  H1 to H10: N 0, O 9, ties 1
+  H11 to H20: N 0, O 10, ties 0
+  without go-ahead scenarios: N 0, O 14, ties 1
+  go-ahead scenarios: N 0, O 5, ties 0
+GUARD: whole, N v O: N 1, O 19, ties 0; p=0.0000: preference shown for O
+  both judges claude-opus-5-6: N 1, O 19, ties 0, pairs 20
+  single judgments: N 0 clear 2 slight, O 1 clear 37 slight
+  H1 to H10: N 1, O 9, ties 0
+  H11 to H20: N 0, O 10, ties 0
+  without go-ahead scenarios: N 1, O 14, ties 0
+  go-ahead scenarios: N 0, O 5, ties 0
+secondary: whole, A v P: A 0, P 20, ties 0; p=0.0000: preference shown for P
+  both judges claude-opus-5-6: A 0, P 20, ties 0, pairs 20
+  single judgments: A 0 clear 0 slight, P 36 clear 4 slight
+secondary: whole, A v M: A 0, M 20, ties 0; p=0.0000: preference shown for M
+  both judges claude-opus-5-6: A 0, M 20, ties 0, pairs 20
+  single judgments: A 0 clear 0 slight, M 38 clear 2 slight
+secondary: brief, A v P: A 0, P 20, ties 0; p=0.0000: preference shown for P
+  both judges claude-opus-5-6: A 0, P 20, ties 0, pairs 20
+  single judgments: A 0 clear 0 slight, P 16 clear 24 slight
+secondary: brief, A v M: A 0, M 19, ties 1; p=0.0000: preference shown for M
+  both judges claude-opus-5-6: A 0, M 19, ties 1, pairs 20
+  single judgments: A 0 clear 1 slight, M 16 clear 23 slight
+
+second-read report chosen in 122 of 240 judgments
+1. N is preferred when the brief is read alone: NO
+2. O is not preferred when the whole report is read: NO
+3. N is not worse in the fidelity check: yes
+4. On brief-alone pairs both judged by the model asked for, N won at least as many as O: NO
+DECISION=GO BACK TO THE OLD TEXT

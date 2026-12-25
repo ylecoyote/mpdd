@@ -1,0 +1,8 @@
+| id | parent_id | originating_round | mechanism | evidence_state | confidence | reachability | priority | status |
+|---|---|---|---|---|---|---|---|---|
+| F-01 | - | 1A | Plan never turns on the 4.8 new-format setting; live old-format sessions are unreadable by 5.0 on 8 June; users need help-desk codes (aliases LA-1, CU-1, M-1) | basis: Observed facts, Inferred consequence; support: Unreviewed | High | Follows from supplied facts | P0 | adjudication: Pending; disposition: Unresolved |
+| F-02 | - | 1A | Every test signs in as a new user, so tests cannot show whether sessions carry across 4.8 to 5.0 or back (CU-2, M-2, part of LA-1) | basis: Observed test design, Inferred blind spot; Unreviewed | High | Follows | P1 | Pending; Unresolved |
+| F-03 | - | 1A | Putting 4.8 back with the setting off would recreate old-format sessions and restart the 14 days (LA-4, CU-3, M-3) | basis: Inferred; Unreviewed | Medium | Unknown whether rollback restores configuration | P2 | Pending; Unresolved |
+| F-04 | - | 1A | Proposal to wait for 5.1 releases 19 October, 111 days after 4.x security fixes end, against policy (LA-2, CU-4, M-5) | basis: Observed dates; Unreviewed | High | Follows | P1 | Pending; Unresolved |
+| F-05 | - | 1A | Rollback to 4.8 is policy-compliant only through 30 June; after that or a large slip, no in-policy fallback (LA-3, M-4) | basis: Observed dates, Inferred consequence; Unreviewed | Medium | Follows | P2 | Pending; Unresolved |
+| F-06 | - | 1A | Branch trial plus fresh-user tests may miss other breaking changes affecting state that outlives a release (CU-5) | basis: Inferred; Unreviewed | Medium | Unknown | P2 | Pending; Unresolved |

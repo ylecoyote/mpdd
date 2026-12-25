@@ -1,0 +1,10 @@
+# Finding registry (current view)
+
+id | parent_id | originating_round | mechanism | evidence_state | confidence | reachability | priority | status
+F-01 | - | 1A | Both conditions of the agreed release rule are met: completion +9.0 points (>= 5); first orders per 1,000 visitors 135.0 -> 148.5 (must not fall). Aliases L-1, Curlytron arithmetic, Moebot arithmetic. | Observed inputs, derived arithmetic; Unreviewed | High | Not applicable | P1 | Pending / Unresolved
+F-02 | - | 1A | Sales' 30.0% -> 27.5% is a share of completed sign-ups, a group the form changes; per visitor, first orders rise; non-ordering accounts cost nothing. Aliases L-2, C-A, M-1. | Observed, Inferred reading; Unreviewed | High | Not applicable | P2 | Pending / Unresolved
+F-03 | - | 1A | Support's missing phone number does not reach Support's calls: calls are only about orders, and an order requires phone and address collected at the order page. Aliases L-3, C-B, M-2. | Observed; Unreviewed | High | Not applicable | P2 | Pending / Unresolved
+F-04 | - | 1A | 4 of 12 asked where to enter the delivery address while all 12 completed the short form unaided; an expectation/wording question. An explanatory line is untested and should not be bundled into this release. Aliases L-4, C-C, M-3. | Observed count, Inferred consequence; Unreviewed | Medium | Unknown | P2 | Pending / Unresolved
+F-05 | - | 1A | Dropping the how-did-you-hear question loses no used output. Aliases L-6, C-D, M-4. | Observed; Unreviewed | High | Not applicable | P2 | Pending / Unresolved
+F-06 | - | 1A | Evidence stops at first orders within 30 days (mean $42), from one March window; repeat orders, returns, margin, later value are not supplied. Not part of the agreed rule. Aliases L-5, C-E, M-5. | Observed absence; Unreviewed | High that unmeasured | Unknown | P2 | Pending / Unresolved
+F-07 | - | 1A | The result applies only to the tested form with the same completion step (email confirmation) and an order page that still collects phone and address. Aliases: dependency notes of all three. | Inferred; Unreviewed | High | Unknown | P2 | Pending / Unresolved

@@ -1,0 +1,8 @@
+| id | parent_id | originating_round | mechanism | evidence_state | confidence | reachability | priority | status |
+|---|---|---|---|---|---|---|---|---|
+| F-01 (L-1, CU-1, MB-1) | - | 1A | 30-day deletion of payment access logs destroys entries the card processor contract requires for 365 days; only copy; yearly audit also loses data | Observed requirement and deletion; breach Inferred / Unreviewed | High | Reached on 1 Feb if adopted as written | P0 | Pending / Unresolved |
+| F-02 (L-2, CU-3, MB-2) | - | 1A | Longest incident 23 days vs 30-day window: an incident found later or investigated longer loses its earliest application/web entries; no hold or export step stated | Inferred (longer cases Assumed) / Unreviewed | Medium (L: Low on likelihood) | Unknown | P1 | Pending / Unresolved |
+| F-03 (L-3, MB-4) | - | 1A | 12-month search record supports 30 days for application, web request, build; bounded to one year of history | Observed / Unreviewed | High | Not applicable | P2 | Pending / Unresolved |
+| F-04 (L-4, CU-5, MB-3) | - | 1A | A wrong per-type setting or misrouted payment stream on 1 Feb deletes contract records irreversibly | Inferred / Unreviewed | High harm; likelihood unknown | Unknown | P1 | Pending / Unresolved |
+| F-05 (CU-4) | - | 1A | Monthly visit counts done from web logs (3 searches) should use the reporting system | Observed / Unreviewed | High | Not applicable | P2 | Pending / Unresolved |
+| F-06 (MB-5) | F-02 | 1B | On 1 Feb a one-time deletion of up to 335 days may remove application/web entries an open or under-review matter needs; whether any is open is not supplied | Inferred / Unreviewed | Medium | Unknown | P1 | Pending / Unresolved |

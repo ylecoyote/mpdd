@@ -46,7 +46,7 @@ There is no command that reruns a benchmark. For the v3.1 to v3.2.0 runs only su
 | [results/2026-12-24-quality-instrument-pilot/](results/2026-12-24-quality-instrument-pilot/README.md) | A test of ways to score report quality instead of coverage, on 12 existing reports. [Paired preference separates reports reliably](results/2026-12-24-quality-instrument-pilot/results.md); correctness measures do not, because every report is right. No arms are compared. |
 | [results/2026-12-24-paired-preference/](results/2026-12-24-paired-preference/README.md) | A head-to-head preference between the reports of one agent, three plain agents merged, and Mode A, on the 60 reports of the parallel-merge control. [Merged was preferred to one agent, and both to Mode A](results/2026-12-24-paired-preference/results.md). |
 | [results/2026-12-24-decision-brief-test/](results/2026-12-24-decision-brief-test/README.md) | The same preference test for the two-part report format, on 20 Mode A reports rewritten from their records. [Better than the old format, still not preferred to a plain report](results/2026-12-24-decision-brief-test/results.md). |
-| [results/2026-12-24-brief-revision-test/](results/2026-12-24-brief-revision-test/README.md) | **Method fixed, not yet run.** A method, prompts, scripts, and 20 new scenarios (H1 to H20) to test the revised brief instructions, with a record of [how the new text was tried out](results/2026-12-24-brief-revision-test/trial.md). |
+| [results/2026-12-24-brief-revision-test/](results/2026-12-24-brief-revision-test/README.md) | A test of a revised brief on 20 new scenarios (H1 to H20), with full Mode A runs and plain reports. [The revision lost to the earlier text and was dropped](results/2026-12-24-brief-revision-test/results.md). |
 
 ### Scenarios
 
@@ -84,6 +84,7 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 | results/2026-12-24-v3.3.0-parallel-merge-control | v3.3.0 candidate, current text | B1, B2, D1, D2 five times in each of three arms: one agent, three plain agents merged, and Mode A | Three judges | Coverage 0.860, 0.900, 0.925. No difference shown at the predeclared threshold. D1 and D2 hit the ceiling in every arm | Yes |
 | results/2026-12-24-paired-preference | v3.3.0 candidate, current text | The 60 reports of the row above, in 60 pairs, each judged in both reading orders | Two judges for each pair | Pairs won: merged 16, one agent 0; one agent 19, Mode A 0; merged 20, Mode A 0. A preference is shown in all three. Judges say the Mode A report buries its substance in process notation | Yes |
 | results/2026-12-24-decision-brief-test | `4860e83`, final report only | 20 rewritten Mode A reports against the plain reports of the rows above, 40 pairs, whole and brief alone | Two judges for each pair | Whole report: one agent 10, Mode A 4, 6 ties, no preference shown; merged 17, Mode A 1, 2 ties, preference for merged. Brief alone: a preference for both plain reports, also in a corrected follow-up | Yes |
+| results/2026-12-24-brief-revision-test | `de5c9e4` (since dropped) against `dcd3883`, whose instructions are the current ones | H1 to H20 once in each of five arms: one agent, three merged, Mode A on the revised text, and final reports from Mode A's records under each text. 120 pairs | Two judges for each pair | Earlier text preferred: 19 pairs to 0 with 1 tie on the brief alone, 19 to 1 on the whole report. Mode A lost all 40 whole-report pairs to the plain reports. Conditions stated in the brief: revised 94%, earlier 74% | Yes |
 
 ## The records
 
@@ -217,16 +218,16 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 ## Limits that apply to every record
 
 1. **Invented tasks.** Each scenario is a short prompt. The seven fixtures are 64 to 305 words long and contain at most 29 lines of code. No real repository, system, or incident was reviewed.
-2. **One run each.** No record reports a repeat of a scenario under the same instructions, models, and harness. Every rerun followed an edit to the instructions.
+2. **Few repeats.** Most records report one run of each scenario. Only the single-agent baseline (three) and the parallel-merge control (five) repeat a scenario under the same instructions, models, and harness.
 3. **Judges disagree.** Two judges of the same v3.2.0 reports differed by 12.9 points on average and on three of seven verdicts. Three judges with one model and one prompt differed by up to 7 points on a v3.3.0 report, and split two to one on a deciding criterion. The differences that the records report between versions and configurations (+3.3 and +1.3 points) are smaller than that.
 4. **Judges were not independent.** The judges of v3.2.0 and v3.3.0 were language models, usually from the same family as the agents they judged, apart from one reviewer whom the record does not identify. The record does not say what the earlier judges were. No record says that a person reviewed a judgment.
-5. **Few model families, no versions.** The v3.2.0 cross-family runs mixed three families, and four on B3. Every v3.3.0 run used one family. No record states a model version, and one states that no routing or reasoning override was used. Three probe reports name their own model.
+5. **Few model families, no versions.** The v3.2.0 cross-family runs mixed three families, and four on B3. Every v3.3.0 run used one family. Most records do not state a model version, and one states that no routing or reasoning override was used. Three probe reports name their own model.
 6. **One baseline, no benefit shown.** A single [comparison](results/2026-12-24-v3.3.0-single-agent-baseline/results.md) with one agent found no persona benefit on four scenarios, with three repeats per cell and one model family. No run compares one persona alone.
-7. **The scenarios shaped the instructions.** B4 to B7 were added in the same release as the principle check they test. The instructions were edited after failures on B6, B7, C3, B2, and B5, and the same scenarios were then rerun. Some rules now restate a scenario's expected answer: the exemption in `SKILL.md` for "a local bounds/null guard" and for containment through "an existing switch, feature flag, toggle, or route disablement" is scenario B7. A pass on such a scenario shows that a model followed a rule written for that case. No scenario has been held back.
+7. **The scenarios shaped the instructions.** B4 to B7 were added in the same release as the principle check they test. The instructions were edited after failures on B6, B7, C3, B2, and B5, and the same scenarios were then rerun. Some rules now restate a scenario's expected answer: the exemption in `SKILL.md` for "a local bounds/null guard" and for containment through "an existing switch, feature flag, toggle, or route disablement" is scenario B7. A pass on such a scenario shows that a model followed a rule written for that case. H1 to H20 were written after the instructions they test, partly by the same author.
 8. **No proposed check was executed.** Reports propose tests, gates, and patches. None was run. The six harness probes in refactor-evaluation.md were not run either, and the mutation-control scripts cannot be inspected.
 9. **Most results predate the current instructions.** See the next table.
 10. **Parts of v3.3.0 never run.** No v3.3.0 run covered B3, B4, or B6, used the Shempomatic persona, or mixed model families.
-11. **Word counts are not token counts.** No record measured tokens, cost, or elapsed time.
+11. **Word counts are not token counts.** No record measured tokens, money, or elapsed time.
 12. **Small replacements in saved outputs.** Absolute workspace paths were replaced with `{workspace}` or `{repo}`, three dead links in the probe reports now point at the fixtures, and one model version name was removed. Each record's README says which of these applies.
 
 ## Which instruction text each result covers
@@ -242,10 +243,12 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 | Corrected candidate | `35fe5b7` | Reruns of Mode B probes C2 and C3 |
 | With persona safety sections and new finding dispositions | `cac1bae` | Mode A run of B1, B2, B5, B7 |
 | With gate tracing, consensus, and adjudication-order rules | `2923fb3` | Mode A reruns of B2 and B5 |
+| With one phrase reworded | `ada2c71` | Matched rerun of B1, B2, B5, B7 |
+| After the self-review edits | `67e7b5a` | Single-agent baseline and parallel-merge control |
+| Two-part report with a plain-language brief (**current text**) | `4860e83` | Final reports only, written from earlier records: the decision brief test, and one side of the brief revision test |
+| Revised brief (dropped) | `de5c9e4` | Mode A runs of H1 to H20, and the other side of the brief revision test |
 
-| Current text, with one phrase reworded | `ada2c71` | Matched rerun of B1, B2, B5, B7 |
-
-Only the last row describes the current instruction files: two passes (B5, B7) and two failures (B1, B2).
+No full Mode A run has used the current text.
 
 ## Checking and extending the records
 

@@ -1,0 +1,7 @@
+# Curlytron 3 (delta only; all Proposed)
+
+- **One table inventory, three users (F-06, F-10).** Classify each table as customer or shared, once. The release check, the restore copy and new dedicated-database checks all read it; unclassified fails. Restore: load the spare as today, export the one customer's rows, insert into live under the non-exempt account with that customer set, compare per-table counts. Test that a foreign row is refused; until then also verify customer numbers before inserting.
+- **Jobs and databases share one directory (F-05, F-08).** The provider's customer-to-database list also drives jobs and releases. Per-customer jobs: acquire, work, release for each customer; on failure record it, continue the others, exit non-zero. Only true aggregates get exempt credentials, held by the job runner; say how they cover dedicated databases. Releases walk each database, record its version, stop on failure and resume from the record (test tool support). Unlisted customer: refuse.
+- **Delivery (F-02, F-09, F-14).** Now: fix the two queries and abort on failed set; neither needs row rules. Next: provider and directory. Then two independent tracks: rules, enabled in stages; dedicated routing for the prospects, so sales need not wait for full rule rollout.
+
+**Checks:** loop time for 340 against the job window; one job customer forced to fail; restore with a planted foreign row; release interrupted after database 2 of 4, then resumed; unknown customer at routing. The job window and release limit are open decisions.

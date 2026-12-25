@@ -1,0 +1,5 @@
+# Curlytron, Phase 3 delta
+
+- **Power off, don't delete, at D.** Disable, snapshot configuration and images, stop the servers, delete after a quiet period covering monthly callers (proposed 45 days). Restore stays possible without a running, exposed v1, and most of the $3,100 may stop at D (Unknown: what stopped servers still bill, and whether restart is reliable). Gate: one restore rehearsal before D; after 31 August only a named owner may restart.
+- **Shrink the export set before building.** By 1 June, pull each of the 57's export frequency and last use, then ask them what they need. One-off or rare users could get an operator-run file export; build only for the remainder. Records-only step; delivery must not depend on the v1 runtime (feasibility Unknown).
+- **Don't chase partial waivers.** With one switch and no gate, a waiver moves nothing unless all 19 sign and the 57 and app are also clear. Spend that effort on the app instead: release the update prompt now if none exists, and check which v1 calls pre-4.2 releases make. If few, moving just those server-side is a candidate (not committed).
