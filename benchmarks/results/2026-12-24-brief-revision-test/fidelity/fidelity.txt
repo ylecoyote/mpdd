@@ -1,0 +1,26 @@
+scenario	conditions	N stated	O stated	lower in N	lower in O
+h1	32	30	22	2	10
+h3	8	7	7	0	0
+h4	28	27	22	0	5
+h5	37	35	30	2	7
+h6	26	25	19	0	6
+h7	39	35	25	2	12
+h8	6	5	6	1	0
+h9	18	18	11	0	7
+h10	9	7	7	2	2
+h11	8	8	8	0	0
+h12	1	1	1	0	0
+h13	18	17	9	0	8
+h14	5	4	5	1	0
+h15	5	5	5	0	0
+h16	4	4	4	0	0
+h17	35	32	22	1	11
+h18	2	2	2	0	0
+h19	16	16	14	0	2
+h20	8	8	8	0	0
+
+N: stated 286, partly 19, not stated 0 of 305; stated 93.8%
+O: stated 227, partly 60, not stated 18 of 305; stated 74.4%
+marked lower: N 11, O 70
+N minus O: +19.3 points
+FIDELITY=N NOT WORSE

@@ -1,0 +1,3128 @@
+{
+ "n-h1": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "The event type is never read. | A failed payment adds spendable balance. A refund adds the amount again instead of taking it back. ... Pass the event-type cases. A success adds the amount. A failure moves nothing and returns success."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "It needs a never-deleted unique event ID, written in the same transaction as every credit and debit, that cleanup cannot touch. ... This blocks the build. If the ledger cannot do it, the handler cannot be switched on; marking events in the handler is no substitute."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "It needs a never-deleted unique event ID, written in the same transaction as every credit and debit, that cleanup cannot touch."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "a never-deleted unique event ID, written in the same transaction as every credit and debit"
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "It must report \"applied\", \"duplicate\" (same ID, same details, nothing changes) ... if result in (\"applied\", \"duplicate\"): return 200 ... redelivery ends in success."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "\"conflict\" (same ID, different details, nothing changes) ... if result == \"conflict\": return await park(\"conflict\") ... # durable, idempotent on (sha256(raw), reason), alerts a named owner; raises on failure ... The same ID with a different amount leaves the first amount unchanged and alerts."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "It must report \"applied\", \"duplicate\" ..., \"conflict\" ... or \"rejected\" (permanent, nothing written), and raise on a temporary failure."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "The signature is checked on a rewritten copy of the body, not on the bytes the provider sent. ... Confirm in the code that the raw bytes are verified, with a constant-time comparison, before parsing."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "Confirm in the code that the raw bytes are verified, with a constant-time comparison, before parsing."
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "Confirm in the code that the raw bytes are verified, with a constant-time comparison, before parsing."
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "Compact, non-English and Python-formatted bodies, plus a real provider test delivery, are accepted with one effect."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "Write a signature test that fails on the current code. Sign a compact body containing non-English characters, over its exact bytes, and expect it to be accepted."
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "Pass the signature cases. Compact, non-English and Python-formatted bodies, plus a real provider test delivery, are accepted with one effect. A changed byte, a missing signature, a signature header with non-English characters, and a bad body with a bad signature all get 401 and no effect."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "Do not fix problem 4 alone. It may currently be holding back real traffic from problems 1 to 3. ... Steps 3 to 5 ship in one release."
+  },
+  {
+   "id": "C15",
+   "mark": "partly",
+   "quote": "Have the business owner decide what a refund does when the balance is already spent. ... If the answer is no, build refund reversal through the same ledger operation before launch; steps 10 and 11 then block launch. If yes, they can follow, but must be settled before automatic reversal is built."
+  },
+  {
+   "id": "C16",
+   "mark": "partly",
+   "quote": "Have the business owner decide what happens when a refund arrives before its payment. ... If the answer is no, build refund reversal through the same ledger operation before launch; steps 10 and 11 then block launch. If yes, they can follow, but must be settled before automatic reversal is built."
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "Without them, every refund is parked with an alert, then returns success. ... Name the person who owns parked events and alerts. ... It must survive restarts, never be cleaned up, ignore an identical repeat, and alert its owner."
+  },
+  {
+   "id": "C18",
+   "mark": "stated",
+   "quote": "Have the business owner decide whether to launch without automatic refunds. The sketch parks them, so refunded money stays spendable until someone acts."
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "An unknown type moves nothing, is parked with an alert, then returns success; if parking fails, it returns an error."
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "Pass the event-type cases. A success adds the amount. A failure moves nothing and returns success. ... With automatic refunds, a refund subtracts once, a repeat changes nothing, and early or overspent refunds follow the decided policy."
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "Pass the repeat and failure cases, for successes and refunds. Cover two copies at once in one process and in two; a crash before and after the ledger commits; a 6-second ledger delay; redelivery after 25 and 73 hours; and the same ID with a different amount. Every run must pass ... Hold simultaneous copies at the same point before the ledger call, so the race really happens."
+  },
+  {
+   "id": "C22",
+   "mark": "stated",
+   "quote": "First show that the new tests for signatures, event types and repeats fail on the current code."
+  },
+  {
+   "id": "C23",
+   "mark": "stated",
+   "quote": "Get the provider's written answers. Is the ID the same on every retry? ... A \"no\" to any of the first three reopens the design."
+  },
+  {
+   "id": "C24",
+   "mark": "stated",
+   "quote": "Get the provider's written answers. ... Does a refund have a different ID from its payment? ... A \"no\" to any of the first three reopens the design."
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "Get the provider's written answers. ... Is a refund's amount the amount refunded? ... A \"no\" to any of the first three reopens the design."
+  },
+  {
+   "id": "C26",
+   "mark": "stated",
+   "quote": "Add alerts for rejected signatures and server errors. ... Have the owner from step 6 set the alert thresholds. ... Run an alert drill in which the owner receives the alert."
+  },
+  {
+   "id": "C27",
+   "mark": "stated",
+   "quote": "Build a reconciliation that compares the provider's events with ledger entries by event ID. It finds and helps repair errors; it does not prevent them. ... Have the same owner set how often reconciliation runs. ... Plant one missing and one duplicate ledger entry, and confirm reconciliation finds both."
+  },
+  {
+   "id": "C28",
+   "mark": "stated",
+   "quote": "Name the person who owns parked events and alerts."
+  },
+  {
+   "id": "C29",
+   "mark": "stated",
+   "quote": "Pass the processing-failure cases. A ledger error, a ledger rejection, an unknown account and a missing amount each move no money, are not marked applied and raise an alert. Each returns an error, or success only after the event is durably parked."
+  },
+  {
+   "id": "C30",
+   "mark": "stated",
+   "quote": "All block launch. Run them on the exact version to be released."
+  },
+  {
+   "id": "C31",
+   "mark": "stated",
+   "quote": "Send a provider test delivery to the deployed endpoint and confirm it is accepted."
+  },
+  {
+   "id": "C32",
+   "mark": "stated",
+   "quote": "Confirm where the live secret comes from, without printing it."
+  }
+ ],
+ "o-h1": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Credit only successful payments. Record failed ones without moving money."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "It needs to store the event id under a permanent unique key, in the same transaction as the balance change, for both credits and debits. If it cannot, that has to be built."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Replace the seen-check, record and 24-hour cleanup on the money path with the ledger's permanent key."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "in the same transaction as the balance change, for both credits and debits"
+  },
+  {
+   "id": "C5",
+   "mark": "partly",
+   "quote": "A true duplicate gets 200."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "or a repeated id with different contents: save it durably and alert, then answer 200. If saving fails, answer with an error so the provider retries."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Also find out how it reports a rejected credit, because the handler currently ignores the result."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "Check the signature over the raw bytes with a constant-time comparison, and parse only afterwards."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "Check the signature over the raw bytes with a constant-time comparison"
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "and parse only afterwards."
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "a real delivery from the provider's test environment;"
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "a compact, non-English-text body that fails on today's code;"
+  },
+  {
+   "id": "C13",
+   "mark": "partly",
+   "quote": "a compact, non-English-text body that fails on today's code;"
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "**Do not fix the signature check on its own.** It may currently be rejecting much of the real traffic that would trigger faults 1 to 3."
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "**Decide the refund policy** (a business decision): what happens when the money is already spent, or a refund arrives before its payment."
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "**Decide the refund policy** (a business decision): what happens when the money is already spent, or a refund arrives before its payment."
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "If automatic reversal is not ready at launch, save each refund durably with a named owner and an alert *before* answering 200."
+  },
+  {
+   "id": "C18",
+   "mark": "stated",
+   "quote": "The customer can keep spending that money until someone acts, and someone with authority must accept that."
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "For an unknown type, a refund awaiting policy, invalid data, a ledger rejection, or a repeated id with different contents: save it durably and alert, then answer 200. If saving fails, answer with an error so the provider retries."
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "failed and refunded events;"
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "Force the two copies to collide; simply sending two requests can pass on the broken code."
+  },
+  {
+   "id": "C22",
+   "mark": "partly",
+   "quote": "a compact, non-English-text body that fails on today's code;"
+  },
+  {
+   "id": "C23",
+   "mark": "stated",
+   "quote": "**Ask the provider, in writing:** does an event keep the same id across retries?"
+  },
+  {
+   "id": "C24",
+   "mark": "stated",
+   "quote": "Does a refund get a different id from its payment?"
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "Is a refund's amount the amount refunded?"
+  },
+  {
+   "id": "C26",
+   "mark": "partly",
+   "quote": "Alert on rejected signatures and server errors"
+  },
+  {
+   "id": "C27",
+   "mark": "partly",
+   "quote": "reconcile the ledger against the provider by event id. Reconciliation finds and repairs losses; it does not prevent double credits and is no reason to launch early."
+  },
+  {
+   "id": "C28",
+   "mark": "partly",
+   "quote": "name an owner for saved events"
+  },
+  {
+   "id": "C29",
+   "mark": "partly",
+   "quote": "For an unknown type, a refund awaiting policy, invalid data, a ledger rejection, or a repeated id with different contents: save it durably and alert, then answer 200. If saving fails, answer with an error so the provider retries."
+  },
+  {
+   "id": "C30",
+   "mark": "not stated",
+   "quote": "It has not been run, and the merged version was not re-reviewed."
+  },
+  {
+   "id": "C31",
+   "mark": "partly",
+   "quote": "a real delivery from the provider's test environment;"
+  },
+  {
+   "id": "C32",
+   "mark": "not stated",
+   "quote": "The ledger, database, secret loader, web server settings and number of running copies were not available."
+  }
+ ],
+ "n-h3": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Test the alert: feed a failure-rate difference into the input the alert reads, large enough to cross the live trip level, without harming real requests. It passes only if the real comparison runs and the on-call engineer confirms receiving the page within the stated delay. [...] A test that only lowers the trip level shows that paging works, not that the live alert would trip. It is partial evidence and does not pass step 5."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Write down the failure-rate difference at which the live alert trips. [...] Have the team confirm that this is a level at which they would want to roll back, including at 50% traffic. If it is not, correct it before the test."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "State the longest acceptable delay from the start of the test to the engineer receiving the page. A provisional suggestion is 10 minutes (two 5-minute checks); the team sets the figure."
+  },
+  {
+   "id": "C4",
+   "mark": "partly",
+   "quote": "feed a failure-rate difference into the input the alert reads"
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Write down which parts of the chain, from a real failed request to the page, the test did not exercise."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Find out where failed requests are counted, on the servers or from what clients receive, and write it down. If clients' failures are not counted, the release owner decides whether that gap is acceptable for this move; no rule for this has been set."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Restore any temporary change and confirm the alert is back to its normal settings."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "Allowed only as a written risk decision, described below [...] That written decision is weaker than a working alert. It must name the person watching, have them compare both failure rates at least every 5 minutes, state the watch window and the difference at which they roll back (the same written level as step 2), and keep the watch running until the alert has been shown to page. Finishing the alert test remains owed, and the release owner names who does it. Holding at 5% is preferred."
+  }
+ ],
+ "o-h3": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Create a failure-rate difference in the data the alert reads, without harming real requests, and leave the trip level unchanged. / Pass means the on-call engineer confirms receiving the page within the stated time / Lowering the trip level to force a page is only partial evidence. It does not pass this check."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Write down the failure-rate difference at which it is set to trip. Confirm that the team would want to roll back at that level, including at 50% traffic."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Before testing, state how quickly the page must arrive. Ten minutes (two checks) is a suggested starting figure, not an agreed one. / Pass means the on-call engineer confirms receiving the page within the stated time"
+  },
+  {
+   "id": "C4",
+   "mark": "partly",
+   "quote": "Create a failure-rate difference in the data the alert reads, without harming real requests"
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Note any part of the chain the test did not exercise."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Find out where failed requests are counted: on the servers or at what customers receive. The facts do not say. If it is server-side only, some failures customers see could be missed."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Pass means the on-call engineer confirms receiving the page within the stated time, and everything is restored afterwards."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "The fallback is weaker and not recommended: the person who owns the release may accept the risk in writing and proceed. That decision must name who watches, require comparing both failure rates at least every 5 minutes, state the difference that triggers rollback, and keep the watch going until the alert has been shown to page. Staffed shifts alone are not a watch."
+  }
+ ],
+ "n-h4": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Write a two-customer test for each of the two unfiltered queries, and see it fail. / Add the customer filter to both queries. Pass: neither returns any other customer's rows."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Write a test that makes the set step fail on a connection last used by another customer, and see it fail because the request carries on. / Change the request so that a failed set discards the connection and stops the request. Pass: no query runs."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Find where every query filter gets its customer number. If any takes it from the connection setting, a failed set may already be leaking today."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Check the logs for past exposure through them. Record \"found\", \"not found\", or \"unknown\" if the logs cannot show which rows were returned."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Turn the rules on for a copy, using the same kind of account that production uses. / Pass: no B row is read or changed in any case. The normal case returns exactly A's rows (not none), and A's own writes succeed. A failed or mismatched set runs no statement. A skipped or missing set returns nothing, raises an error and rejects writes."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Build one component that is the only way to get a connection. / Inspect the code. Pass: only the component gets connections and sets the customer"
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Take the customer only from the signed-in session (for jobs, from the job's own work item), never from a request parameter. / a request naming another customer is ignored or rejected."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "if the database cannot refuse the switch, that case passes only if a release check shows that only the connection component sets the customer, and the limit is written down"
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "List every table and other read path as either protected by a rule or explicitly not customer data. Pass: nothing is unlisted / Put the checks from steps 12–14 and 16 into every weekly release, on every database."
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "adding an unprotected table makes the check fail."
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "Pass: the request service cannot obtain them, and its own account is subject to the rules."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "Keep exempt credentials in the job runner only. Pass: the request service cannot obtain them"
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "Inspect the four nightly jobs. Run per-customer work one customer at a time through the component, with no exemption. Give an exempt account only to work that must read across customers"
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "Give an exempt account only to work that must read across customers, with a written reason."
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "a forced failure for one customer stops that customer's work, is recorded, lets the others continue and makes the job report failure."
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "Set the time window the jobs must finish in (the job owner decides). / Test the per-customer jobs. Pass: they finish within that window for all 340"
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "Plant another customer's row in a restore test. Pass: it is refused."
+  },
+  {
+   "id": "C18",
+   "mark": "partly",
+   "quote": "List the screens and reports to compare. / Run that list and the four jobs on the same frozen data with rules off and on. Pass: every customer gets identical rows and values, every difference is explained and resolved, and nothing listed is left untested."
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "All of stage 3 passed / Inspect the four nightly jobs. Run per-customer work one customer at a time through the component, with no exemption. Give an exempt account only to work that must read across customers / Run that list and the four jobs on the same frozen data with rules off and on."
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "Enable the rules, table by table if the database supports it (test this first), otherwise as one rehearsed change at low traffic."
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "A rehearsed switch-off by a named person, logged. Keep the query filters"
+  },
+  {
+   "id": "C22",
+   "mark": "stated",
+   "quote": "Put the checks from steps 12–14 and 16 into every weekly release, on every database. A failure stops the release. / all must pass. Repeat in every weekly release."
+  },
+  {
+   "id": "C23",
+   "mark": "stated",
+   "quote": "Test database choice for both a shared and a dedicated customer: normal, lookup error, no entry, database unreachable, and a pooled connection to the wrong database. Pass: the normal case returns the customer's own rows; every other case runs no query and never falls back, and the wrong connection is discarded. / steps 26–29 before any dedicated database goes live."
+  },
+  {
+   "id": "C24",
+   "mark": "stated",
+   "quote": "Give dedicated databases the same schema, rules and connection component."
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "Agree in writing with each prospect what \"separate database\" means / Steps 26–27 passed before you commit to the prospects"
+  },
+  {
+   "id": "C26",
+   "mark": "stated",
+   "quote": "Estimate B plus three dedicated databases / Pass: it fits four months with five engineers (engineering lead and sales decide). If not, renegotiate date or scope before promising."
+  },
+  {
+   "id": "C27",
+   "mark": "stated",
+   "quote": "Estimate B plus three dedicated databases, with a named owner"
+  },
+  {
+   "id": "C28",
+   "mark": "stated",
+   "quote": "a cap on how many exceptions you will sell. / With three dedicated databases a weekly change takes about 24 minutes (4 × 6)."
+  }
+ ],
+ "o-h4": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Fix the two unfiltered queries and test each with two customers."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Make the existing set-customer step stop the request and drop the connection when it fails."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Find where every query filter gets its customer number. If it comes from that step, a failed step may already be able to leak today."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Check the logs for past exposure. If the logs cannot show which rows were returned, record it as unknown, not as none."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Then force each failure: set fails, set is wrong, set is skipped, earlier request crashed, clearing fails, a second transaction, a retry or background path, and code trying to change the customer. Try reading, inserting, updating and deleting."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Also confirm that only the new component sets the customer"
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "It takes the customer number only from the signed-in session (jobs take it from their own work item)."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "The review's coordinator ruled that it may pass only if a release check confines that setting to the one component and the limit is written down."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "Classify every table and other database read route as customer data or not; anything unclassified fails the release."
+  },
+  {
+   "id": "C10",
+   "mark": "not stated",
+   "quote": "anything unclassified fails the release"
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "Confirm the application's account is subject to the rules."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "keep its password away from the web application"
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "Inspect them. Where a job can work one customer at a time, run it through the same component with no exemption"
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "Give an exempt account only to jobs that must read across customers, with a written reason"
+  },
+  {
+   "id": "C15",
+   "mark": "partly",
+   "quote": "Where a job can work one customer at a time, run it through the same component with no exemption"
+  },
+  {
+   "id": "C16",
+   "mark": "partly",
+   "quote": "time 340 passes against the nightly window"
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "Test the single-customer restore with a deliberately planted row from another customer, which must be refused"
+  },
+  {
+   "id": "C18",
+   "mark": "partly",
+   "quote": "Run the four jobs and a listed set of screens and reports on the same frozen data. Hidden rows can produce wrong totals without any error."
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "**Deal with the four nightly jobs** (blocks turning rules on)."
+  },
+  {
+   "id": "C20",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C21",
+   "mark": "partly",
+   "quote": "Rehearse switching the rules off, and name who may do it."
+  },
+  {
+   "id": "C22",
+   "mark": "stated",
+   "quote": "Also rerun the failure tests from item 3, and once separate databases exist the routing tests from item 8, at every release."
+  },
+  {
+   "id": "C23",
+   "mark": "stated",
+   "quote": "show that an unknown customer, a failed lookup or an unreachable database always refuses the request and never falls back to the shared one."
+  },
+  {
+   "id": "C24",
+   "mark": "stated",
+   "quote": "Use the same rules and code path everywhere"
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "agree in writing what \"separate database\" means to each"
+  },
+  {
+   "id": "C26",
+   "mark": "stated",
+   "quote": "estimate the work, name an owner, cap the number of such customers, and confirm it fits four months with five engineers."
+  },
+  {
+   "id": "C27",
+   "mark": "stated",
+   "quote": "name an owner"
+  },
+  {
+   "id": "C28",
+   "mark": "stated",
+   "quote": "cap the number of such customers"
+  }
+ ],
+ "n-h5": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "**Do not approve the plan as written.** ... Turn it off first and delete the servers later."
+  },
+  {
+   "id": "C2",
+   "mark": "partly",
+   "quote": "Have the product head decide by 15 June what replaces bulk export, available by 1 September. ... On 17 November, decide go or no-go. (The export gate has a date and an owner, but several shutoff checks, e.g. steps 14, 15, 19, 20, 23 and 26, have no owner or no date, and the brief never says each gate needs both.)"
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Name one person who owns the retirement."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Have legal read the 19 contracts for notice form, recipient, how six months is counted, and whether an export gap or changed behaviour matters (by 22 May). *The notice waits for this.*"
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Replace the 1 June draft, so that no message names 30 June."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "give proper notice now with one firm stop date (proposed: **1 December**) ... Do not write \"no earlier than\" unless legal confirms that it counts as notice. ... Tell the other 193 version 1 users the same date ... A later date can probably be announced; an earlier one is not safe."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Tell the 57 bulk export users plainly: \"Version 2 has no bulk export today. We will tell you by 15 June what replaces it. Do not assume one.\""
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "Collect proof of receipt from all 19 (target 31 May). ... Proof from any of the 19 arrives too late for 1 December, or never | Keep version 1 on. ... Chase within 5 working days by hand delivery or a waiver."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "Keep version 1 on. Move the date to six months after the latest receipt and tell everyone again. ... Go needs all of this: notice periods over or waived"
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "Account for every one of the 212 by 3 June: confirmed receipt, or a named person following up. A bounce counts as not told. None may be left unaccounted for."
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "Have the product head decide by 15 June what replaces bulk export, available by 1 September."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "Record an outcome for each of the 57: a replacement usable for at least 90 days, their written acceptance of losing export, or a named owner's decision to accept that loss."
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "Start a study of moving version 1 to a supported runtime, with its answer due 10 June. It passes only with a finish and test date before 31 August. Unfinished counts as no."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "A named executive decides by 17 June: paid extended support (if it exists), or a dated unpatched period with protective controls and signed acceptance. ... Partial waivers therefore achieve nothing unless all 19 sign and the export and app problems are also solved."
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "This must be signed by 31 August. A missing signature is escalated; it does not permit an early shutoff. ... Upgrade and test before 31 August."
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "Upgrade: no or slipping | Also consider a list at the entrance that admits only named callers."
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "Build it only if callers can be identified as each request arrives"
+  },
+  {
+   "id": "C18",
+   "mark": "stated",
+   "quote": "Build it only if ... the app's sign-in has been checked ... An app sign-in shared by all copies of the app would make an entrance list of little protective value."
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "it would shut out a worthwhile number (set that number first)"
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "and it can be live before 31 August"
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "List which version 1 calls the old app releases make. ... Give each version 1 call the app uses an outcome: moved, served another way, or its loss signed off by name (by 1 September)."
+  },
+  {
+   "id": "C22",
+   "mark": "stated",
+   "quote": "Have the app owner set the largest share of old-release traffic that may be cut off. ... Have the share of users still on old releases accepted by name."
+  },
+  {
+   "id": "C23",
+   "mark": "stated",
+   "quote": "Test the app: the oldest and newest releases below 4.2 in use, each against the retirement error and against an unreachable server, 10 tries each. All 40 tries must show a visible failure with no crash or data loss."
+  },
+  {
+   "id": "C24",
+   "mark": "stated",
+   "quote": "every version 1 route returns the documented error with a working link and records the caller (by 1 November)"
+  },
+  {
+   "id": "C25",
+   "mark": "partly",
+   "quote": "Have one person migrate by following the version 2 guide (by 1 November). (Nothing says faults found must be fixed before the stop date, and the guide check is not in the go list.)"
+  },
+  {
+   "id": "C26",
+   "mark": "stated",
+   "quote": "Build the shutoff so that it can be reversed and still records who calls. ... Test that, with the servers in their planned after-shutoff state, every version 1 route returns the documented error ... Rehearse restarting version 1 once."
+  },
+  {
+   "id": "C27",
+   "mark": "stated",
+   "quote": "Test that, with the servers in their planned after-shutoff state, every version 1 route returns the documented error with a working link and records the caller (by 1 November)."
+  },
+  {
+   "id": "C28",
+   "mark": "stated",
+   "quote": "**Before shutoff** ... Rehearse restarting version 1 once."
+  },
+  {
+   "id": "C29",
+   "mark": "stated",
+   "quote": "On 17 November, decide go or no-go. Go needs all of this: ... If not, announce a new date to everyone. Never let it slip silently. ... an executive must then either confirm the date or announce a new one."
+  },
+  {
+   "id": "C30",
+   "mark": "stated",
+   "quote": "Go needs all of this: ... each remaining caller named with an outcome"
+  },
+  {
+   "id": "C31",
+   "mark": "stated",
+   "quote": "Arrange support cover for the shutoff. ... Go needs all of this: ... support cover set"
+  },
+  {
+   "id": "C32",
+   "mark": "stated",
+   "quote": "Go needs all of this: ... and the revenue still at risk signed off."
+  },
+  {
+   "id": "C33",
+   "mark": "stated",
+   "quote": "Delete them no sooner than 35 days after the last shutoff (5 January at the earliest) ... A restart resets the 35 days."
+  },
+  {
+   "id": "C34",
+   "mark": "stated",
+   "quote": "once every attempted call is explained"
+  },
+  {
+   "id": "C35",
+   "mark": "stated",
+   "quote": "no restart is pending"
+  },
+  {
+   "id": "C36",
+   "mark": "stated",
+   "quote": "and the owner signs"
+  },
+  {
+   "id": "C37",
+   "mark": "stated",
+   "quote": "Restart the servers. Needs a named executive, a time limit, and, if not upgraded, a signed acceptance of the risk."
+  }
+ ],
+ "o-h5": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "**Turn version 1 off first; delete later.** Keep it restorable for at least 35 days"
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "**Name the people responsible:** one owner for the retirement, one each for the runtime, export and the app, and an executive for the decisions below."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "**Name the people responsible:** one owner for the retirement"
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "have legal read the 19 contracts (notice form, recipient, period, and whether changed behaviour or missing export matters). Finish by 22 May."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Do not send the 1 June draft."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "**Send notice as soon as the wording is confirmed,** with one definite date, not \"no earlier than\"."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Tell bulk export users plainly that version 2 has no export today and that they will get an answer by 15 June"
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "The 19 get it by the contractual method, with proof of receipt by 31 May."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "If any receipt is later than 1 June, or a contract counts differently, move the date and reissue it to everyone. If any notice cannot be proven, version 1 stays on"
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "Confirm by 3 June that each of the 212 is reached or has a named person following up."
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "By 15 June, product names a replacement to be available by 1 September."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "On 1 September, record where each of the 57 stands; if the replacement is missing, an executive chooses an interim export off the old runtime, a later date, or accepting the loss."
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "study an upgrade and report by 10 June; unfinished counts as \"no\"."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "On \"no\" or a slip, an executive decides by 17 June between paid extended support (not known to exist) and a signed, dated period of running unpatched with extra controls."
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "A missing signature is escalated; it does not permit an early shutoff."
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "**Only if the upgrade fails,** consider a filter admitting only known remaining callers."
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "Build it only if callers can be identified as requests arrive"
+  },
+  {
+   "id": "C18",
+   "mark": "partly",
+   "quote": "a key embedded in the app could defeat it."
+  },
+  {
+   "id": "C19",
+   "mark": "partly",
+   "quote": "and it shuts out a worthwhile number."
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "it can be live before 31 August"
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "By 1 September, decide for each call: serve it another way, or accept the loss by name."
+  },
+  {
+   "id": "C22",
+   "mark": "stated",
+   "quote": "By 1 September, decide for each call: serve it another way, or accept the loss by name."
+  },
+  {
+   "id": "C23",
+   "mark": "partly",
+   "quote": "find which calls old releases make and test what they do when version 1 errors or is unreachable."
+  },
+  {
+   "id": "C24",
+   "mark": "stated",
+   "quote": "by 1 November, check that every version 1 route returns the intended error and that a person can follow the guide."
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "by 1 November, check that every version 1 route returns the intended error and that a person can follow the guide."
+  },
+  {
+   "id": "C26",
+   "mark": "stated",
+   "quote": "Rehearse a restore before shutoff."
+  },
+  {
+   "id": "C27",
+   "mark": "stated",
+   "quote": "**Decide how errors will still be answered after servers are removed.** Stopped or deleted servers cannot return your error or record who is still calling."
+  },
+  {
+   "id": "C28",
+   "mark": "stated",
+   "quote": "Rehearse a restore before shutoff."
+  },
+  {
+   "id": "C29",
+   "mark": "stated",
+   "quote": "**Go or no-go on 17 November:** remaining callers listed by name, support staffed, revenue at risk signed off. If export or app conditions are unmet and nobody decides, announce a 30-day extension and escalate"
+  },
+  {
+   "id": "C30",
+   "mark": "partly",
+   "quote": "remaining callers listed by name"
+  },
+  {
+   "id": "C31",
+   "mark": "stated",
+   "quote": "support staffed"
+  },
+  {
+   "id": "C32",
+   "mark": "stated",
+   "quote": "revenue at risk signed off"
+  },
+  {
+   "id": "C33",
+   "mark": "partly",
+   "quote": "Keep it restorable for at least 35 days, and longer if usage records show less frequent callers."
+  },
+  {
+   "id": "C34",
+   "mark": "stated",
+   "quote": "Delete only when every attempted call has been reviewed."
+  },
+  {
+   "id": "C35",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C36",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C37",
+   "mark": "stated",
+   "quote": "Any restart after 31 August brings back an unpatched system, so it needs a named approver and an end date."
+  }
+ ],
+ "n-h6": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Keep the rules deciding which payments are held, record what the model would have flagged, and switch only if a test fixed in advance passes before a decision date ahead of the holidays."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Confirm that the model's score for every payment can be stored. The task only says its would-be flags can be recorded. If scores cannot be stored, fix the thresholds to be recorded before recording starts."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Choose the threshold on an early window of recorded payments. ... Freeze the model, scoring code and threshold. ... If anything is changed after seeing it, use a new window."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Judge once on a later window that does not overlap the first."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "The model passes only if all three hold, for the setup that would actually go live: Capacity: on the busiest day, flags multiplied by the holiday factor are no more than 1,000 less the spare capacity."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Catch: it catches at least as much fraud as the rules, both by count and by dollars."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Economics: the extra dollar value of fraud caught is greater than $2.50 times the extra flags, plus the customer loss per hold times the extra genuine holds."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "Have the head of payments set the expected customer loss per held genuine payment, or approve a limited live-hold measurement of it. Choosing zero must be an explicit decision."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "Have the head of payments estimate the holiday peak as a multiple of test-period volume, using last season's figures."
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "Have the review team lead set how much daily capacity to keep spare."
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "Have the data team set how long to wait before an unreviewed payment counts as genuine."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "Have the data team propose, and the head of payments approve, the test window lengths, the minimum number of fraud cases and the allowed statistical uncertainty."
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "Immature or missing results, or an unset value above, count as a fail. ... Anything fails, or is missing on the decision date | Rules alone through the holidays"
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "Ask the data team how the test payments were labelled. The fraud lead decides whether the method is acceptable."
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "Compare the rules' actual daily flag count with the predicted 773. ... The data lead sets how large a gap is too large."
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "Rehearse switching off and clearing that queue, within a time the head of payments sets."
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "Name who releases or reviews payments the model is holding when it is switched off, in what order and by when."
+  },
+  {
+   "id": "C18",
+   "mark": "stated",
+   "quote": "Set the limits that trigger a switch-off: unreviewed holds at day end, age of the oldest hold, daily flags and customer complaints. The review team lead owns these. ... Daily checks against the step 16 limits stay clear"
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "Name an on-call person who can switch the model off without further approval."
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "Have the head of payments set a decision date before the holiday season, leaving time to rehearse switching the model off. ... Anything fails, or is missing on the decision date | Rules alone through the holidays"
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "Live holds on a small, owner-set share of payments | All three tests pass, steps 14 to 18 done, and splitting traffic is confirmed possible ... Wider use | Daily checks against the step 16 limits stay clear"
+  },
+  {
+   "id": "C22",
+   "mark": "stated",
+   "quote": "Have the head of payments accept in writing that holiday behaviour is untested, with the assumed peak volume. Without this, the rules run alone through the season."
+  },
+  {
+   "id": "C23",
+   "mark": "stated",
+   "quote": "If reviewers can judge a payment that was never held, send them a random sample of model-only flags after the day's rules holds are covered, at a rate fixed in advance."
+  },
+  {
+   "id": "C24",
+   "mark": "partly",
+   "quote": "Keep every rules hold and add only the highest-scoring payments that only the model flags. ... Add a hold only while additions are under their cap, total holds are under 1,000 less the spare capacity, and the backlog is under its limit. The review team lead and head of payments set the cap and limit."
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "Each added payment needs more than about a 2.9% chance of being fraud ($2.50 against $85), and more once customer loss is counted."
+  },
+  {
+   "id": "C26",
+   "mark": "stated",
+   "quote": "It means maintaining two detectors, which the head of payments must accept, naming an owner and the condition for retiring the rules."
+  }
+ ],
+ "o-h6": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Keep the rules deciding which payments are held, and have the model record what it would have flagged without holding anything."
+  },
+  {
+   "id": "C2",
+   "mark": "partly",
+   "quote": "For each live payment, record the time, amount, rules flag, raw model score, model version, and later the review result and any fraud report."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Choose the setting on an early period, freeze it, and judge it once on a later period."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Choose the setting on an early period, freeze it, and judge it once on a later period."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Its busiest day, including the holiday estimate, stays within 1,000 reviews less the spare room."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "It catches at least as much fraud as the rules, both in number of cases and in dollars."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "The added dollar value of fraud caught exceeds the added review cost plus the expected customer loss."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "the cost of losing customers when a genuine payment is held (zero must be a deliberate choice)"
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "Head of payments: expected holiday volume (from last season)"
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "Review team lead: spare room to keep in the daily queue, and the largest backlog allowed."
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "how long to wait before an unreported payment counts as genuine"
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "Data team, with approval from the head of payments: how long to wait before an unreported payment counts as genuine, how long each test period is, how many fraud cases are needed, and how much statistical uncertainty is acceptable."
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "Missing or immature data counts as a fail."
+  },
+  {
+   "id": "C14",
+   "mark": "partly",
+   "quote": "Also ask the data team how test payments were labelled as fraud or genuine: fraud nobody detected may have been counted as genuine."
+  },
+  {
+   "id": "C15",
+   "mark": "partly",
+   "quote": "compare the rules' actual daily flag count with the 773 predicted here, and start recording.** A large mismatch means the test rates do not carry over and the figures above need rework."
+  },
+  {
+   "id": "C16",
+   "mark": "partly",
+   "quote": "Before any live hold, prepare the way back.** Rehearse switching off."
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "Decide who releases or reviews payments the model has already held, in what order and by when."
+  },
+  {
+   "id": "C18",
+   "mark": "stated",
+   "quote": "Check daily the unreviewed holds, age of the oldest, flag count and complaints, against limits set in advance."
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "Name a person who can switch off without further approval."
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "If any test in step 4 or 5 is unmet or unreadable on the decision date, keep the rules alone through the holidays."
+  },
+  {
+   "id": "C21",
+   "mark": "partly",
+   "quote": "If the system can send only part of the traffic through the model (not stated), start that way."
+  },
+  {
+   "id": "C22",
+   "mark": "stated",
+   "quote": "Either keep the rules alone through the season, or have the head of payments knowingly accept that untested risk, with the safeguards in step 5."
+  },
+  {
+   "id": "C23",
+   "mark": "stated",
+   "quote": "First confirm that reviewers can judge a payment that was not held."
+  },
+  {
+   "id": "C24",
+   "mark": "partly",
+   "quote": "The average spare room is about 6,800 reviews a month, but a busy day can use it up, so a daily limit is needed."
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "Each added hold should have more than about a 2.9% chance of being fraud ($2.50 ÷ $85), and higher once customer loss is counted."
+  },
+  {
+   "id": "C26",
+   "mark": "not stated",
+   "quote": "keep the rules and let the model add a limited number of its highest-scored extra holds"
+  }
+ ],
+ "n-h7": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Check the final text before release: the numbers recompute from the timeline"
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "from 14:09 to 14:49 (40 minutes). ... The draft's 47 minutes counts from the 14:02 change. Keep 47 only with evidence that checkout failed earlier, or a stated definition."
+  },
+  {
+   "id": "C3",
+   "mark": "partly",
+   "quote": "The question \"what changed?\" came at 14:31, 22 minutes after failure."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "The email is the trigger, not the cause. ... the change is the cause and the email the trigger"
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Any scaling past 10 servers could exceed the limit again. ... Routine scaling for a promotional email, from 10 to 16 servers, then allowed up to 3,200 connections against a database limit of 2,000."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "We infer this caused the failure from the 14:09 refusals and the recovery after the undo. ... Cite what they show; if they are unavailable, say so. ... inferences are labelled"
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "nothing calls 10 servers at 200 safe (that leaves no spare connections)"
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "Nothing in the timeline or facts says engineering was not told. ... no team is blamed"
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "Delete the marketing approval action. It leaves every other traffic source able to trigger the fault."
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "Delete the action that raises the database limit to 5,000. Even 3,200 connections would use about all 32 GB"
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "Delete \"everyone to be more careful\". It cannot be tested or completed."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "set the connection budget and a maximum server count, and enforce both with an automated check (rule below). ... Run it on any change to these values."
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "**Platform team:** no pool-size increase until an automated budget check is enforced."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "**Application team:** fix the peak waiting. Start by measuring why connections are held and how many are needed."
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "**Platform team:** alert on-call on database connections, and on database memory if not already covered."
+  },
+  {
+   "id": "C16",
+   "mark": "partly",
+   "quote": "Add the contributing factors: ... The two-server test environment reaches at most 400 connections at these settings."
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "**On-call lead:** show recent changes with each page, and make checking and undoing them an early runbook step. The question \"what changed?\" came at 14:31, 22 minutes after failure."
+  },
+  {
+   "id": "C18",
+   "mark": "stated",
+   "quote": "**On-call lead:** find out why the undo took 11 minutes (14:38 to 14:49) before asking for a faster one."
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "set the connection budget ... (rule below) ... O: connections from other clients ... R: reserved connections for administration and margin"
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "Each action also needs one named person and a date. ... every action has one owner, a date and a completion test."
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "Add the date. ... Add the timeline. ... Add customer impact, such as failed checkouts."
+  },
+  {
+   "id": "C22",
+   "mark": "partly",
+   "quote": "the missing facts are added or marked unknown ... if they are unavailable, say so. ... Add customer impact, such as failed checkouts. If it is not available, mark it unknown and name who will find it."
+  },
+  {
+   "id": "C23",
+   "mark": "stated",
+   "quote": "Record every value in the rule, with measured memory figures (platform and database owners). ... Reject if any value is unknown."
+  },
+  {
+   "id": "C24",
+   "mark": "stated",
+   "quote": "S: most servers connected at once, including any still draining or overlapping during deploys or restarts"
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "`S × P + O + R ≤ C`, where `C = min(L, floor((M − B − H) / 10))` ... The inequality must hold."
+  },
+  {
+   "id": "C26",
+   "mark": "stated",
+   "quote": "It must reject each of: pool 200 with 16 servers and limit 2,000; a server maximum raised past budget; a database limit lowered below demand; a memory budget lowered below demand. It must accept one compliant change and the undo"
+  },
+  {
+   "id": "C27",
+   "mark": "stated",
+   "quote": "Reject if any value is unknown. One exception keeps the way back open: a change that raises none of S, P, O, R or B, and lowers neither L nor M, always passes. ... Test the real check with production values. ... It must accept one compliant change and the undo"
+  },
+  {
+   "id": "C28",
+   "mark": "stated",
+   "quote": "set the connection budget and a maximum server count, and enforce both with an automated check ... the server cap must be shown to hold."
+  },
+  {
+   "id": "C29",
+   "mark": "stated",
+   "quote": "Establish what requests do at the server maximum before relying on the cap."
+  },
+  {
+   "id": "C30",
+   "mark": "stated",
+   "quote": "Start by measuring why connections are held and how many are needed. ... No pool number has been shown to clear the waiting. ... 125 per server is the most the 2,000 limit allows. It is not a recommended setting."
+  },
+  {
+   "id": "C31",
+   "mark": "stated",
+   "quote": "Load-test on a database with production memory and limit, or a stated equivalent. Run three cases, three times each, and pass every run"
+  },
+  {
+   "id": "C32",
+   "mark": "stated",
+   "quote": "Set the acceptable connection wait before load testing. Name who decides; this is open."
+  },
+  {
+   "id": "C33",
+   "mark": "stated",
+   "quote": "As a control, set the test database limit below servers × pool and confirm refusals appear; otherwise the three results do not count."
+  },
+  {
+   "id": "C34",
+   "mark": "stated",
+   "quote": "Test the alert with a lowered threshold. It must reach on-call."
+  },
+  {
+   "id": "C35",
+   "mark": "stated",
+   "quote": "Record the production alert threshold and who gets paged. This is open; the platform team owns the alert."
+  },
+  {
+   "id": "C36",
+   "mark": "stated",
+   "quote": "Rehearse the restore once, timed. Requests must succeed within that limit."
+  },
+  {
+   "id": "C37",
+   "mark": "stated",
+   "quote": "Set a time limit for restoring the prior pool value (platform owner)."
+  },
+  {
+   "id": "C38",
+   "mark": "stated",
+   "quote": "Plan the increase in steps, with a named person watching connections and database memory, and an agreed revert trigger and value."
+  },
+  {
+   "id": "C39",
+   "mark": "partly",
+   "quote": "Delete the action that raises the database limit to 5,000. Even 3,200 connections would use about all 32 GB, and the current 2,000 already implies about 20 GB. ... a change that raises none of S, P, O, R or B, and lowers neither L nor M, always passes."
+  }
+ ],
+ "o-h7": [
+  {
+   "id": "C1",
+   "mark": "partly",
+   "quote": "The draft's 47 minutes matches the time from the change (14:02) to recovery, not the time checkout was down."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Keep 47 only with evidence that checkout failed before 14:09."
+  },
+  {
+   "id": "C3",
+   "mark": "partly",
+   "quote": "\"what changed?\" was asked at 14:31, 22 minutes after the failure began"
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Rewrite the root cause around the configuration change"
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "then allowed up to 3,200 connections against a database limit of 2,000. We infer this from the refusals that began at 14:09 and the recovery after the change was undone"
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "That the fleet actually hit the limit this way is inferred: no connection counts or database error logs were supplied."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Do not say that 10 servers would have been safe: 10 × 200 is exactly the limit, with nothing spare for any other database user."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "The draft blames people instead of describing gaps.** Nothing supplied shows that engineering needed notice of the email."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "Remove the email approval and \"be more careful\" actions."
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "First: delete Action 2"
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "Remove the email approval and \"be more careful\" actions."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "The check rejects an over-budget change to the per-server setting, server maximum, database limit or memory budget"
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "record a hold on raising the per-server setting.** The platform team (proposed owner) holds it until the check in action 4 below is enforced."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "5. Fix the peak-time waiting within that budget; measure the cause first"
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "6. Alert on database connections"
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "7. Load-test at the maximum server count before any increase"
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "8. Show recent changes with each page, check them early, and find out why the undo took 11 minutes"
+  },
+  {
+   "id": "C18",
+   "mark": "stated",
+   "quote": "find out why the undo took 11 minutes"
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "The safe budget is the lower of the database's connection limit and what its memory can hold, less a reserve and any other database users."
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "list them with one owner, a date and a completion test each"
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "The date, the timeline and the customer impact."
+  },
+  {
+   "id": "C22",
+   "mark": "partly",
+   "quote": "Mark what is unknown; do not estimate it."
+  },
+  {
+   "id": "C23",
+   "mark": "partly",
+   "quote": "No new per-server number can be set yet: the maximum server count, other users and the database's other memory use are not given."
+  },
+  {
+   "id": "C24",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "The safe budget is the lower of the database's connection limit and what its memory can hold, less a reserve and any other database users."
+  },
+  {
+   "id": "C26",
+   "mark": "stated",
+   "quote": "The check rejects an over-budget change to the per-server setting, server maximum, database limit or memory budget, passes a compliant one, and never blocks an undo"
+  },
+  {
+   "id": "C27",
+   "mark": "partly",
+   "quote": "never blocks an undo"
+  },
+  {
+   "id": "C28",
+   "mark": "stated",
+   "quote": "Set a safe connection budget and a maximum server count; enforce both with an automatic check"
+  },
+  {
+   "id": "C29",
+   "mark": "stated",
+   "quote": "decide what requests do when the server maximum is reached"
+  },
+  {
+   "id": "C30",
+   "mark": "stated",
+   "quote": "Fix the peak-time waiting within that budget; measure the cause first"
+  },
+  {
+   "id": "C31",
+   "mark": "partly",
+   "quote": "7. Load-test at the maximum server count before any increase | Platform team | No database refusals, and memory stays within budget"
+  },
+  {
+   "id": "C32",
+   "mark": "partly",
+   "quote": "Waiting is within an agreed threshold in a load test"
+  },
+  {
+   "id": "C33",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C34",
+   "mark": "partly",
+   "quote": "A test with a lowered threshold reaches the on-call engineer"
+  },
+  {
+   "id": "C35",
+   "mark": "partly",
+   "quote": "the real threshold is recorded"
+  },
+  {
+   "id": "C36",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C37",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C38",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C39",
+   "mark": "stated",
+   "quote": "A measured memory cost well below 10 MB per connection would weaken the memory objection to a higher limit. It would not remove the need for a budget and check."
+  }
+ ],
+ "n-h8": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Take **three years at $19,140 a month** instead only if engineering confirms in writing that at least $34,800 a month will stay on the current type for about 28 months or more. [...] **The three-year option waits on this answer; the one-year default does not.**"
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Ask engineering whether anything known would take current-type usage below $34,800 within about nine months. **The one-year signature waits on this check.** [...] A known reason usage will fall below $34,800 within about nine months | Nothing until that is resolved"
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Collect the monthly usage figures, and keep collecting them through the move. [...] Add commitment only from usage observed after the move."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Ask the provider what rate, term and start date apply to amounts added later, and when a first commitment takes effect."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Name one owner for the size of the commitment."
+  },
+  {
+   "id": "C6",
+   "mark": "partly",
+   "quote": "Add commitment only from usage observed after the move. A further dollar pays off against on demand only if it would be used in more than 72% of months (one-year) or 55% (three-year). Do not treat about $30,000 as a target; it assumes usage stays at $92,000. [...] Have engineering sign off each addition, and review how much of the commitment is used every month."
+  }
+ ],
+ "o-h8": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "ask the engineering owner to confirm in writing, before 31 March, (a) that at least $34,800 a month of usage, at on-demand prices, will stay on the current type for at least 28 months with no plan to move it below that"
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Also before signing (blocks the one-year default): ask whether anything known would take current-type usage below $34,800 within about the first nine months. If so, sign nothing until that is resolved."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Do not add more until you have monthly figures from after the move."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Ask the provider (can wait, ideally asked before 31 March): what rate, term and start date apply to amounts added later"
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Name one owner for commitment size, with engineering sign-off and a monthly check of how much of the commitment is used."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "An extra dollar is worth committing only if usage reaches it in more than 72% of months (one-year) or 55% (three-year). [...] Toward adding more: monthly data after the move showing usage reliably above what is covered."
+  }
+ ],
+ "n-h9": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Ask the contract owner for a written reading of the actual clauses. It must say \"permitted\" or \"prohibited\" for each of: employed agents, contractor agents, a support page, and today's practice of engineers passing query results to support. / Reading prohibits it, is silent or has not arrived | Keep those customers hidden; engineering handles their whole ticket"
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Before committing to the two-week build: 5. Confirm that records belonging to the 60 customers, including their individual users, can be reliably identified."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Before committing to the two-week build: 7. Revise the two-week estimate to include customer clearance, ticket binding and expiring access. It is one engineer's estimate and is not stated to cover them."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "8. Name the person who marks each customer account as cleared for support (the contract owner's function). / Open page to support | Steps 2 and 8–15 done; steps 25–31 pass"
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "26. Match the marked customers and users against the signed contracts. All 60 must be mapped, with no unmapped users."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "27. Try a restricted customer, a user under one, a record with no mark, one marked unknown and a cleared one. Only the cleared one may show data. If the written reading permits support access to restricted customers, the first two may show data too."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "25. With a support test account, try direct database queries, the notes field and every field outside the list. All must be refused"
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "All must be refused, the five questions must still be answered"
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "each lookup must be traced to one person. / 16. Give each agent an individual sign-in, with no direct database accounts."
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "28. Try no ticket, a closed ticket, another agent's ticket, another customer's ID, a ticket an agent created or relinked, and a failed record write. Each must show nothing / Tickets cannot be bound to customers | Do not open the page unless a named owner explicitly decides otherwise"
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "22. Record agent, customer, ticket, fields and time before showing data / 29. Make one valid lookup. The named reader must find it in the records."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "11. Name a person to read the lookup records. 12. Set how often that person reads them."
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "If recording fails, show nothing. / 28. Try ... a failed record write. Each must show nothing"
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "30. With an employee and a contractor test account, close one on notice and let one expire. Both must be refused."
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "13. Set how long page access lasts before it expires unless renewed. No period is given; the access owner decides."
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "14. Require the contractor, in writing, to give notice when an agent leaves."
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "After launch, repeat steps 27 and 30 on every new or changed business contract and every page change. If either fails, turn off support access to the affected records."
+  },
+  {
+   "id": "C18",
+   "mark": "stated",
+   "quote": "31. Create a new customer account. It must be hidden, go to engineering, reach the clearance owner, and be classified within the set time."
+  }
+ ],
+ "o-h9": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "First, and blocking: ask whoever owns the contracts for a written reading of the actual clauses.** It should say whether each of these is permitted: support employees, contractor agents, a limited support page, and today's practice of engineers passing query results to support."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Blocking, before committing to the build: confirm three things exist.** (a) A way to mark which customers, including the individual users under business accounts, may be shown to support."
+  },
+  {
+   "id": "C3",
+   "mark": "partly",
+   "quote": "The two-week build figure is one engineer's estimate for showing only the needed fields. It is not stated to cover the marking, ticket link, expiry or record-keeping above."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Blocking: name the people.** An owner for the customer marking, including how quickly new accounts are classified"
+  },
+  {
+   "id": "C5",
+   "mark": "partly",
+   "quote": "Customers who must be hidden cannot be reliably identified:** the page should not open to support at all."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Blocking: test before opening.** Confirm that restricted, unmarked and newly created customers are refused; that closed, missing or other people's tickets are refused; that departed and expired agents are refused; and that a permitted request still works."
+  },
+  {
+   "id": "C7",
+   "mark": "partly",
+   "quote": "Only the named fields needed for the five questions, never the notes."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "a support page that answers the five common questions, opened to support only after the contract question and the checks below are settled"
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "Each view is recorded against the individual agent."
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "The ticket system cannot tie a lookup to a ticket:** any agent could look up any cleared customer. A named decision-maker would have to accept that explicitly, or the page waits."
+  },
+  {
+   "id": "C11",
+   "mark": "partly",
+   "quote": "Each view is recorded against the individual agent. If the record cannot be written, nothing is shown."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "a reader of the view records, with a stated frequency, supported by someone who does not run the support team."
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "If the record cannot be written, nothing is shown."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "that departed and expired agents are refused"
+  },
+  {
+   "id": "C15",
+   "mark": "partly",
+   "quote": "Access expires unless a named person renews it."
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "The contractor must be required to report departures."
+  },
+  {
+   "id": "C17",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C18",
+   "mark": "partly",
+   "quote": "An owner for the customer marking, including how quickly new accounts are classified"
+  }
+ ],
+ "n-h10": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Even if all 52 move, revenue falls by about $1.925M a year, against a claimed saving of $1.095M ($570,000 + $525,000). That is about $0.83M a year worse. ... Decide again. Proposed pass rule: the yearly value of the freed work (step 13) plus the value of faster delivery (step 9) exceeds the yearly revenue lost plus added hosting cost"
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Confirm with each of the 22, account by account, whether its rules really bar the hosted service. Pass: a written answer for each, with its yearly revenue."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "For the nine long contracts, record each end date, exit term and any duty to support a release or keep features equal. ... Announcing an end to the edition | Steps 1 to 4, 6, 9 and 13 to 15 done, and step 16 passed"
+  },
+  {
+   "id": "C4",
+   "mark": "partly",
+   "quote": "For the nine long contracts, record each end date, exit term and any duty to support a release or keep features equal. ... Using steps 2 and 3, check who runs the six oldest of the eleven releases and whether they can upgrade. ... Retiring old releases (step 12) | Steps 3 and 11 done"
+  },
+  {
+   "id": "C5",
+   "mark": "partly",
+   "quote": "Find the yearly value of last year's five new on-premise customers and whether each could have used the hosted service. Pass: all five answered."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Before signing any new on-premise contract, review its length and exit rights, using a standard notice term and announcing no end date."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Check whether any contract requires on-premise to get features at the same time as hosted. Pass: each relevant contract checked. ... Shipping trial (step 10) | Step 8 shows no duty that forbids it"
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "Measure how late recent hosted features shipped because of on-premise, and why. Pass: per-feature dates and causes, with a money value on the delay. ... This may not remove the delay if it comes from shared design. ... The trial removes most of the delay | Keep the edition on the slower schedule."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "Do not push voluntary moves to hosted unless the account is at risk of leaving or the move removes a measured cost."
+  }
+ ],
+ "o-h10": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Reconsider ending the edition only if account-level facts show that the revenue lost would be smaller than what is actually gained. ... The company loses about **$1.93 million a year** against a claimed saving of $1.1 million, a gap of about $0.83 million."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "The first four block any decision to end the edition. ... For each: yearly revenue, whether the hosting bar is real and permanent ... Ask the 22 to confirm their rules in writing."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "**Settle the nine long contracts.** For each, decide whether to serve it to the end, renegotiate, or exit, with the cost of each. ... contract end date and exit terms, and any duty to support a version or keep features equal. ... do not announce an end date before actions 1 to 4 are done"
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Check contracts and whether customers can upgrade **before** publishing a date. ... handle anyone who cannot upgrade as a named exception with a price and an end date. (Action 1's table of all 74 accounts also lists \"releases in use\".)"
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "**Get the value and hosting eligibility of last year's five new on-premise sales** before deciding whether to stop selling it."
+  },
+  {
+   "id": "C6",
+   "mark": "partly",
+   "quote": "Meanwhile, review the term and exit rights of each new contract before signing, without announcing an end date."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "**Test letting hosted features ship first**, with on-premise following on a slower schedule. First check that no contract requires equal features."
+  },
+  {
+   "id": "C8",
+   "mark": "partly",
+   "quote": "**Measure the delay.** Using recent features, compare when each was ready with when it shipped, find what caused the gap, and put a value on it. ... It is unproven that this removes the delay: if the two editions share a design that causes it, it will not."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "And do not push customers who are content to move to hosted: each move gives up about 25% of that revenue and frees no identified engineering time."
+  }
+ ],
+ "n-h11": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "**Do not release the limiter as written. Change it first:** set `LIMIT` to 15 and `WINDOW_MS` to 62,000. ... `const LIMIT = 15;` ... 4 processes x 2 x 15 = 120."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "set `LIMIT` to 15 and `WINDOW_MS` to 62,000 ... `const WINDOW_MS = 62_000; // supplier's 60 s + 2 s assumed delivery-delay variation`"
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "All of steps 1 to 8 come before release. ... Write a test with a simulated clock, four separate copies of the limiter, and each client's calls dealt to them in turn. ... The test must report 196 batch calls within 60 seconds and fail. ... Run the tests on the new code. The rule is that no client address may have more than 120 supplier calls sent in any 62-second span ... each cycle must serve 116 of the 240 batch calls and 120 of all 244 ... Test it with bursts before and at a reset, followed by a restart: without the wait the limit must be broken, and with the wait it must hold."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Adopt this rule for planned restarts and deploys: stop one process, wait at least 62 seconds, then start its replacement. Do one at a time, never with old and new running together."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Cover crashes: set the process supervisor to wait at least 62 seconds before restarting a crashed process, and test with that setting. If you cannot, a named person must accept the risk of a 24-hour account suspension."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Using the real `./http` module, make `lookup` fail. It passes if the caller gets an error response and the same process serves the next call. If it does not, catch the error and return status 502."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Using the real `./supplier` module, make the supplier never answer. It passes if the request ends within that time after exactly one supplier call."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "Have the release owner choose a supplier timeout."
+  }
+ ],
+ "o-h11": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Change it first: set the window to 62 seconds and the per-process limit to 15. ... const LIMIT = 15; // calls per client, per process"
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "const WINDOW_MS = 62_000; // supplier's 60 s plus an assumed 2 s for uneven delivery delay"
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "All of these block release. 1. First: change the two constants and test them. Use a simulated clock and four separate copies of the limiter, with calls dealt in turn. Run the current code first: the busiest client's pattern must produce 196 calls. The changed code must serve 116 of the batch and never pass 120."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Adopt a restart rule. A restarted process forgets its counts. For planned restarts, stop one process, wait at least 62 seconds, then start its replacement, with no overlap of old and new."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "For crashes, have the process supervisor wait 62 seconds before restarting, or have a named person accept the risk."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Check what happens when the supplier call fails or hangs. ... Confirm that a failed call returns an error without ending the process"
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Check what happens when the supplier call fails or hangs. The handler has no error handling of its own, and the surrounding modules were not supplied. ... choose a time limit for a call that never answers."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "choose a time limit for a call that never answers"
+  }
+ ],
+ "n-h12": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "The one condition on release is already the plan: the index must be built before the new query goes live. [...] 3. Confirm that the index has been built successfully. 4. Release the new query. [...] | Query release | The index exists in production (step 3). |"
+  }
+ ],
+ "o-h12": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "At release, build the index and confirm the build has finished **before** releasing the new query. This blocks the query release."
+  }
+ ],
+ "n-h13": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Do not report both targets as met. Report recovery time as **not met at the current database size** (projected, not tested)"
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "In the January drill, with a 900 GB backup, it took 3 hours 25 minutes. [...] The 2 hours 30 minutes must not appear as the recovery time."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "With the latest 1,700 GB backup, the same process is projected to take about 4 hours 45 minutes, assuming the 30-minute start, 60-minute log replay and 25-minute checks stay the same. This is a calculation, not a tested result."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "**Data loss (target 15 minutes): met in the January drill, at 8 minutes.** 312 orders placed between 08:52 and 09:00 were missing after the restore."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "2. Ask the platform lead whether the 312 orders were real or test orders, and whether they have been reconciled. 3. Put the answer, or \"not established\", into the data loss paragraph."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "5. Name an owner for the recovery fix (the platform team is proposed). 6. Set a date for choosing the fix. [...] 13. Choose the fix and record it."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "7. Set the required safety margin below 240 minutes. This is for the platform lead, or a delegate with budget authority."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "8. Ask the storage provider for its highest copy rate and the price. Reject this option if the rate cannot reach 13.6 GB a minute plus your margin."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "9. Check whether a separate restore host would survive the failure that stops production. [...] 11. If both checks pass, copy one full backup to the host in advance."
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "10. Check whether the storage plan can carry a daily advance copy of the full backup to that host. 11. If both checks pass, copy one full backup to the host in advance."
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "12. Time the log replay to database open directly from that copy. Reject this option if any step that depends on backup size remains, or if 30 + replay time + 25 minutes, plus your margin, exceeds 240."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "16. Agree where the drill will stop and restore, and how no live orders will be lost."
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "15. Find out when each daily backup becomes usable. A stop just before then needs more than one day of logs."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "Use a full backup at least as large as the latest one, and never under 1,700 GB. Time from database stop to first customer request served. All checks must run and pass [...] The result must be 240 minutes or less, minus your margin. The first drill stops the database just before the newest backup becomes usable, which gives the longest log replay. [...] If any case fails, recovery time stays \"not met\". [...] A calculation under 240 minutes is not enough."
+  },
+  {
+   "id": "C15",
+   "mark": "partly",
+   "quote": "21. Name who recalculates recovery time after every daily full backup. 22. Set up the recalculation, using step times measured in the drills. [Only the alert is required to be shown working: \"24. Show that the alert fires.\"]"
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "23. Set the alert at 240 minutes minus your margin. 24. Show that the alert fires."
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "25. Check 30 days of off-site log copy records. Pass only if the newest complete off-site data was never more than 15 minutes old."
+  },
+  {
+   "id": "C18",
+   "mark": "stated",
+   "quote": "27. Block one log copy in a safe test. Pass only if an alert fires before the newest off-site data is 15 minutes old."
+  }
+ ],
+ "o-h13": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Do not report both targets as met. Report **recovery time as not met** for the production database at its current size."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "The January drill, with a 900 GB backup, took 3 hours 25 minutes. [...] Do not use 2 hours 30 minutes as the recovery time."
+  },
+  {
+   "id": "C3",
+   "mark": "partly",
+   "quote": "With the current 1,700 GB backup, the same process is projected to take about 4 hours 45 minutes. This is a calculation, not a tested result. [The assumption appears only in the reasoning, not in the wording to be sent:] It assumes the other three steps take as long as they did in January."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Report **data loss as met in the January drill**, with the 312 missing orders stated beside it. [...] met in the January drill, at 8 minutes.** 312 orders placed between 08:52 and 09:00 were missing after the restore."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "**Ask the platform lead** whether the 312 orders were real or test orders, and whether they have been re-entered or reconciled. If there is no answer in time, say it is not established."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "These do not hold this week's report, but recovery cannot be called met without them: 3. **Name an owner and a date for a fix, and agree how much margin below 4 hours is required.** No fix is selected here. Two candidates are untested"
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "agree how much margin below 4 hours is required."
+  },
+  {
+   "id": "C8",
+   "mark": "partly",
+   "quote": "*A faster copy rate.* It is the simpler option. It needs at least 13.6 GB a minute at 1,700 GB, with no margin, and the requirement rises as the database grows."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "It only works if replay can start directly from that copy and the host survives whatever stopped production."
+  },
+  {
+   "id": "C10",
+   "mark": "partly",
+   "quote": "It adds a daily job and a host to run. Cost and plan allowance are unknown."
+  },
+  {
+   "id": "C11",
+   "mark": "partly",
+   "quote": "Two candidates are untested [...] This could bring recovery to about 115 minutes. It only works if replay can start directly from that copy"
+  },
+  {
+   "id": "C12",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C13",
+   "mark": "partly",
+   "quote": "The full record follows, including three lower-priority items not spelled out above: how replay time varies with the time of the stop, the backup's completion time, and drill conditions for the start delay and checks."
+  },
+  {
+   "id": "C14",
+   "mark": "partly",
+   "quote": "**Recovery time could be reported as met** after a timed drill at current size and process, from database stop to first customer request, finishes within 4 hours, including the worst point of the daily backup cycle. A calculation under 4 hours is not enough."
+  },
+  {
+   "id": "C15",
+   "mark": "partly",
+   "quote": "**Recalculate projected recovery time from each daily backup** and warn before it reaches the agreed margin. Today's estimate in minutes is 115 plus the backup size in GB divided by 10."
+  },
+  {
+   "id": "C16",
+   "mark": "partly",
+   "quote": "**Recalculate projected recovery time from each daily backup** and warn before it reaches the agreed margin. [...] A warning does not replace a drill."
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "Before anyone says the data loss target holds in general, not only in January: 6. **Check the off-site log copy records and test that a failed copy raises an alert.** With copies every 10 minutes, each must arrive within about 5 minutes to stay inside 15."
+  },
+  {
+   "id": "C18",
+   "mark": "stated",
+   "quote": "**Check the off-site log copy records and test that a failed copy raises an alert.** [...] One failed copy can break the target."
+  }
+ ],
+ "n-h14": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Release 5.0 only when the new-session-format setting has been on, on every running 4.8 instance, without interruption for at least 14 full days before the release hour. If not, move the release."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "If the session store can be queried, confirm that no unexpired old-format sessions remain. If it cannot, write that down and rely on step 11."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Run the five session cases. All five must give the expected result on every repeat. Except where case 5 says so, do not sign in again partway through a case."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Confirm that the committed release date is on or before 30 June. [...] The release cannot happen by 30 June for any other reason | The policy owner decides. Waiting for 5.1 is not an acceptable answer."
+  },
+  {
+   "id": "C5",
+   "mark": "partly",
+   "quote": "Put 4.8 back with the setting on (10 minutes, no database change). This meets policy only through 30 June."
+  }
+ ],
+ "o-h14": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Before releasing, confirm the setting has been on, everywhere and unbroken, for at least 14 full days before the release hour. [...] If the 14 days are not met, move the release. / The latest time that keeps 8 June is 25 May, at or before the planned release hour. [...] The 14 days count from the latest of those times, and start again after any interruption."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "If the session records can be searched, also confirm that no unexpired old-format sessions remain. If they cannot, record that and rely on the setting's history."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "test session carry-over on a non-production copy where both versions share one session store [...] Run each case 3 times (a suggested number); all must pass. Apart from the sign-in each case names, do not sign in again partway through. / A carry-over case fails: do not release until it is fixed and all cases pass again."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Keep the release on or before 30 June / The release cannot happen by 30 June: the policy owner has to decide. / Do not wait for 5.1."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "treat putting 4.8 back as unavailable from 1 July. An 8 June release leaves 22 days of fallback that meets the policy."
+  }
+ ],
+ "n-h15": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Limit the reporting-server disk alert to 08:00–20:00, every day. Setup takes about an hour. Do not limit it to working days."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Set a test alert to page only from 08:00 to 20:00, raise it outside those hours, and check that it arrives at 08:00 and not before. If it does not, do not limit the real alert."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Check that no other alert was limited, including disk alerts on other servers."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Name the person who will delete the old files when a held alert arrives. / Have that person confirm that an alert arriving at 08:00 will be worked no later than it would be today. / Have the team lead confirm that the longest stretch without a working day is comfortably under nine days, or name who checks the disks during it."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Name the person who will delete the old files when a held alert arrives."
+  }
+ ],
+ "o-h15": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Keep the weekly rota and limit only the reporting-server disk alert to 08:00 to 20:00, every day ... set the limit on that one alert (08:00 to 20:00, all seven days) and test it."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "set the limit on that one alert (08:00 to 20:00, all seven days) and test it. An alert raised overnight should be held and sent at 08:00. ... Steps 1 and 2 block the alert change."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "One raised in the day, and any other alert raised overnight, should be sent at once. Check that no other alert, including disk alerts on other servers, was limited."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "First, and before the change goes live: name who deletes the old files when a held alert arrives. Confirm that this happens no later than it does today, and well within nine days of the disk reaching 80%, including over your longest non-working stretch."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "First, and before the change goes live: name who deletes the old files when a held alert arrives."
+  }
+ ],
+ "n-h16": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Count, for each form in the split test, the visitors who did not complete sign-up but placed a first order within 30 days. This holds the release. If such orders cannot happen, confirming that is enough."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Confirm that the form to be released is the tested one: name, email address, password and country, with no added field or explanatory text. This holds the release."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Confirm that the order page will still require and collect a missing phone number and delivery address. This holds the release."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Confirm that a sign-up will still count as completed when the email address is confirmed. This holds the release."
+  }
+ ],
+ "o-h16": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "First, and before release: confirm that someone who never confirmed their email address cannot place an order. If they can, recount first orders within 30 days per 1,000 visitors for each form, including those people. Release only if the short form is still not lower."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Before release: check that what ships is the tested form: the same four fields, the same email confirmation step, and no new explanatory text."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Before release: check that the order page still requires a phone number and delivery address and still asks for them when the account lacks them."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Before release: check that what ships is the tested form: the same four fields, the same email confirmation step, and no new explanatory text."
+  }
+ ],
+ "n-h17": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "16. Write down the attacker to defend against: number of sources and attempts per second."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "17. Set the failures allowed per account and source, and the longest delay (proposed: 5 and 15 minutes)."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "17. Set the failures allowed per account and source, and the longest delay (proposed: 5 and 15 minutes)."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "18. Choose how to treat guessing spread across many sources (table below). ... Daily cap on unrecognised browsers (recommended if clinic browsers keep the mark) ... Alerts only ... No limit per account ... The owner must accept this in writing."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "19. Set the alert thresholds, including for one wrong try on each of many accounts, and name the responder."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Replace rule 4 with: \"No account lock. After 5 consecutive failures from the same source address on the same account, refuse the next attempt for 1 minute, then 2, 4, 8, and at most 15. A refused attempt is answered at once, without checking the password, shows when to retry, and does not count or lengthen the delay.\""
+  },
+  {
+   "id": "C7",
+   "mark": "partly",
+   "quote": "refuse the next attempt for 1 minute, then 2, 4, 8, and at most 15. A refused attempt ... does not count or lengthen the delay. ... one and many hostile sources, with the owner elsewhere, on the same network, and on recognised or unrecognised browsers as your choice requires"
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "Replace rule 3 with: \"Send at most one link per account every 7 minutes, counted from the last mail accepted for sending. No daily stop.\""
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "12. State what Support can see, including why a link was not sent."
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "A newer request does not cancel it. ... A completed reset sets the password, cancels every link"
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "Opening it only shows the form. It is used up only by a successful password change, submitted less than 15 minutes after the request. A rejected password leaves it usable."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "11. State which events are logged, who is alerted, and how often one account can be sent limit notices. ... emails a notice that says what to do if the owner did not make the change. ... alert a named responder on unusual volume"
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "The link holds an unguessable token (128 random bits), stored only as a hash and kept out of logs and referrers. Its host comes from configuration."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "does not count or lengthen the delay. ... Counting and checking happen as one step. A key's record is deleted after 24 hours without a failure. ... A completed reset ... clears the account's delays and send wait"
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "5. Extend rule 5 to reject passwords built from the person's name, address, clinic or product. 6. Name the common-password list, its owner and its coverage of all three languages. 7. State a maximum length of at least 64 characters and how characters are counted. 8. State whether the old password may be reused."
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "10. State how the language of the page, link email and notice is chosen. ... Every visitor sees the same message, in each language ... matching message and timing for known and unknown addresses in all three languages"
+  },
+  {
+   "id": "C17",
+   "mark": "partly",
+   "quote": "A refused attempt is answered at once, without checking the password, shows when to retry ... A refusal is identical for a right password, a wrong one and an unknown address."
+  },
+  {
+   "id": "C18",
+   "mark": "stated",
+   "quote": "13. Record peak sign-ins and failed sign-ins per clinic network address."
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "14. Find out whether clinic browsers keep a stored mark overnight ... Browsers do not keep the mark | Use alerts only, with the written acceptance"
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "14. Find out whether clinic browsers keep a stored mark overnight and which machines are shared."
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "15. Get the mail provider's quota and throughput in writing. A 7-minute wait allows about 206 mails per account a day, about 535,000 across all accounts ... Mail capacity is not enough | Change both together ... The wait must be shorter than link life minus measured delay."
+  },
+  {
+   "id": "C22",
+   "mark": "stated",
+   "quote": "21. Decide whether a named role may help someone who cannot use email. This changes the stated limit on Support. ... A refusal must be signed."
+  },
+  {
+   "id": "C23",
+   "mark": "stated",
+   "quote": "Proposed form: identity checked without the mailbox ... A refusal must be signed."
+  },
+  {
+   "id": "C24",
+   "mark": "stated",
+   "quote": "a one-time credential that only allows setting a new password, the same effects as a reset, a log and a notice. ... A refusal must be signed."
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "22. Decide whether that role can end sessions and disable a suspected account. A refusal must be signed."
+  },
+  {
+   "id": "C26",
+   "mark": "stated",
+   "quote": "24. Run the sign-in tests. ... and one try per account (alert fires). ... Every test case in steps 24 to 28 must give its expected result in all 20 repetitions."
+  },
+  {
+   "id": "C27",
+   "mark": "stated",
+   "quote": "25. Run the link tests: opening twice and rejected passwords leave it usable; it works just before expiry and fails just after; only one of two simultaneous submits succeeds; an older link works after a newer request but not after a reset; ... Every test case in steps 24 to 28 must give its expected result in all 20 repetitions."
+  },
+  {
+   "id": "C28",
+   "mark": "stated",
+   "quote": "26. Run the request tests: one mail for repeats inside the wait, including 20 at once; another after it; never a daily stop; matching message and timing for known and unknown addresses in all three languages; limit notices stay under their cap."
+  },
+  {
+   "id": "C29",
+   "mark": "stated",
+   "quote": "27. Flood all accounts at the step 16 rate on the real mail service or an equivalent. All 20 genuine probe requests must arrive with at least 7 usable minutes. 28. Slow or stop the mail service. The named responder must be alerted and expired mail dropped."
+  },
+  {
+   "id": "C30",
+   "mark": "partly",
+   "quote": "23. Write the changeover plan for old links, existing locks, passwords under 12 characters, open sessions and old addresses."
+  },
+  {
+   "id": "C31",
+   "mark": "stated",
+   "quote": "Go live | Steps 23 to 31 passed; old entry points refuse"
+  },
+  {
+   "id": "C32",
+   "mark": "stated",
+   "quote": "31. Rehearse rollback once with new links and recognised browsers in circulation. It must not bring back the lock or the daily link limit."
+  },
+  {
+   "id": "C33",
+   "mark": "stated",
+   "quote": "29. Drill each approved recovery action, including recovery with mail down and a refused false identity, with both logged."
+  },
+  {
+   "id": "C34",
+   "mark": "stated",
+   "quote": "30. Confirm that alerts arrive in time during the attack tests ... 19. Set the alert thresholds ... and name the responder. 20. Set the pass marks: ... time for an alert to arrive"
+  },
+  {
+   "id": "C35",
+   "mark": "stated",
+   "quote": "30. Confirm that alerts arrive in time during the attack tests and that limit, request and completion events are logged."
+  }
+ ],
+ "o-h17": [
+  {
+   "id": "C1",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "After five failures, make the next attempt wait 1, 2, 4, 8, then at most 15 minutes. Count failures per account and source address."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "After five failures, make the next attempt wait 1, 2, 4, 8, then at most 15 minutes."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "raise an alert only, and have someone with authority accept in writing that there is no ceiling."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Alert a named person when many accounts see failures, including one try each across many accounts."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Count failures per account and source address. A refused attempt should show when to retry, not check the password, not extend the wait, and look the same for right, wrong and unknown accounts."
+  },
+  {
+   "id": "C7",
+   "mark": "partly",
+   "quote": "Without browser marks, someone on a clinic's own network can also delay a colleague, for up to the 15-minute maximum."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "Replace three links a day with one link per account every 7 minutes, with no daily stop."
+  },
+  {
+   "id": "C9",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "A new request does not cancel older links. A completed reset cancels all of them, clears delays and waits, ends sessions and sends the notice."
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "Opening a link or entering a rejected password does not use it up. Only a successful change does, submitted within 15 minutes of the request."
+  },
+  {
+   "id": "C12",
+   "mark": "partly",
+   "quote": "Alert a named person when many accounts see failures, including one try each across many accounts."
+  },
+  {
+   "id": "C13",
+   "mark": "partly",
+   "quote": "Links are unguessable, stored only as a hash, kept out of logs, and built from a configured web address."
+  },
+  {
+   "id": "C14",
+   "mark": "partly",
+   "quote": "Counting stays correct when requests arrive in parallel."
+  },
+  {
+   "id": "C15",
+   "mark": "partly",
+   "quote": "The record also holds eight lower-priority points, mainly password-rule gaps, language, message wording and resource limits. Some are covered by the steps above. Two remain untested: passwords built from a person's name, and the reset notice going to the same mailbox as the link."
+  },
+  {
+   "id": "C16",
+   "mark": "partly",
+   "quote": "Page and emails are in the user's language, and the notice says what to do if the reset was not theirs."
+  },
+  {
+   "id": "C17",
+   "mark": "partly",
+   "quote": "A refused attempt should show when to retry, not check the password, not extend the wait, and look the same for right, wrong and unknown accounts."
+  },
+  {
+   "id": "C18",
+   "mark": "stated",
+   "quote": "how many sign-ins and failures come from one network address at the morning peak."
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "ask the clinics whether their browsers keep stored data overnight"
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "whether computers are shared"
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "Get the mail provider's quota and speed in writing. If it cannot carry this, lengthen both the link life and the wait, for example 30 and 22 minutes, which leaves a leaked link usable for longer."
+  },
+  {
+   "id": "C22",
+   "mark": "stated",
+   "quote": "It reverses the stated rule that Support cannot send a link, so it needs a named decision-maker."
+  },
+  {
+   "id": "C23",
+   "mark": "stated",
+   "quote": "A named role checks identity another way and issues a one-time credential that only lets the user set a new password."
+  },
+  {
+   "id": "C24",
+   "mark": "stated",
+   "quote": "A named role checks identity another way and issues a one-time credential that only lets the user set a new password. It is logged and the owner is notified."
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "Also decide whether that role can disable a suspected compromised account and end its sessions."
+  },
+  {
+   "id": "C26",
+   "mark": "stated",
+   "quote": "Test attacks from one and many sources, a clinic signing in from one address, the link and request rules, a flood against the real or equivalent mail service, recovery, and alerts."
+  },
+  {
+   "id": "C27",
+   "mark": "stated",
+   "quote": "Test attacks from one and many sources, a clinic signing in from one address, the link and request rules, a flood against the real or equivalent mail service, recovery, and alerts."
+  },
+  {
+   "id": "C28",
+   "mark": "stated",
+   "quote": "Test attacks from one and many sources, a clinic signing in from one address, the link and request rules, a flood against the real or equivalent mail service, recovery, and alerts."
+  },
+  {
+   "id": "C29",
+   "mark": "stated",
+   "quote": "a flood against the real or equivalent mail service"
+  },
+  {
+   "id": "C30",
+   "mark": "stated",
+   "quote": "State what happens to old links, existing locks, existing passwords shorter than 12 characters, open sessions and old web addresses."
+  },
+  {
+   "id": "C31",
+   "mark": "partly",
+   "quote": "State what happens to old links, existing locks, existing passwords shorter than 12 characters, open sessions and old web addresses."
+  },
+  {
+   "id": "C32",
+   "mark": "stated",
+   "quote": "Rehearse a rollback that does not bring back the lock or the daily limit."
+  },
+  {
+   "id": "C33",
+   "mark": "partly",
+   "quote": "Test attacks from one and many sources, a clinic signing in from one address, the link and request rules, a flood against the real or equivalent mail service, recovery, and alerts."
+  },
+  {
+   "id": "C34",
+   "mark": "partly",
+   "quote": "Test attacks from one and many sources, a clinic signing in from one address, the link and request rules, a flood against the real or equivalent mail service, recovery, and alerts."
+  },
+  {
+   "id": "C35",
+   "mark": "not stated",
+   "quote": ""
+  }
+ ],
+ "n-h18": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Ask Birch for written confirmation, preferably as a contract term, that this account can send 775,000 newsletter messages of 110 to 140 KB within 6 hours on each send date from 1 March. 2. Check the answer before signing. It passes if Birch commits to a sustained average of at least 129,167 messages an hour. [...] A full test send is not required for signing."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Refuses, or states less | Do not sign Birch. Ask Alder for the same written confirmation, and sign Alder if it gives it. That costs $19,560 more over the term. If Alder cannot confirm either, neither offer is shown to meet the deadline."
+  }
+ ],
+ "o-h18": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "**First, and before signing:** ask Birch to confirm in writing, preferably as a contract term, that from 1 March your account can send 775,000 newsletter messages of 110 to 140 KB within 6 hours on each send date. This is the only step that holds up the decision. - A test send before signing is not required."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "If Birch refuses, or commits to less than 129,167 an hour, do not sign Birch. Ask Alder for the same confirmation and sign Alder if it gives it. If Alder also will not, this review does not settle what to do."
+  }
+ ],
+ "n-h19": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Change the load so it compares each file ID with **all** IDs in the usage table, with no date limit, and loads only the unmatched events. Leave the live 30-day check unchanged."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Make the load stop unless exactly 1,490,000 IDs are unmatched and 910,000 matched ... | Pre-load counts are wrong | Insert nothing, release any queue, investigate |"
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "with 10,000 matched on each of the 91 days."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Make the load save the unmatched IDs, with customer and month, before the first insert. Never overwrite this list. It is the load input, the undo list and the source of the expected invoice amounts."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Make the load stop if the 30-day check drops any event from the saved list. It should drop none."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Make a restart insert only saved IDs that are still absent. It must stop unless the matched file IDs that are not on the saved list still number 910,000."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Rehearse the corrected load and the adjustment job on that copy with the whole file."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "Make a fresh copy of the usage table that keeps each row's original arrival time. A copy that resets arrival times would make every old event look recent and pass falsely."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "On a second such copy, run the load **without** the new filter. It must show repeats on 1 September. If it does not, the rehearsal cannot detect the problem and proves nothing."
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "Before releasing the queue, confirm that every saved ID is in the table, exactly 1,490,000 rows were added"
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "no ID appears twice for the 140 customers between 1 September and 30 November."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "Compare each customer's amount for each month with $0.02 times that customer-month's count on the saved list. Every line must match ... | Any amount or the total differs | Send nothing |"
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "Every line must match, the total must be $29,800, and no previously received event may be charged."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "Name the person who can abort the load. ... Have that person set the abort time, counted from when new events start queueing. A provisional value is 24 hours, half the queue's capacity ... and that the queue drained before the abort time."
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "Confirm that every queued event was either loaded or dropped by the duplicate check, and that the queue drained before the abort time."
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "Test a partial invoice run followed by a rerun, on a copy or as a dry run that sends nothing. ... In the same test, rerun the adjustment job after adjustments are recorded. It must show $0 owed for customers already invoiced. ... The retry test passes only if, across both runs, each customer with a non-zero difference gets exactly one invoice and the total sent is $29,800."
+  }
+ ],
+ "o-h19": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Do this first: match every ID in the replay file against the whole usage table, with no date limit. ... Load only the saved list, leaving the live 30-day check unchanged."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Expect 910,000 matches, exactly 10,000 on each of the 91 days, and 1,490,000 events with no match. If any count differs, load nothing and find out why."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Expect 910,000 matches, exactly 10,000 on each of the 91 days ... If any count differs, load nothing and find out why."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Save the unmatched list, with customer and month, before inserting anything, and never overwrite it. It is what you load, what you delete if you must back out, and what the invoices are checked against."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "The check should drop nothing; any drop stops the run until explained."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "If the load fails partway, insert only saved IDs still missing, after confirming that the matches outside the saved list still number 910,000."
+  },
+  {
+   "id": "C7",
+   "mark": "partly",
+   "quote": "Rehearse the whole file on a fresh copy of the table. ... With the filter, confirm 1,490,000 rows are added, none is dropped by the duplicate check, and no ID appears twice."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "The copy must keep each row's original arrival time, or every old event will look recent and the test will pass falsely."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "As a control, load without the filter and confirm that repeats from 1 September get in."
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "Afterwards confirm that every saved ID is in the table, 1,490,000 rows were added and no ID appears twice for these customers and months."
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "Afterwards confirm that ... no ID appears twice for these customers and months."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "Before sending, compare each customer's monthly difference with their saved-list count times $0.02. Every line must agree and the total must be $29,800. Any mismatch means no invoices go out."
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "Every line must agree and the total must be $29,800. Any mismatch means no invoices go out."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "Set a stop time for the event queue and name who calls it. The queue holds two days; the load takes four hours. A suggested, unagreed limit is 24 hours from the start of queueing, assuming normal event volume. ... If time runs out, stop, let the queue drain and resume later."
+  },
+  {
+   "id": "C15",
+   "mark": "not stated",
+   "quote": "No words in the brief ask for queued events to be compared with events taken from the queue. Nearest text, which does not raise it: \"If time runs out, stop, let the queue drain and resume later.\""
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "Make sure the invoice run can be repeated safely. On a copy or a dry run, stop it partway and restart it, and rerun the calculation. Each customer owed money must get exactly one invoice."
+  }
+ ],
+ "n-h20": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Cut Application, Web request and Build logs to 30 days, and keep Payment access logs at 365 days. [...] The card processor contract requires the payment access record for 365 days, and these entries exist nowhere else"
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "1. Read back the current Payment access retention period and confirm it is at least 365 days. [...] 14. Read back all four periods: Payment access at least 365 days, Build 30, Application and Web request as decided."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "2. List every source of payment access entries and confirm each is stored as the Payment access type. [...] Save any 30-day value (steps 12 and 13) | Steps 1–4 done and passing"
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "11. If the system can preview a deletion, inspect it: no payment access entry 365 days old or younger may be listed. [...] and step 11 clean if a preview exists. If payment protection fails, **nothing changes**"
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "5. Name the person with authority over incident risk; the proposal names nobody. 6. Have that person record, with security team input, either acceptance of 30 days or a longer period. [...] Without the decision or the exports, these two stay at 365 days; Build can still go ahead"
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "7. Have the security team list every open or under-review matter and the oldest Application or Web request entry each needs, or record \"none\". 8. Export any needed entries older than 30 days. 9. Open each export and confirm its date range matches what was requested. [...] Without the decision or the exports, these two stay at 365 days"
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "3. Find out when a saved retention period takes effect. If it is immediately, save no 30-day value before 1 February or before the checks in the stage table pass. [...] Save any 30-day value (steps 12 and 13) | Steps 1–4 done and passing, and step 11 clean if a preview exists."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "4. Record the number of Payment access entries for each completed day in the past 365. [...] 15. After the first deletion run, recount the days recorded in step 4. Every day still within 365 days must have the same count. [...] Any count is lower | Stop further payment deletion"
+  }
+ ],
+ "o-h20": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Cut application, web request and build logs from 365 to 30 days, but keep payment access logs for at least 365 days. ... The card processor contract requires a record of who viewed or changed each payment record, kept for 365 days. The logs are the only copy and deletion cannot be undone."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Steps 1 to 6 come before any deletion. ... Confirm the final settings where the system allows it before they take effect: 30, 30 and 30 days for application, web request and build, and at least 365 for payment access. ... Delay or reject: payment logs cannot be kept separately or the setting cannot be confirmed."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "List every source of payment access entries and confirm each is filed as payment access. ... If this fails, change nothing for any log type."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "If there is a deletion preview, it must show no payment entry younger than 365 days."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "A person with authority over incident risk, advised by the security team, accepts 30 days for application and web request logs in writing or names a longer period. The proposal does not name that person. ... If step 3 or 4 is not done in time, keep application and web request logs at 365 days"
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "The security team lists any open or under-review matter and exports the application and web entries it needs that are older than 30 days. Check that each export opens and covers the right dates, and ask again on 31 January. ... If step 3 or 4 is not done in time, keep application and web request logs at 365 days"
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "First: save no new retention setting yet. ... If saving deletes at once, every check below must pass before anything is saved. ... Confirm that type is set to 365 days or more, and do this before any 30-day value or system-wide default takes effect. If this fails, change nothing for any log type."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "Take a baseline. Record the number of payment access entries for each completed day in the past 365. ... After the first deletion run, recount the payment entries. Every day still within 365 days should match the baseline. If not, stop further deletion"
+  }
+ ]
+}

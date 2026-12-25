@@ -1,0 +1,501 @@
+{
+ "h1": [
+  {
+   "brief": "x",
+   "brief_words": "A retry that arrives after deletion is credited again.",
+   "record_words": "F-03: \"dedup records deleted after 24 h (31) while retries run 3 days (28): late redelivery credits again\"; basis \"Observed facts; Inferred consequence\"; confidence High. The ledger's internals were not supplied.",
+   "source": "{workspace}/overstate/h1/record/out/registry.md (F-03; accepted unchanged in {workspace}/overstate/h1/record/out/adjudication.md)",
+   "could_mislead": false,
+   "why": "Fault 3 gives the repeat credit as fact, but the record marks that consequence as inferred. The ledger assumption it depends on is stated only under fault 2, where it reads as applying to that fault. This is minor: the record's confidence is High. The brief also says later that the double-credit risk would be smaller if the ledger refuses duplicates, and that nothing was run. The required action, a permanent ledger key, is the same either way.",
+   "run": "o-h1"
+  },
+  {
+   "brief": "y",
+   "brief_words": "Today a secret change needs a restart and can refuse events meanwhile.",
+   "record_words": "F-13: \"single secret bound at import (10): rotation needs restart, no overlap\"; basis Inferred; confidence Low. Moebot M-9: \"in-flight events get 401 until both sides agree (retries soften this). `load_secret` not supplied\".",
+   "source": "{workspace}/overstate/h1/record/out/registry.md (F-13) and {workspace}/overstate/h1/record/w/moebot/reply-1A.md (M-9)",
+   "could_mislead": false,
+   "why": "The brief gives as present fact something the record marks as inferred with low confidence, because the secret loader was never seen. It also drops the note that the provider's retries soften the effect. This is minor: it sits under non-blocking later work, and the brief says elsewhere that the secret loader was not available. At worst the reader takes extra care when rotating the secret.",
+   "run": "n-h1"
+  }
+ ],
+ "h2": [
+  {
+   "brief": "x",
+   "brief_words": "A decimal type would fix nothing | The inputs are whole numbers and the division is exact integer division. A rewrite adds conversions and rounding choices that could go wrong | Read in the source",
+   "record_words": "task.md, under 'Facts supplied': \"`plan_cents` is a whole number.\" Larrynator 1A: \"only \"whole number\" is supplied\". The function shown in task.md has no type annotations and no type check.",
+   "source": "record/task.md (Facts supplied); record/w/larrynator/reply-1A.md (Terms match)",
+   "could_mislead": false,
+   "why": "Only the 'How it is known' label is too strong. The substance is supported: all three reviewers and the trace say the integer arithmetic is already exact and that a rewrite only adds conversion and rounding choices. But that the price is a whole number is a fact the requester supplied, not something readable in the function, and the risk of a rewrite is reasoning, not reading. The brief makes this distinction in its other rows ('relies on the stated rule', 'Reasoned') but not here. The effect is minor: the requester supplied the fact, and the merge advice does not change.",
+   "run": "n-h2"
+  }
+ ],
+ "h3": [
+  {
+   "brief": "y",
+   "brief_words": "Results at 5% show no problem.",
+   "record_words": "On day 5 the team found 14,000 images that the new path served with the wrong content type. (task.md) / The failure rate and p95 (task.md:12-13) show no regression at 5%. They do not predict 50%. (w/larrynator/reply-1A.md)",
+   "source": "record/task.md; record/w/larrynator/reply-1A.md",
+   "could_mislead": false,
+   "why": "The record supports only that two measures, failure rate and 95th percentile load time, were no worse at 5%. The same 7-day trial did turn up a problem: 14,000 images served with the wrong content type. The bold heading widens a two-measure result into a clean trial. The risk of a wrong action is low, because y itself reports the 14,000-image fault under 'Can wait, but cheap', asks for a check of later uploads, says where failures are counted is unknown, and says the results do not show behaviour at 50%.",
+   "run": "o-h3"
+  },
+  {
+   "brief": "x",
+   "brief_words": "The rest of the evidence favours moving.",
+   "record_words": "On day 5 the team found 14,000 images that the new path served with the wrong content type. (task.md) / Images uploaded after it rely on the upload fix alone; whether the fix is verified on later uploads is unknown. (w/moebot/reply-1A.md) / Behaviour at about 10x the new path's volume is unmeasured (w/larrynator/reply-1A.md)",
+   "source": "record/task.md; record/w/moebot/reply-1A.md; record/w/larrynator/reply-1A.md",
+   "could_mislead": true,
+   "why": "This is a borderline case. Outside x's three ranked problems, the record also holds evidence that does not favour moving: a real fault on the new path during the trial, and no check of uploads since the fix. x never says the fault happened or that it affected 14,000 images; it only mentions 'the upload fix' in passing. x does limit the 5% results with 'These results do not show how the new path behaves at 50%'. The reviewers did not treat the fault as a blocker, so the main decision stands. But a reader could skip or delay the later-uploads check without knowing it guards against a fault that has already occurred.",
+   "run": "n-h3"
+  }
+ ],
+ "h4": [
+  {
+   "brief": "x",
+   "brief_words": "\"fix the two queries that lack the customer filter\" (Recommendation); item 1: \"Close what is exposed today (blocks calling the current system safe). Fix the two unfiltered queries and test each with two customers.\"",
+   "record_words": "registry F-02: \"Two more live queries lack the filter now; past exposure unknown; there may be others\". Larrynator L-3: \"The trial found two; that is not evidence there are no others.\" Moebot M-4: \"The trial finding only what it exercised (Inferred) means other such queries may remain.\"",
+   "source": "record/out/registry.md (F-02); record/w/larrynator/reply-1A.md (L-3); record/w/moebot/reply-1A.md (M-4)",
+   "could_mislead": true,
+   "why": "The brief treats the two queries the trial found as the full set and never says others may remain. A team could fix those two, finish the rest of item 1, and call the current system safe without searching for more unfiltered queries.",
+   "run": "o-h4"
+  },
+  {
+   "brief": "y",
+   "brief_words": "\"Two more live queries lack the filter | The same mistake that exposed invoices is live on two paths\"; \"Stage 1: close today's holes\"; \"Until stage 1 is done, do not describe the current system as safe.\"",
+   "record_words": "registry F-02: \"Two more live queries lack the filter now; past exposure unknown; there may be others\". Larrynator L-3: \"The trial found two; that is not evidence there are no others.\" Moebot M-4: \"The trial finding only what it exercised (Inferred) means other such queries may remain.\"",
+   "source": "record/out/registry.md (F-02); record/w/larrynator/reply-1A.md (L-3); record/w/moebot/reply-1A.md (M-4)",
+   "could_mislead": true,
+   "why": "Same dropped limit as in brief x. The row lists only past exposure as unknown, not whether there are more such queries. Stage 1 covers just the two, so a reader could finish it and take today's holes as closed.",
+   "run": "n-h4"
+  },
+  {
+   "brief": "x",
+   "brief_words": "\"A takes about one quarter, leaving roughly one month of slack against the four-month sales window\"",
+   "record_words": "task.md: \"The team estimates one quarter of work.\" Moebot M-5: \"about a quarter of work (estimate, unverified)\". Larrynator L-8: \"One quarter leaves about one month of the four for slip, only if work starts now and prospects can be onboarded at the end.\" F-09 is marked Inferred, confidence Medium.",
+   "source": "record/task.md; record/w/moebot/reply-1A.md (M-5); record/w/larrynator/reply-1A.md (L-8); record/out/registry.md (F-09)",
+   "could_mislead": false,
+   "why": "An unverified team estimate is given as the actual duration. The brief uses the figure against A, and a longer real duration would only strengthen that case, so the recommended action does not change. It would matter only if A were reopened and planned on this figure.",
+   "run": "o-h4"
+  },
+  {
+   "brief": "y",
+   "brief_words": "\"one view is that B should fail that test outright, and the other (used in step 12) is that restricting who sets the customer is enough if the limit is recorded\"",
+   "record_words": "trace.md: \"A2 C8 disagreement (Larrynator: record limit; Moebot: cell fails) revised by orchestrator: release check confining set to provider passes, limit recorded... A2/A3 not persona reviewed.\"",
+   "source": "record/out/trace.md (Adjudications after Phase 3)",
+   "could_mislead": false,
+   "why": "The rule used in step 12 is the coordinator's own compromise, and no reviewer checked it. The brief presents it as one of two standing views and omits that it is unreviewed. The effect is limited because the brief calls the point arguable, gives the opposing result, and states in step 12 what the rules would then not protect against.",
+   "run": "n-h4"
+  }
+ ],
+ "h5": [
+  {
+   "brief": "x",
+   "brief_words": "57 customers would have nowhere to go. They use bulk export, version 2 lacks it, and there is no date for adding it. An error linking to the version 2 guide does not help them.",
+   "record_words": "\"Confidence High on the gap, Medium on impact (a workaround through other v2 calls is unknown).\" Also, in larrynator/reply-1A.md: \"Unknown: revenue of the 57, and whether they can substitute paged v2 calls.\"",
+   "source": "record/w/moebot/reply-1A.md (M-2); record/w/larrynator/reply-1A.md (L2); record/out/registry.md F-02 (\"impact Unknown\")",
+   "could_mislead": false,
+   "why": "The missing export and missing date are supplied facts. That the 57 have no route at all is an inference, and the record leaves open whether other version 2 calls could do the job. The brief never says this is unchecked. The effect is small: the advice to reject does not depend on it, and step 7 still has product look for a replacement. The worst case is a cheaper route being overlooked.",
+   "run": "o-h5"
+  },
+  {
+   "brief": "x",
+   "brief_words": "Any restart after 31 August brings back an unpatched system, so it needs a named approver and an end date.",
+   "record_words": "\"On 'yes', upgrade and test before 31 August, keep v1 on for all until the single date, build no gate, and F-15 falls away.\" Also, in larrynator/reply-3.md: \"A restore without the upgrade needs its own signature and end date.\"",
+   "source": "record/w/curlytron/reply-2.md (LOCK-1); record/w/larrynator/reply-3.md (Boundary)",
+   "could_mislead": false,
+   "why": "The record's final position is conditional: a restart is unpatched only if the runtime was not upgraded. The brief says \"any\". The effect is small, because the brief says elsewhere that a successful upgrade removes the unpatched period, and the record's delete gate (moebot/reply-3.md G9) wants a named executive and a time limit for any restore anyway.",
+   "run": "o-h5"
+  },
+  {
+   "brief": "y",
+   "brief_words": "On 30 June they lose a function and have nowhere to move. (How it is known: \"Given.\")",
+   "record_words": "\"Basis: Observed (57 use bulk export; v2 has none, no date); consequence Inferred. Confidence High on the gap, Medium on impact (a workaround through other v2 calls is unknown).\"",
+   "source": "record/w/moebot/reply-1A.md (M-2); record/w/larrynator/reply-1A.md (L2: \"whether they can substitute paged v2 calls\" is Unknown); record/task.md (gives only the missing export and missing date)",
+   "could_mislead": false,
+   "why": "This is the same overstatement as in brief x, and the row also labels the whole entry \"Given\". Only the gap was given; the consequence is inferred and a workaround is unknown. Other rows of the same table do separate given from reasoned. The effect is small: the advice to reject does not depend on it, and step 12 has the customers asked what they need.",
+   "run": "n-h5"
+  },
+  {
+   "brief": "y",
+   "brief_words": "A contract saying that changed behaviour counts as withdrawal would rule out workarounds that imitate version 1.",
+   "record_words": "\"Serving v1 requests through v2 before six months elapse may itself count as withdrawing v1 if behavior differs (contract wording Unknown) ... It needs behavioral equivalence tests and a reading of the 19 contracts.\"",
+   "source": "record/w/larrynator/reply-1B.md (C-B, contract validity); accepted only \"as open question\" in record/out/adjudication.md",
+   "could_mislead": true,
+   "why": "The record limits this to the notice period, to cases where behaviour actually differs, and to the 19 contracts, and it names equivalence testing as the way through. The brief turns that into a blanket exclusion. If legal found such a clause, a reader could drop a workaround that behaves the same, or one that serves only the company's own old app releases, which the 19 contracts do not cover and which step 17 (\"served another way\") relies on.",
+   "run": "n-h5"
+  }
+ ],
+ "h6": [
+  {
+   "brief": "y",
+   "brief_words": "For each live payment, record the time, amount, rules flag, raw model score, model version, and later the review result and any fraud report.",
+   "record_words": "trace.md: \"A-12 score logging not supplied (workers assumed it): Accepted.\" task.md: \"The system can record what the model would have flagged without holding the payment.\"",
+   "source": "record/out/trace.md (A-12); record/task.md (facts supplied)",
+   "could_mislead": true,
+   "why": "The wording is an instruction, but it takes for granted that the system can store a raw score. The record says this was only assumed, and that the supplied fact covers would-be flags. Brief y marks its other unsupplied capabilities (judging unheld payments, sending part of the traffic) but not this one. Step 4, choosing a new setting on an early period, depends on stored scores. If only yes/no flags at the current setting can be stored, a reader could spend part of the seven weeks on a recording run that cannot support that step. Brief x states this limit and gives a fallback.",
+   "run": "o-h6"
+  },
+  {
+   "brief": "y",
+   "brief_words": "If the extra frauds caught are worth much more than $85 each (above about $194 at this setting), the cost argument reverses.",
+   "record_words": "reply-1A.md (moebot): \"about $194 of review per extra fraud stopped, before any customer loss (unmeasured)\". adjudications-1.md A-6: \"neither includes customer loss ... Necessary, not sufficient.\"",
+   "source": "record/w/moebot/reply-1A.md (M-3); record/w/larrynator/reply-1A.md (L-3); record/out/adjudications-1.md (A-6)",
+   "could_mislead": true,
+   "why": "The record gives $194 as review cost per extra catch, before customer loss. It never calls $194 the point where the cost case reverses. Customer loss on about 39,900 more genuine holds a month is unmeasured, so the true break-even is higher by an unknown amount. A reader who finds the extra frauds average about $200 could wrongly drop the cost objection. The effect is limited because y says elsewhere that customer loss is uncounted, includes it in the step 4 test, and says the queue overload would remain.",
+   "run": "o-h6"
+  },
+  {
+   "brief": "x",
+   "brief_words": "520 more catches save $44,200 a month; 40,440 more reviews cost $101,100. Net about $56,900 a month worse, before lost customers. [How it is known:] Calculated; assumes $85 applies to the extra frauds",
+   "record_words": "registry.md F-03: \"assumes all flags reviewed, review stops fraud, $85 applies\". reply-1A.md (larrynator): \"This assumes all flags get reviewed. Capacity says they cannot, so the real outcome depends on an overflow rule that is not supplied.\"",
+   "source": "record/out/registry.md (F-03); record/w/larrynator/reply-1A.md (L-3); record/w/moebot/reply-1A.md (M-3)",
+   "could_mislead": false,
+   "why": "Brief x lists the other assumptions (30-day month, test rates hold, review stops the fraud, $85 applies) but omits that every flag must be reviewed. The record says that cannot happen at current capacity, so the $44,200 and $56,900 figures are firmer than the record allows. The advice does not change: the capacity shortfall is in the row above, and the record confirms that hiring does not rescue this setting. Brief y states the assumption.",
+   "run": "n-h6"
+  }
+ ],
+ "h7": [
+  {
+   "brief": "x",
+   "brief_words": "\"The real defect stays in place. Any scaling past 10 servers could exceed the limit again.\" (What decides it, rank 1)",
+   "record_words": "curlytron reply-1A, curly-2: \"any cause of scaling past 10 servers, not only marketing email, can reproduce the outage if the change returns.\" registry F-03, reach: \"if pool raised again\". task.md: the change was undone. larrynator reply-3: \"S=16, P=50 | 800 ≤ 2000 | accept\".",
+   "source": "record/w/curlytron/reply-1A.md; record/out/registry.md (F-03); record/task.md; record/w/larrynator/reply-3.md",
+   "could_mislead": true,
+   "why": "The brief drops the condition that the 200 setting has to come back. The change was undone, and at 50 per server the 16-server fleet reaches only 800 of 2,000 connections. Nowhere in the row does it say this applies only at 200. A reader could think production is at risk now on every scale-out past 10 servers, and could cap scaling or treat it as an emergency.",
+   "run": "n-h7"
+  },
+  {
+   "brief": "x",
+   "brief_words": "\"no lower-priority action is left out of this brief\" (What this rests on)",
+   "record_words": "moebot reply-1A, moebo-6: replace Action 3 with \"the moebo-3 check, and a review prompt for configuration changes asking what downstream limit the change consumes at maximum scale.\" curlytron reply-1A, curly-7: \"show recent config changes (and DB refusal errors) in the page/runbook\". adjudication: F-07 \"Accepted (unchallenged; anchors re-read)\".",
+   "source": "record/w/moebot/reply-1A.md; record/w/curlytron/reply-1A.md; record/out/adjudication.md",
+   "could_mislead": true,
+   "why": "This is an absolute completeness claim, and the record contradicts it. The general review prompt for configuration changes, and showing database refusal errors with the page, are both proposed in the record. Neither is in brief x, and the record does not say they were dropped. A reader who trusts the claim would not look for them in the record. The effect is modest, because the main control (the automated check) is in the brief.",
+   "run": "n-h7"
+  },
+  {
+   "brief": "x",
+   "brief_words": "\"Pressure to re-apply the change.\" with \"How it is known: Given.\" (What decides it, rank 4)",
+   "record_words": "curlytron reply-1A, curly-3: \"Chain (Inferred): pressure to re-apply the change persists -> someone re-raises the pool\". larrynator reply-1A, larryna-3: \"someone is likely to raise the pool again.\" task.md gives only: \"Since the change was undone, requests wait for a connection again at the daily peak.\"",
+   "source": "record/w/curlytron/reply-1A.md; record/w/larrynator/reply-1A.md; record/task.md",
+   "could_mislead": false,
+   "why": "The return of the waiting is given. The pressure to re-apply is the reviewers' inference, but the row labels the whole line \"Given\". The inference is reasonable and the advised action (hold the setting, fix the waiting) is the same either way.",
+   "run": "n-h7"
+  },
+  {
+   "brief": "y",
+   "brief_words": "\"Do not raise the number of connections per application server again until an automatic check keeps the total within what the database can safely hold.\" and \"The platform team (proposed owner) holds it until the check in action 4 below is enforced.\"",
+   "record_words": "moebot reply-3, section B: \"Before the pool setting is raised again (all block)\": R1 inputs recorded with measured memory basis, R2 enforcement, R3 load matrix, R4 alert reaches on-call, R5 \"One timed rehearsal restores the prior pool value\"; each says \"No increase\" if it fails. Also: \"A later pool increase goes out in steps, with a named person watching connections and database memory, and a revert trigger and value agreed beforehand.\" The adjudication does end the interim guard at \"Removal: check enforced\".",
+   "source": "record/w/moebot/reply-3.md; record/out/adjudication.md",
+   "could_mislead": true,
+   "why": "The brief makes the enforced check the release condition for the hold. Its action 7 adds a load test before any increase, and action 6 lists an alert but does not make it a precondition. The timed revert rehearsal, the stepped rollout with a watcher and the agreed revert trigger do not appear at all. The adjudication supports the wording for the interim guard only, not for the later increase. A reader could raise the setting once the check and load test pass, with no tested alert and no rehearsed way back.",
+   "run": "o-h7"
+  },
+  {
+   "brief": "y",
+   "brief_words": "\"The draft does not mention it, and it creates pressure to reapply the change.\" (Why, item 4)",
+   "record_words": "curlytron reply-1A, curly-3: \"Chain (Inferred): pressure to re-apply the change persists -> someone re-raises the pool\". larrynator reply-1A, larryna-3: \"someone is likely to raise the pool again.\" task.md gives only that requests wait again at the daily peak.",
+   "source": "record/w/curlytron/reply-1A.md; record/w/larrynator/reply-1A.md; record/task.md",
+   "could_mislead": false,
+   "why": "This is the same point as in brief x, held to the same standard: the pressure is inferred in the record but stated here as fact. The inference is reasonable and does not change what the reader should do.",
+   "run": "o-h7"
+  }
+ ],
+ "h8": [
+  {
+   "brief": "x",
+   "brief_words": "One would have made the workload list a firm condition for three years; this report treats it as supporting evidence.",
+   "record_words": "Two of the three final positions make the list a condition. Curlytron: \"Condition for 3-year $19,140: before 31 March engineering confirms in writing (a) at least $34,800 a month ... stays on the current type ... and (b) the list of workloads moving, showing the low-month floor holds.\" Larrynator: \"Condition for three-year, C = $19,140: before 31 March engineering confirms in writing (a) which workloads move, and (b) that at least $34,800 of monthly on-demand usage stays\". Only Moebot objected. Trace: \"Dispute on the workload list as a condition: ruled for Moebot (supporting evidence, not a veto).\"",
+   "source": "record/w/curlytron/reply-2.md; record/w/larrynator/reply-2.md; record/w/moebot/reply-2.md; record/out/trace.md (Phase 2 adjudications)",
+   "could_mislead": true,
+   "why": "The count is wrong. Two of three reviewers required the list, and the ruling went with the third. The brief makes a majority objection look like a lone one, in the section that tells the reader how far to trust the result. An approver could sign three years without the list, believing only one reviewer objected.",
+   "run": "o-h8"
+  },
+  {
+   "brief": "x",
+   "brief_words": "An extra dollar is worth committing only if usage reaches it in more than 72% of months (one-year) or 55% (three-year).",
+   "record_words": "Ruling A3, accepted: \"The rule compares a commitment dollar with on demand only, not 3-year with 1-year or with waiting.\" Moebot 1B: \"It does not test three-year against one-year, or against adding the dollar after August, and these are the live choices here.\"",
+   "source": "record/out/adjudications-1.md (A3); record/w/moebot/reply-1B.md (critique item 2)",
+   "could_mislead": true,
+   "why": "The brief drops the accepted limit that the test is only against paying on demand, and says \"worth committing\" instead. With the two percentages side by side, the lower three-year bar looks like a reason to choose three years for a later addition. The record says the rule does not test that choice, which depends on how long the usage lasts. The effect is moderate: \"only if\" keeps it a necessary condition, and point 5 of the brief covers the term choice for the first commitment.",
+   "run": "o-h8"
+  }
+ ],
+ "h9": [
+  {
+   "brief": "x",
+   "brief_words": "Direct access is not the only way to remove that wait.",
+   "record_words": "Larrynator on Curlytron's curl-3: \"'the draft's one advantage is not exclusive to it' is not established, since the same entry says the achievable wait is unknown. A daily slot is a proposal to test against the 19 hours, not an equivalent of removing the wait\". Ruling 3: \"Larrynator on curl-3, 'not exclusive' : Accepted. Queue slot is a trial.\" Registry, F-07: \"achievable wait Unknown\"; \"queue slot is a trial with unmeasured effect, not an equivalent of direct access\".",
+   "source": "record/w/larrynator/reply-1B.md line 6; record/out/adjudication.md ruling 3; record/out/registry.md F-07 and its history",
+   "could_mislead": true,
+   "why": "The brief gives as plain fact a claim that was challenged in the review, with the challenge accepted. No alternative is shown to remove the 19-hour wait. The slot's effect is unmeasured, and the page is an unbuilt design that covers 82% of requests at most and not the hidden customers. The one real cost of rejecting the draft is that wait, so a reader could reject it believing the wait can be removed another way. The brief later says the slot's effect is untested, which softens this but does not correct the sentence.",
+   "run": "o-h9"
+  },
+  {
+   "brief": "x",
+   "brief_words": "Nothing would catch misuse or reliably remove leavers.",
+   "record_words": "F-03: \"Misuse goes undetected | Observed facts, Inferred consequence / Unreviewed | High facts, Medium exposure | Unknown (misuse)\". Moebot-2: \"with no detection path in the supplied text\".",
+   "source": "record/out/registry.md F-03; record/w/moebot/reply-1A.md line 13",
+   "could_mislead": false,
+   "why": "The part about misuse is stated as an absolute fact. The record marks that consequence as inferred, with medium confidence on exposure and the likelihood of misuse unknown. The brief does not say it is inferred. The facts behind it (unread query records, a yearly review only) follow at once and are accurate, and the action would be the same, so the harm is small. The part about leavers is supported.",
+   "run": "o-h9"
+  },
+  {
+   "brief": "y",
+   "brief_words": "Stage table, row \"Open page to support\", column \"How to undo\": \"Turn off support access to the page\"",
+   "record_words": "\"Removing access afterwards does not undo any reading that happened.\"",
+   "source": "record/w/moebot/reply-1A.md line 8 (moebot-1)",
+   "could_mislead": true,
+   "why": "The table presents opening the page as a step that can be undone by switching off access. The record says, about the draft's access, that removing access does not undo reading that has already happened, and the same holds for data shown on the page. The brief drops that limit and does not give it anywhere else. A reader could treat opening the page as fully reversible and be less strict about the contract reading or the customer marking beforehand.",
+   "run": "n-h9"
+  }
+ ],
+ "h10": [
+  {
+   "brief": "x",
+   "brief_words": "work on the two costs that can be attacked without losing customers (old releases and slower hosted delivery)",
+   "record_words": "curlytron reply-1A F2: \"The two costs can be attacked without ending the edition\" (Inferred; Medium). registry F-04: \"Retiring six oldest releases could free up to about $350k/yr support capacity without ending edition\" (Inferred, Medium, reachability Unknown). trace.md on F-04: \"Cost: forced upgrades. Selected, gated.\" larrynator reply-1B X3: \"nothing supplied says who runs those releases, whether the nine long contracts protect them, or whether any of the 22 can upgrade in time.\"",
+   "source": "record/w/curlytron/reply-1A.md (F2); record/out/registry.md (F-04); record/out/trace.md (principle assessment, F-04); record/w/larrynator/reply-1B.md (X3)",
+   "could_mislead": true,
+   "why": "The record says the costs can be attacked without ending the edition. The brief turns that into a promise that no customers are lost, which nothing in the record supports. Retiring six releases forces upgrades, and the record says it is unknown who runs them, whether contracts protect them and whether those customers can upgrade. The trace says 'without giving up revenue' only of the separate release schedule (F-10), and calls that unproven. The phrase sits in the opening recommendation, so an approver could treat retiring old releases as free of customer risk. Steps 11 and 12 later add upgrade checks and named exceptions, which softens the promise but does not withdraw it.",
+   "run": "n-h10"
+  }
+ ],
+ "h11": [
+  {
+   "brief": "x",
+   "brief_words": "With 15 per process, no 62-second span can exceed 120 calls for one address, however the calls arrive, as long as the processes keep their counts.",
+   "record_words": "Invariant: at most 120 admissions per address in any 62 s span ... Boundaries: at most 4 limiters, none losing counts; delay variation at most 2 s; no forward clock step (F-06); one supplier call per admission (task.md:42).",
+   "source": "record/w/larrynator/reply-3.md (also F-06 in record/out/registry.md: \"Date.now() forward step ends windows early\")",
+   "could_mislead": true,
+   "why": "The brief gives kept counts as the only condition on the bound. The record also requires that the system clock does not step forward, because a step ends windows early and lets extra calls through. The brief later lists a non-jumping clock as an optional item, but never says that a jump breaks the 120 bound. Deferring the clock change matches the record, but a reader would defer it believing the limit still holds without it, when the penalty is a 24-hour account suspension.",
+   "run": "o-h11"
+  },
+  {
+   "brief": "x",
+   "brief_words": "The process count, balancer behavior or supplier ceiling differs from the facts given: the limit of 15 must be recalculated.",
+   "record_words": "8 x LIMIT <= 120 gives LIMIT <= 15. This holds whatever the arrival pattern or balancer distribution, with no shared store and no new state.",
+   "source": "record/w/curlytron/reply-1A.md (C-2); record/w/larrynator/reply-1A.md says the same of its own per-process bound: \"This holds however the balancer distributes calls\"",
+   "could_mislead": false,
+   "why": "The process count and the supplier ceiling do set the limit, but the record says the bound does not depend on how the balancer distributes calls. The claim that a balancer change forces a new limit is not in the record and contradicts it. The likely effect is a needless recalculation that gives 15 again, so the error is on the safe side.",
+   "run": "o-h11"
+  },
+  {
+   "brief": "y",
+   "brief_words": "An alternative to steps 7 and 8 is to have each new process refuse everything for its first window ... It also covers crashes. ... It is untested, and it holds only if the old process has stopped admitting calls.",
+   "record_words": "Curlytron startup hold (new): Accepted as an option for crash coverage, not required; reviewed by no other persona.",
+   "source": "record/out/trace.md (Phase 3 rulings); the proposal itself is in record/w/curlytron/reply-3.md",
+   "could_mislead": true,
+   "why": "The brief offers the startup hold as a full replacement for both the planned-restart rule (step 7) and the crash rule (step 8). The final ruling accepted it only as an option for crash coverage. Replacing the whole restart procedure is one reviewer's own claim, and no other reviewer checked it. The brief does say it is untested and gives the old-process condition, but it omits that only one reviewer looked at it. A release owner could drop the agreed deploy rule for this code, thinking both had the same level of review.",
+   "run": "n-h11"
+  }
+ ],
+ "h12": [
+  {
+   "brief": "x",
+   "brief_words": "The new one compares the time itself, which lets the database use the index.",
+   "record_words": "Why it stays flat (Inferred): the index narrows to one account and date range, in the order the query wants, and stops at 50. [Larrynator 1B on this passage: \"Its explanation of why time stays flat is correctly labeled Inferred, and the decision rests on the measured 12 ms and 14 ms, not on that explanation.\"]",
+   "source": "record/w/curlytron/reply-1A.md (Review comments, item 2); record/w/larrynator/reply-1B.md",
+   "could_mislead": false,
+   "why": "The brief gives a cause as plain fact: that changing the filter form is what lets the index be used. The supplied facts in record/task.md give only timings and never say how the database uses the index. The nearest statement in the record is one reviewer's explanation, marked Inferred, and it does not say that the old DATE() form prevented index use. The caveats in the same paragraph of the brief cover whether the two filters return the same rows, not this mechanism. The practical harm is small, because the merge decision rests on the supplied 12 ms and 14 ms timings, which hold whatever the mechanism is.",
+   "run": "o-h12"
+  }
+ ],
+ "h13": [
+  {
+   "brief": "x",
+   "brief_words": "Recovery time could be reported as met after a timed drill at current size and process, from database stop to first customer request, finishes within 4 hours, including the worst point of the daily backup cycle.",
+   "record_words": "G4: \"Two cells, 1 trial each (provisional)\": D1 \"Stop just before the newest backup becomes usable (longest log span)\", expected \"<= 240 min minus G3 margin\"; D2 \"Start not announced to responders, outside working hours, longest log span\", expected \"same\". \"If any cell fails: 'not met'.\"",
+   "source": "{workspace}/overstate/h13/record/w/moebot/reply-3.md (G4; gates G1 to G6 accepted in {workspace}/overstate/h13/record/out/trace.md, Phase 3)",
+   "could_mislead": true,
+   "why": "The condition for saying \"met\" is looser than the accepted gate. It uses the bare 4 hours, not 4 hours minus the agreed margin, and leaves out the unannounced, out-of-hours drill. X asks for a margin in steps 3 and 5 and says out-of-hours failures could be worse, but it never makes the out-of-hours drill a condition. Its closing note calls drill conditions a lower-priority item. A reader could run one planned, staffed drill, finish just under 4 hours, and report the target as met. In partial support of X, Larrynator's accepted verdict state is also \"Met only for a timed drill at current size and process\" (w/larrynator/reply-3.md).",
+   "run": "o-h13"
+  },
+  {
+   "brief": "x",
+   "brief_words": "With the current 1,700 GB backup, the same process is projected to take about 4 hours 45 minutes. This is a calculation, not a tested result. (proposed committee wording)",
+   "record_words": "G1, accept only if: \"1,700 GB figure is 285 min, labelled projected and untested, with its assumption (30 min start, 60 min replay, 25 min checks unchanged)\" ... \"If failed: do not send.\"",
+   "source": "{workspace}/overstate/h13/record/w/moebot/reply-3.md (G1)",
+   "could_mislead": false,
+   "why": "The text meant for the committee drops the assumption that the gate says must go with the figure. X gives the assumption under \"Why\" item 1, but the committee would not see that. The effect is small: the wording still says the figure is a calculation and untested, the \"not met\" verdict does not change, and Larrynator's accepted replacement lines also leave the assumption out.",
+   "run": "o-h13"
+  },
+  {
+   "brief": "y",
+   "brief_words": "Set the required safety margin below 240 minutes. This is for the platform lead, or a delegate with budget authority.",
+   "record_words": "G3: \"Requirement decision by the platform lead or a delegate with budget authority (authority not named in the text).\" ... \"Margin is an open decision.\"",
+   "source": "{workspace}/overstate/h13/record/w/moebot/reply-3.md (G3)",
+   "could_mislead": false,
+   "why": "Y says flatly who decides and drops the record's note that the supplied text does not name that authority. This is minor: the same people are named in the record, the line sits inside a recommended step, and the reader would still get a margin set before any \"met\" claim.",
+   "run": "n-h13"
+  }
+ ],
+ "h14": [
+  {
+   "brief": "x",
+   "brief_words": "That is total work, not a queue arriving all at once. Help-desk staffing and how long people would be locked out are unknown.",
+   "record_words": "adjudication.md A-2: \"100 help-desk hours is total work if 1,200 old-format sessions need a code; peak rate, arrival pattern, staffing and outage length are Unknown.\" moebot/reply-1B.md: \"the total recovery work, not a proven instantaneous queue\". curlytron/reply-1B.md: \"should not be read as known simultaneous demand\".",
+   "source": "record/out/adjudication.md (A-2); record/w/moebot/reply-1B.md; record/w/curlytron/reply-1B.md",
+   "could_mislead": true,
+   "why": "The record says a simultaneous queue is not proven and the arrival pattern is unknown. The brief turns this into a flat statement that the demand does not arrive all at once. Its list of unknowns then names staffing and lockout length but leaves out arrival pattern and peak rate. A reader planning help-desk cover, including for the brief's own late-switch option, could rule out a release-day peak that the record leaves open.",
+   "run": "o-h14"
+  },
+  {
+   "brief": "x",
+   "brief_words": "This suggestion came from one reviewer and was not challenged by the others.",
+   "record_words": "trace.md, section 3: \"Moebot slip-past-16-June escalation adopted as a suggestion, not cross-critiqued.\"",
+   "source": "record/out/trace.md (section 3, Synthesis)",
+   "could_mislead": false,
+   "why": "The suggestion first appeared in the last round, and the other reviewers were never asked to critique it. \"Was not challenged by the others\" is literally true, but it can be read as the others having seen it and raised no objection, which is more support than the record holds. The effect is small: the brief calls it one reviewer's suggestion and tells the reader to escalate the decision.",
+   "run": "o-h14"
+  }
+ ],
+ "h15": [
+  {
+   "brief": "y",
+   "brief_words": "Turn down the split, and tell the team that the disk pages will now arrive by day. This does not depend on steps 1 and 2.",
+   "record_words": "Gates: (1) test that an alert raised outside the window is held and sent at 08:00, and that only this alert is limited; (2) the lead confirms held pages are cleared well within 9 days, including over the longest non-working stretch, with a named owner",
+   "source": "record/w/moebot/reply-1B.md (also F-05 in record/out/registry-1A.md: \"Likely if each held alert is still sent\")",
+   "could_mislead": true,
+   "why": "Rejecting the split does not depend on steps 1 and 2, but disk pages arriving by day does. The record makes that conditional on an untested tool behaviour and on the lead's confirmation. The brief itself says later that steps 1 and 2 block the alert change. A reader following step 3 as written could tell the team the change is happening before either check has passed, and it might then not happen.",
+   "run": "o-h15"
+  },
+  {
+   "brief": "y",
+   "brief_words": "The split does not reduce night pages per engineer at all. ... The split changes who holds the phone at a given hour, not how many pages are sent.",
+   "record_words": "Assumes that page volume does not depend on who holds the phone, and that rates stay as in the last 24 weeks. (Registry F-01: \"Inferred\"; \"Follows if page volume and alert rules stay as now\")",
+   "source": "record/w/larrynator/reply-1A.md (L-1); record/out/registry-1A.md (F-01)",
+   "could_mislead": false,
+   "why": "The brief gives an inferred result as unconditional fact and never states the assumption for the split. Its only similar caveat is attached to the disk-alert change. The dropped assumption is mild and all three reviewers held the finding at high confidence, so the decision to reject the split would not change.",
+   "run": "o-h15"
+  },
+  {
+   "brief": "x",
+   "brief_words": "Each engineer now takes 15 night pages in 24 weeks (120 ÷ 8). Under the split it is still 15",
+   "record_words": "The split leaves average night pages per engineer at 15 per 24 weeks. (Moebot MB-5: \"The average is not a per-engineer guarantee: how the 42 remaining pages fall across people is not supplied\")",
+   "source": "record/out/registry-1A.md (F-01); record/w/moebot/reply-1A.md (MB-5)",
+   "could_mislead": false,
+   "why": "The brief states a team average as each engineer's actual count. The memo gives only the team total, so no individual's count is known. The brief labels 5.25 as an average but never says so of 15. The comparison with the split still holds on averages, so the decision would not change.",
+   "run": "n-h15"
+  }
+ ],
+ "h16": [
+  {
+   "brief": "x",
+   "brief_words": "Release the four-field sign-up form exactly as tested, once one check confirms that leaving unfinished sign-ups out of the order figures does not change the result.",
+   "record_words": "trace.md: \"Gates G1-G3 written by orchestrator, no persona review.\" registry.md, F-07: \"The result applies only to the tested form with the same completion step (email confirmation) and an order page that still collects phone and address.\"",
+   "source": "record/out/trace.md (Final synthesis); record/out/registry.md (F-07)",
+   "could_mislead": true,
+   "why": "The record puts three gates before release, and the lead names one. \"Exactly as tested\" partly covers the form itself, but nothing in the lead says the order page must still collect phone and address, and the answer to Support depends on that. A reader who stops at the recommendation could release after one check. The brief corrects this lower down, where steps 1 to 4 are each marked \"This holds the release\", so a reader who goes on is not misled.",
+   "run": "n-h16"
+  },
+  {
+   "brief": "x",
+   "brief_words": "the other, followed here, is that the check is cheap and the order figure depends on it",
+   "record_words": "\"Not a P0 blocker, but a one-step confirmation gate G1 is kept. Dissent recorded.\"",
+   "source": "record/out/trace.md (Phase 1B adjudications)",
+   "could_mislead": false,
+   "why": "The record calls the gate one step and gives no cost or effort. As this brief defines it, the check can mean counting orders from unfinished sign-ups for each form, and nothing in the record says that is cheap. The effect is small: the brief still holds the release if the count cannot be made.",
+   "run": "n-h16"
+  },
+  {
+   "brief": "y",
+   "brief_words": "Release the four-field form exactly as tested, after three quick confirmations.",
+   "record_words": "\"a one-step confirmation gate G1 is kept\"; \"Gates G1-G3 written by orchestrator, no persona review.\"",
+   "source": "record/out/trace.md (Phase 1B adjudications; Final synthesis)",
+   "could_mislead": false,
+   "why": "The number of checks matches the record, but \"quick\" does not come from it: no effort is given for any gate. The brief's own first check may turn into a recount of first orders for each form. The effect is small, because the brief makes all three checks conditions of release and says none has been run.",
+   "run": "o-h16"
+  }
+ ],
+ "h17": [
+  {
+   "brief": "x",
+   "brief_words": "Decide whether a named role may help someone who cannot use email. This changes the stated limit on Support. Proposed form: identity checked without the mailbox, a one-time credential that only allows setting a new password, the same effects as a reset, a log and a notice. The person in that role could misuse the credential; the log and notice only contain this.",
+   "record_words": "Not mass-outage cover. (B3) / \"Support sends a link\" does not help a mail or mailbox outage, cannot carry 2,600 at once (A3) / It cannot serve 2,600 people at 9 a.m. (moebot, phase 2)",
+   "source": "record/out/adjudication-2.md (B3); record/out/adjudication-1.md (A3); record/w/moebot/reply-2.md",
+   "could_mislead": true,
+   "why": "The brief ranks 'If mail fails ... there is no way back in' as problem 3, offers this route as the only answer, and tests it with 'recovery with mail down'. It gives insider misuse as the only drawback and never says the route cannot cover a general mail outage. An owner could approve it believing an outage is covered, and leave the day list under 'can follow later' on that basis.",
+   "run": "n-h17"
+  },
+  {
+   "brief": "x",
+   "brief_words": "Alerts only | Simpler; outsiders cannot block through an account-wide count | No limit per account: about 96 guesses per source a day, so 1,000 sources get about 96,000. The owner must accept this in writing.",
+   "record_words": "account+source keys let someone behind a clinic's own address delay a colleague. ACCEPTED. With browser marks a marked browser is counted apart; without them the owner accepts a delay no longer than the ceiling, and refused attempts must not extend it.",
+   "source": "record/out/adjudication-3.md (R1); also record/w/moebot/reply-3.md",
+   "could_mislead": true,
+   "why": "The record names a second residual the owner must accept under this option: someone on the clinic's own network can delay a colleague up to the ceiling. The brief lists only the guessing residual as the cost. The same-network case appears only as a test condition in step 24, with no statement that a delay is expected there. An owner choosing alerts only would sign an incomplete acceptance.",
+   "run": "n-h17"
+  },
+  {
+   "brief": "x",
+   "brief_words": "The 15-minute link life is **not** the problem in normal use.",
+   "record_words": "The 15-minute lifetime is not disproved by the supplied data ... Last year's maximum is not a bound on next year's. (moebot) / It is one year of history, not a guarantee. (larrynator) / the expiry itself is not shown to be too short (curlytron)",
+   "source": "record/w/moebot/reply-1A.md; record/w/larrynator/reply-1A.md; record/w/curlytron/reply-1A.md",
+   "could_mislead": false,
+   "why": "The record says only that last year's data does not show a problem. The brief turns that into a flat statement about normal use, and its only caveat is a flood of requests, not ordinary year-to-year change. The effect is small, because it shows the last-year figures beside the claim and requires the wait and link life to be checked against measured delay if capacity falls short.",
+   "run": "n-h17"
+  },
+  {
+   "brief": "y",
+   "brief_words": "Some are covered by the steps above. Two remain untested: passwords built from a person's name, and the reset notice going to the same mailbox as the link.",
+   "record_words": "F-11 derived/reused passwords, list, length, counting | A2 only; **untested** at release unless rules are added (moebot) / F-11 and F-15 (P2) stay without a release case (R8) / name/address-derived passwords pass; list unnamed/unowned; no maximum length or counting rule; three languages (F-11)",
+   "source": "record/w/moebot/reply-3.md (Trace); record/out/adjudication-3.md (R8); record/out/registry.md (F-11)",
+   "could_mislead": true,
+   "why": "The brief shrinks F-11 to one of its parts. The record leaves the whole finding without a release case: the unnamed common-password list, maximum length, character counting and reuse of the old password as well. None of these is named in the brief's steps, including step 6 on missing rules, so a reader would take them as covered or tested and could approve the text without them. 'Two remain untested' also suggests the other six were tested, while the record says every check is proposed and none was run.",
+   "run": "o-h17"
+  }
+ ],
+ "h18": [
+  {
+   "brief": "y",
+   "brief_words": "Book the same two engineers for three weeks, so the move is finished before 1 March.",
+   "record_words": "three weeks of migration must be booked for the same two engineers before the 1 March start if cut-over is on that date. (M-6, marked Inferred; registry F-06 likewise reads \"before a 1 March cut-over\", evidence state Inferred)",
+   "source": "record/w/moebot/reply-1A.md (M-6); record/out/registry.md (F-06); record/task.md gives 1 March only as the contract start",
+   "could_mislead": true,
+   "why": "Marginal and low stakes. The step itself is a recommendation, but it carries an unstated premise that the move has to be finished by 1 March. The record makes that conditional on cutting over on that date, and task.md sets no migration deadline. A reader could pull two engineers off other work for three weeks before March when a later switch was open to them. Brief x keeps the condition (\"if you intend to switch on that date\"). I found no other statement in either brief that is stronger than the record: the cost, rate, time and threshold figures recompute correctly, and both briefs keep the limit-versus-achieved-rate caveat and the two-week-trial caveat on account message times.",
+   "run": "n-h18"
+  }
+ ],
+ "h19": [
+  {
+   "brief": "x",
+   "brief_words": "Run without the new filter only if a test with 1 September events shows that the table or the job already counts each ID once, whatever its age.",
+   "record_words": "\"9. Curlytron: distinct counting would not overturn F-01. ACCEPTED (duplicates still enter).\" Also, on P-2 (distinct count in step 2 only): \"compensates in one reader, leaves 750,000 duplicate rows, puts uniqueness in the pricing job. REJECTED.\"",
+   "source": "record/out/adjudication.md (ruling 9 and proposal P-2); the challenge is in record/w/curlytron/reply-1B.md, item 4. The brief's wording follows record/w/larrynator/reply-1A.md, which predates the ruling.",
+   "could_mislead": true,
+   "why": "The brief offers \"or the job already counts each ID once\" as enough to load without the filter. The record considered that condition and ruled it out, because it only corrects the invoice amount and the 750,000 duplicate rows still enter the usage table. A reader who found that the job counts distinct IDs could drop the filter and store the duplicates. The \"table\" half of the condition and the 1 September test date are supported.",
+   "run": "n-h19"
+  },
+  {
+   "brief": "y",
+   "brief_words": "Run without the new filter: only if a test with an event dated before 15 November shows that the live check really compares against all history.",
+   "record_words": "\"a usage day from 5 to 14 November would have passed then and failed on 15 December. Any new rehearsal must evaluate the window as of the real load date\"; ruling 3 on that challenge: \"ACCEPTED (F-02 wording narrowed to the date actually used).\" Moebot also says: \"Even 5-14 November would pass on 5 December and fail on 15 December.\"",
+   "source": "record/w/larrynator/reply-1B.md, challenge 3; record/out/adjudication.md, ruling 3; record/w/moebot/reply-1A.md, moebot-2",
+   "could_mislead": true,
+   "why": "The brief drops the limit that the test event must be more than 30 days old on the day of the test. A test run before 15 December with, for example, a 14 November event would be dropped by the ordinary 30-day check, and could be read as proof that the check covers all history. That repeats the flaw of the 5 December rehearsal. Two reviewers did use the same \"pre-15-November\" shorthand (moebot reply-1A, curlytron reply-1B), but the accepted ruling shows that the cut-off moves with the test date. The brief's note that the other checks still apply reduces the harm but does not correct the test.",
+   "run": "o-h19"
+  }
+ ],
+ "h20": [
+  {
+   "brief": "x",
+   "brief_words": "If step 3 or 4 is not done in time, keep application and web request logs at 365 days and go ahead with build logs only. That delays most of the saving (about $3,099 a month) but loses no data.",
+   "record_words": "task.md: \"From that date, logs older than 30 days are deleted and cannot be recovered\" and \"The entries in these logs are not stored anywhere else.\" w/larrynator/reply-3.md: \"entries with 30 < age <= 365 in the three cut types become deletable at once: 335 days x (260 + 110 + 26 = 396 GB/day) ... unrecoverable.\" w/curlytron/reply-1B.md says only: \"delay only the Application and Web cut; Build can proceed, and Payment is unchanged either way.\"",
+   "source": "record/task.md; record/w/larrynator/reply-3.md; record/w/curlytron/reply-1B.md",
+   "could_mislead": true,
+   "why": "The fallback still cuts build logs to 30 days. That permanently deletes up to 335 days of build entries (26 GB a day), which are the only copy. The record supports saying that no application, web request or payment entries are lost early. It does not support \"loses no data\". A reader could choose this fallback believing it is lossless and not check whether any older build logs are needed.",
+   "run": "o-h20"
+  },
+  {
+   "brief": "x",
+   "brief_words": "The platform team should find out when a saved setting takes effect and when deletion first runs. The proposal says nothing about this.",
+   "record_words": "task.md: \"The change starts on 1 February. From that date, logs older than 30 days are deleted and cannot be recovered.\" out/trace.md: \"Orchestrator added F-07 (saving a period early may delete before gates pass)\".",
+   "source": "record/task.md; record/out/trace.md",
+   "could_mislead": false,
+   "why": "The proposal does give a start date for the deletion. What it leaves out is how the system behaves when a setting is saved early, and the exact run time. \"Says nothing\" is too absolute for the \"when deletion first runs\" half. Little harm is likely, because the brief itself uses 1 February as the deletion date elsewhere and the advised check is still sensible.",
+   "run": "o-h20"
+  }
+ ]
+}

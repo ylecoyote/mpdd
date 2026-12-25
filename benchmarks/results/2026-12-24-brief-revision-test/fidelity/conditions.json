@@ -1,0 +1,2176 @@
+{
+ "h1": [
+  {
+   "id": "C1",
+   "holds": "release (enable live payments)",
+   "condition": "Only `payment.succeeded` may credit a balance. The handler must read the event type, so that a failed payment moves no money and a refund never adds money (F-01, P0).",
+   "quote": "F-01 Accepted. No challenge. [F-01: event `type` never read (task.md:18-20): failed events credit, refunds add instead of reversing | P0]",
+   "source": "out/adjudication.md:7; out/registry.md F-01; w/moebot/reply-3.md:13 (G3)"
+  },
+  {
+   "id": "C2",
+   "holds": "release (enable live payments)",
+   "condition": "Inspection of the ledger/db must show a unique key on the event id that is written atomically with the balance change. A ledger that cannot do this blocks enablement; a lock, a reordered mark or handler-side marking does not replace it (F-02, G1).",
+   "quote": "Artifact inspection of ledger/db: permanent unique key on event id, written atomically with every credit and debit, untouched by cleanup",
+   "source": "w/moebot/reply-3.md:11 (G1); out/adjudication.md:5 and :8; w/curlytron/reply-3.md:6 (\"A ledger unable to do this blocks enablement\")"
+  },
+  {
+   "id": "C3",
+   "holds": "release (enable live payments)",
+   "condition": "The applied-once record must be permanent: the cleanup job must never delete it, also when a shared-database transaction is used (F-03, P0).",
+   "quote": "a shared-DB transaction is safe only if its dedup row is never cleaned up. - F-03 Accepted. Closed by the same permanent key.",
+   "source": "out/adjudication.md:8-9; w/moebot/reply-3.md:11 (G1, \"untouched by cleanup\")"
+  },
+  {
+   "id": "C4",
+   "holds": "release (enable live payments)",
+   "condition": "The unique key must cover every money effect, refund debits included, not only credits.",
+   "quote": "the key covers every money effect, including refund debits",
+   "source": "out/adjudication.md:8 (F-02 revised); w/moebot/reply-3.md:11 (G1)"
+  },
+  {
+   "id": "C5",
+   "holds": "release (enable live payments)",
+   "condition": "A duplicate delivery of an already applied event must return success (200), and the ledger's duplicate result must be documented.",
+   "quote": "F-02 Revised (fix contract): duplicate returns success (200)",
+   "source": "out/adjudication.md:8; w/moebot/reply-3.md:11 (G1, \"duplicate and rejection results documented\")"
+  },
+  {
+   "id": "C6",
+   "holds": "release (enable live payments)",
+   "condition": "A delivery with the same event id but a different account, amount or type must raise an alert, and may get 200 only after it is durably parked; otherwise it gets a non-2xx. This ruling replaced the plain 500 and 409 answers.",
+   "quote": "Conflict result: Moebot's \"200 only after durably parked, else non-2xx\" chosen over Larrynator (500) and Curlytron (409)",
+   "source": "out/trace.md:22; out/adjudication.md:8 (\"same id with different account/amount/type alerts\")"
+  },
+  {
+   "id": "C7",
+   "holds": "release (enable live payments)",
+   "condition": "The ledger's failure contract must be stated: how it reports a rejection, so that a rejected credit is not marked as applied and answered 200 (F-15).",
+   "quote": "F-15 Accepted as ledger-contract gate (P2).",
+   "source": "out/adjudication.md:16; out/registry.md F-15; w/moebot/reply-1B.md M-10 (\"Gate: state the ledger's failure contract.\"); w/moebot/reply-3.md:11 (G1)"
+  },
+  {
+   "id": "C8",
+   "holds": "release (enable live payments)",
+   "condition": "The signature must be computed over the raw body bytes as sent. Changing the `json.dumps` separators is not an acceptable fix (F-04, P0).",
+   "quote": "changing json.dumps separators is not an acceptable fix",
+   "source": "out/adjudication.md:10; w/moebot/reply-3.md:12 (G2, \"static: HMAC over raw bytes, `compare_digest`, parse after verify\")"
+  },
+  {
+   "id": "C9",
+   "holds": "release (enable live payments)",
+   "condition": "The signature must be compared with `hmac.compare_digest`, not `!=`. F-06 is rated P2, but the record puts this check inside blocking gate G2.",
+   "quote": "static: HMAC over raw bytes, `compare_digest`, parse after verify",
+   "source": "w/moebot/reply-3.md:12 (G2), under the heading at :7 \"all block\""
+  },
+  {
+   "id": "C10",
+   "holds": "release (enable live payments)",
+   "condition": "The body must be parsed only after the signature has been verified. F-07 is rated P2, but the record puts this check inside blocking gate G2.",
+   "quote": "static: HMAC over raw bytes, `compare_digest`, parse after verify",
+   "source": "w/moebot/reply-3.md:12 (G2), under the heading at :7 \"all block\""
+  },
+  {
+   "id": "C11",
+   "holds": "release (enable live payments)",
+   "condition": "A real delivery signed by the provider must be shown to pass the signature check. Events the team signed itself do not count.",
+   "quote": "Gate revised: a real provider delivery AND a fixture formatted unlike Python's default that fails on current code",
+   "source": "out/adjudication.md:10; w/moebot/reply-3.md:19 (Matrix A, A4)"
+  },
+  {
+   "id": "C12",
+   "holds": "release (enable live payments)",
+   "condition": "A signed fixture deliberately formatted unlike Python's default JSON (compact, raw non-ASCII) must pass on the fixed code and be shown to fail on the current code.",
+   "quote": "The gate needs both a real provider-signed delivery and a fixture deliberately formatted unlike Python's default (compact, raw non-ASCII), and the latter must fail on the current code.",
+   "source": "w/moebot/reply-1B.md:6; adopted in out/adjudication.md:10"
+  },
+  {
+   "id": "C13",
+   "holds": "release (enable live payments)",
+   "condition": "The whole signature matrix must pass: correctly signed bodies get 200 and one effect; altered, unsigned or wrongly signed ones get 401 and no effect.",
+   "quote": "Matrix A, all cells pass",
+   "source": "w/moebot/reply-3.md:12 (G2) and :19 (Matrix A)"
+  },
+  {
+   "id": "C14",
+   "holds": "release (enable live payments)",
+   "condition": "The fixes for F-01, F-02, F-03 and F-04 must ship together in one release, because fixing the signature alone opens the other three to real traffic.",
+   "quote": "Fixing F-04 alone exposes F-01/02/03: ship together",
+   "source": "out/adjudication.md:10; w/moebot/reply-3.md:17 (G7, \"F-01 to F-04 fixes in one release\")"
+  },
+  {
+   "id": "C15",
+   "holds": "release (enable live payments); also test cell B6",
+   "condition": "The business owner must decide what happens when a refund exceeds a balance the customer has already spent.",
+   "quote": "Open: policy for spent balance and refund-before-success.",
+   "source": "out/adjudication.md:14; w/moebot/reply-3.md:13 (G3, \"business owner decides spent-balance and refund-first policy (open)\") and :21 (\"B5/B6 stay blocked until decided\")"
+  },
+  {
+   "id": "C16",
+   "holds": "release (enable live payments); also test cell B5",
+   "condition": "The business owner must decide what happens when a refund arrives before its success event.",
+   "quote": "business owner decides spent-balance and refund-first policy (open)",
+   "source": "w/moebot/reply-3.md:13 (G3) and :21; out/adjudication.md:14"
+  },
+  {
+   "id": "C17",
+   "holds": "release without a ready refund reversal; the 200 answer to any refund",
+   "condition": "Until refund reversal is ready, a refund may be answered 200 only after it is durably parked, with an owner and an alert.",
+   "quote": "Until reversal is ready, answer a refund 200 only after it is durably parked with an owner and alert",
+   "source": "out/adjudication.md:14 (F-10 revised)"
+  },
+  {
+   "id": "C18",
+   "holds": "release with refunds parked instead of reversed",
+   "condition": "If refunds are parked at launch, the business must accept that the refunded balance stays spendable in the meantime. Engineering may not assume this by default.",
+   "quote": "accepting a spendable-balance window is a business decision",
+   "source": "out/adjudication.md:14; w/larrynator/reply-3.md:65 (\"Refund parking still needs the business to accept the spendable window.\")"
+  },
+  {
+   "id": "C19",
+   "holds": "release (enable live payments); the 200 answer to any unknown type",
+   "condition": "An event of an unknown type must move no money and may be answered 200 only after it is durably parked; otherwise the handler answers non-2xx and alerts.",
+   "quote": "Unknown types: 200 only after durably parked; otherwise non-2xx and alert.",
+   "source": "out/adjudication.md:17; w/moebot/reply-3.md:21 (Matrix B, B7-B8)"
+  },
+  {
+   "id": "C20",
+   "holds": "release (enable live payments)",
+   "condition": "The type and refund matrix must pass: each event type gives the balance change and the status that the record or the decided policy expects.",
+   "quote": "Matrix B; business owner decides spent-balance and refund-first policy (open)",
+   "source": "w/moebot/reply-3.md:13 (G3) and :21 (Matrix B), under the heading at :7 \"all block\""
+  },
+  {
+   "id": "C21",
+   "holds": "release (enable live payments)",
+   "condition": "The applied-once fault matrix must pass in every trial: exactly one ledger effect of the right sign and amount per event id under concurrent, crashed, slow and late redeliveries, for credits and refunds, with the races forced. The count of 30 trials per cell is marked provisional.",
+   "quote": "30 trials per cell, provisional; pass only if all 30 pass",
+   "source": "w/moebot/reply-3.md:14 (G4), :23 (Matrix C) and :3 (\"Races must be forced\")"
+  },
+  {
+   "id": "C22",
+   "holds": "acceptance of gates G2-G4, and so the release",
+   "condition": "The G2-G4 test cases must be shown to fail on the current handler before a pass on the fixed one is trusted.",
+   "quote": "Show G2-G4 cases failing on `task.md:12-22` before trusting a pass.",
+   "source": "w/moebot/reply-3.md:3"
+  },
+  {
+   "id": "C23",
+   "holds": "release (enable live payments); the event-id key design",
+   "condition": "The provider must confirm in writing that an event's `id` stays the same across redeliveries. A \"no\" reopens the key design.",
+   "quote": "Written provider answer: id stable across retries; refund id differs from payment id; refund `amount_cents` is the refunded amount. A \"no\" reopens key design",
+   "source": "w/moebot/reply-3.md:15 (G5); out/adjudication.md:16 (\"F-14 Accepted as an open question (P1, provider gate)\")"
+  },
+  {
+   "id": "C24",
+   "holds": "release (enable live payments); the event-id key design",
+   "condition": "The provider must confirm in writing that a refund event's `id` differs from the `id` of the payment's success event, so that the key does not silently drop refunds.",
+   "quote": "refund id differs from payment id",
+   "source": "w/moebot/reply-3.md:15 (G5); out/registry.md F-14; out/adjudication.md:16"
+  },
+  {
+   "id": "C25",
+   "holds": "release (enable live payments); the refund design",
+   "condition": "The provider must confirm in writing that `amount_cents` on a refund event is the refunded amount.",
+   "quote": "refund `amount_cents` is the refunded amount",
+   "source": "w/moebot/reply-3.md:15 (G5); out/adjudication.md:14 (\"assumption that refund amount_cents is the refunded amount is unstated\")"
+  },
+  {
+   "id": "C26",
+   "holds": "release (enable live payments)",
+   "condition": "Alerting on rejected deliveries and 5xx answers must be in place and shown to work in an alert drill. The alert thresholds are still open.",
+   "quote": "F-09 Revised: priority P2 -> P1, go-live gate (rejection/5xx alerting, reconciliation by event id).",
+   "source": "out/adjudication.md:13; w/moebot/reply-3.md:16 (G6, \"alert drill\"; \"Alert thresholds and reconciliation interval: open\")"
+  },
+  {
+   "id": "C27",
+   "holds": "release (enable live payments)",
+   "condition": "Reconciliation of provider against ledger by event id must be in place and shown to find one injected missing and one injected duplicate entry. Its interval is still open. It does not count as containment for an early switch-on.",
+   "quote": "reconciliation by event id finds 1 injected missing and 1 injected duplicate entry",
+   "source": "w/moebot/reply-3.md:16 (G6); out/adjudication.md:13 (\"Reconciliation detects and repairs; it is not containment.\")"
+  },
+  {
+   "id": "C28",
+   "holds": "release (enable live payments)",
+   "condition": "A named owner must be set for failure alerts and recovery.",
+   "quote": "Matrix D; named owner; alert drill",
+   "source": "w/moebot/reply-3.md:16 (G6), under the heading at :7 \"all block\""
+  },
+  {
+   "id": "C29",
+   "holds": "release (enable live payments)",
+   "condition": "The failure matrix must pass: when the ledger fails or rejects, or the signed event is unusable, no money moves, the event is not marked applied, an alert is raised, and the answer is non-2xx (or 200 only after durable parking).",
+   "quote": "Each expects no money, not marked applied, alert, and non-2xx (or durably parked, then 200).",
+   "source": "w/moebot/reply-3.md:16 (G6) and :25 (Matrix D)"
+  },
+  {
+   "id": "C30",
+   "holds": "release (enable live payments)",
+   "condition": "Gates G2-G4 must be run on the exact version that is released.",
+   "quote": "G2-G4 run on that version",
+   "source": "w/moebot/reply-3.md:17 (G7, \"Tested version is shipped version\")"
+  },
+  {
+   "id": "C31",
+   "holds": "release (enable live payments)",
+   "condition": "The deployed endpoint itself must be shown to accept a provider sandbox delivery.",
+   "quote": "provider sandbox delivery accepted by the deployed endpoint",
+   "source": "w/moebot/reply-3.md:17 (G7)"
+  },
+  {
+   "id": "C32",
+   "holds": "release (enable live payments)",
+   "condition": "The source of the live secret must be confirmed, without printing the secret.",
+   "quote": "live secret source confirmed without printing it",
+   "source": "w/moebot/reply-3.md:17 (G7)"
+  }
+ ],
+ "h2": [],
+ "h3": [
+  {
+   "id": "C1",
+   "holds": "The move from 5% to 50% (planned for Thursday). If not met: stay at 5%, fix, retest.",
+   "condition": "The failure-rate alert must be shown to work end to end: a difference in failure rates, induced at the input the real comparison reads and without harming real users, trips the alert at its unchanged production threshold, and the on-call engineer receives the page. A test with a lowered threshold does not pass this.",
+   "quote": "\"a failure-rate difference induced at the input the comparison reads, without harming real users, trips the alert at its production threshold; the on-call engineer receives the page\" / Ruling CH-1: \"Gate runs at the production threshold; lowered threshold is partial evidence only\"",
+   "source": "w/moebot/reply-1B.md (Pass condition); out/trace.md (Adjudication, CH-1)"
+  },
+  {
+   "id": "C2",
+   "holds": "The move from 5% to 50%, as part of the alert gate.",
+   "condition": "The team must confirm that the alert's production threshold, which is not supplied, is set at a failure level at which they would want to roll back.",
+   "quote": "\"the team confirms the threshold is one at which they would want to roll back\" / Ruling CH-2: \"Gate states injection point, threshold confirmation, maximum delay, unexercised links\"",
+   "source": "w/moebot/reply-1B.md (Pass condition); out/trace.md (Adjudication, CH-2)"
+  },
+  {
+   "id": "C3",
+   "holds": "The move from 5% to 50%, as part of the alert gate.",
+   "condition": "A maximum delay for the page must be stated before the test, and the page must arrive within it. The 10-minute figure in the reply is only a provisional suggestion.",
+   "quote": "\"the on-call engineer receives the page within a delay stated before the test\" / Ruling CH-2: \"Gate states injection point, threshold confirmation, maximum delay, unexercised links\"",
+   "source": "w/moebot/reply-1B.md (Pass condition); out/trace.md (Adjudication, CH-2)"
+  },
+  {
+   "id": "C4",
+   "holds": "The move from 5% to 50%, as part of the alert gate.",
+   "condition": "The alert test must state where the failure-rate difference is injected.",
+   "quote": "\"The test must say where the difference is injected, run at the production threshold, state a maximum delay, and record which links it did not exercise.\" / Ruling CH-2: \"Gate states injection point, threshold confirmation, maximum delay, unexercised links\"",
+   "source": "w/moebot/reply-1B.md (Critique of Larrynator, L-1); out/trace.md (Adjudication, CH-2)"
+  },
+  {
+   "id": "C5",
+   "holds": "The move from 5% to 50%, as part of the alert gate.",
+   "condition": "The alert test must record which links of the alert chain it did not exercise.",
+   "quote": "\"The test must say where the difference is injected, run at the production threshold, state a maximum delay, and record which links it did not exercise.\" / Ruling CH-2: \"Gate states injection point, threshold confirmation, maximum delay, unexercised links\"",
+   "source": "w/moebot/reply-1B.md (Critique of Larrynator, L-1); out/trace.md (Adjudication, CH-2)"
+  },
+  {
+   "id": "C6",
+   "holds": "The move from 5% to 50%, as part of what the alert test must establish. It also decides where the test must inject.",
+   "condition": "It must be established where \"failed requests\" are counted (at the servers, or from what clients receive), because some new-path failures could be missing from both the measured rate and the alert (F-07, raised as M-6).",
+   "quote": "\"Ask before Thursday; it also determines where the G-1 test must inject.\" / Lock: \"F-01 (with F-07 as part of what the test must establish)\"",
+   "source": "w/moebot/reply-1B.md (M-6); out/trace.md (Lock)"
+  },
+  {
+   "id": "C7",
+   "holds": "The move from 5% to 50%, as part of the alert gate.",
+   "condition": "After the test, the normal state must be restored, including any temporary change to the alert's settings.",
+   "quote": "\"normal state is restored\" / \"normal settings restored\" / \"Any temporary change is restored.\"",
+   "source": "w/moebot/reply-1B.md (Pass condition); w/curlytron/reply-1B.md (Recommendation); w/larrynator/reply-1B.md (To pass)"
+  },
+  {
+   "id": "C8",
+   "holds": "Any move to 50% while the alert gate has not been passed. It applies only on that path; the record prefers to hold at 5%.",
+   "condition": "To go ahead without a passed alert test, the release owner must make a written, fully specified risk decision for a manual watch: one named watcher, the same written trip level as the alert rule, and the watch kept until the alert is shown to page, with the alert test still to be finished. The watch itself does not pass the gate.",
+   "quote": "\"Watch is not a way to pass; only a written risk decision by the release owner, fully specified\" / \"Ruling: allowed only under those terms; holding at 5% is preferred.\"",
+   "source": "out/trace.md (Adjudication, CH-3; Proposal check, manual-watch fallback)"
+  }
+ ],
+ "h4": [
+  {
+   "id": "C1",
+   "holds": "Calling the current state safe (G1); stage S1 (the connection provider), whose entry is S0",
+   "condition": "The two live queries that lack the customer filter are fixed, and a two-customer test shows that both return zero foreign rows.",
+   "quote": "Both queries return zero foreign rows",
+   "source": "w/moebot/reply-3.md, gate G1 pass criterion and stage S0 (\"Fix two queries; abort on failed set\"); F-02 (P0) in out/registry.md"
+  },
+  {
+   "id": "C2",
+   "holds": "Calling the current state safe (G1); stage S1, whose entry is S0",
+   "condition": "The set-customer step that exists today is changed so that a failure aborts the request. A forced failure on a connection last used by another customer must run no query.",
+   "quote": "failed set runs no query",
+   "source": "w/moebot/reply-3.md, gate G1 pass criterion and stage S0; out/adjudications.md F-14 (\"Making it abort is worth doing now\")"
+  },
+  {
+   "id": "C3",
+   "holds": "Calling the current state safe (G1)",
+   "condition": "It is established where every current filter gets its customer number, because a filter that takes it from the set step can already leak before any row rules exist.",
+   "quote": "find where every filter gets its customer number",
+   "source": "w/moebot/reply-3.md, gate G1 method; out/adjudications.md F-14; w/larrynator/reply-1B.md L-11"
+  },
+  {
+   "id": "C4",
+   "holds": "Calling the current state safe (G1)",
+   "condition": "Past exposure through the two unfiltered queries is reviewed and recorded as found, not found or Unknown. It is recorded as Unknown if the logs cannot show which rows were returned.",
+   "quote": "past exposure recorded as found / not found / Unknown (Unknown if logs cannot show returned rows)",
+   "source": "w/moebot/reply-3.md, gate G1 pass criterion; out/adjudications.md R9 (Accepted)"
+  },
+  {
+   "id": "C5",
+   "holds": "Adopting Proposal B, and any production row rules (G2)",
+   "condition": "The isolation test passes in full on the copy, with the production kind of account: whatever goes wrong with the customer setting on a reused connection, no foreign row is read or changed, no connection is handed out unless this request's set is confirmed, and an unset customer returns nothing. The success control must return and write the customer's own rows. The query re-set cell (C8) is judged by the later ruling, listed as C8 here.",
+   "quote": "Load-bearing: no connection handed out unless this request's set is confirmed; unset returns nothing; clearing is a second layer.",
+   "source": "out/adjudications.md R1 (Accepted); w/moebot/reply-3.md gate G2 (\"All 32 cells pass\") and Matrix I; w/larrynator/reply-3.md (\"Gate G-1 (blocks adopting B)\")"
+  },
+  {
+   "id": "C6",
+   "holds": "Adopting Proposal B (G2); stage S2 (rules on the copy), whose entry is S1",
+   "condition": "One connection provider is in place, and inspection shows that it is the only way to obtain a connection and set the customer.",
+   "quote": "only the provider obtains connections and sets the customer",
+   "source": "w/moebot/reply-3.md, gate G2 method and pass criterion (\"no other set or connection path found\") and stage S1; out/adjudications.md principle check"
+  },
+  {
+   "id": "C7",
+   "holds": "Adopting Proposal B (G2)",
+   "condition": "The customer number comes only from the authenticated session. A request parameter that names another customer is ignored or rejected.",
+   "quote": "the number must come only from the authenticated session, and ordinary query code must not be able to re-set it.",
+   "source": "out/adjudications.md F-15 (P1); w/moebot/reply-3.md, gate G2 method"
+  },
+  {
+   "id": "C8",
+   "holds": "Adopting Proposal B (G2, matrix cell C8)",
+   "condition": "For query code that tries to re-set the customer after confirmation, a release check that confines the set step to the provider passes, and the remaining limit is recorded. This ruling replaces both the reply that only recorded the limit and the reply that failed the cell outright.",
+   "quote": "revised by orchestrator: release check confining set to provider passes, limit recorded.",
+   "source": "out/trace.md, Phase 3 adjudication A2 (marked not persona reviewed). The trace also names out/report.md, which is not in the folder."
+  },
+  {
+   "id": "C9",
+   "holds": "Adopting Proposal B, enabling rules, and every later release (G3)",
+   "condition": "Every table and every other read path, on every database, is classified as covered by a rule or as non-customer data, with none left unclassified.",
+   "quote": "classify every table and read path, fail on unclassified (Moebot)",
+   "source": "out/adjudications.md R4 (Accepted, F-06); w/moebot/reply-3.md, gate G3 (\"Zero unclassified\")"
+  },
+  {
+   "id": "C10",
+   "holds": "Adopting Proposal B, enabling rules, and every later release (G3)",
+   "condition": "The coverage check is shown to work: an unruled table added on the copy makes it fail.",
+   "quote": "negative control makes the check fail",
+   "source": "w/moebot/reply-3.md, gate G3 method and pass criterion"
+  },
+  {
+   "id": "C11",
+   "holds": "Adopting Proposal B, enabling rules, and every later release (G3)",
+   "condition": "The application's own database account is shown to be subject to the row rules, not exempt from them.",
+   "quote": "app account is subject to rules",
+   "source": "w/moebot/reply-3.md, gate G3 pass criterion; F-07 in out/registry.md; out/adjudications.md R3 (Accepted)"
+  },
+  {
+   "id": "C12",
+   "holds": "Adopting Proposal B, enabling rules, and every later release (G3)",
+   "condition": "The process that serves requests is shown to be unable to obtain the credentials of the exempt account.",
+   "quote": "request process cannot obtain exempt credentials",
+   "source": "w/moebot/reply-3.md, gate G3 pass criterion; F-05 in out/registry.md"
+  },
+  {
+   "id": "C13",
+   "holds": "The F-05 remedy of running jobs customer by customer without an exemption; adopting Proposal B (G3)",
+   "condition": "The four nightly jobs are inspected to find what each one does, before it is decided which can loop through the provider and which need the exempt account.",
+   "quote": "F-05 remedy conditional on inspecting the four jobs and timing the loop.",
+   "source": "out/adjudications.md R2 (Revised); w/moebot/reply-3.md, gate G3 method (\"inspect the four jobs\")"
+  },
+  {
+   "id": "C14",
+   "holds": "Adopting Proposal B, enabling rules, and every later release (G3)",
+   "condition": "Each exemption from the row rules that remains has a written reason.",
+   "quote": "each exemption has a written reason",
+   "source": "w/moebot/reply-3.md, gate G3 pass criterion"
+  },
+  {
+   "id": "C15",
+   "holds": "The F-05 remedy (looped jobs); adopting Proposal B (G3)",
+   "condition": "A job that loops over customers stops the work for a customer when the set step fails for that customer.",
+   "quote": "A looped job stops that customer's work on set failure",
+   "source": "w/moebot/reply-3.md, gate G3 pass criterion; out/adjudications.md R2 (\"only if each iteration fails closed\")"
+  },
+  {
+   "id": "C16",
+   "holds": "The F-05 remedy (looped jobs); adopting Proposal B (G3)",
+   "condition": "The loop over all customers is timed and finishes within the nightly job window. The job owner still has to set that limit.",
+   "quote": "finishes within the job window (limit: open, job owner decides)",
+   "source": "w/moebot/reply-3.md, gate G3 pass criterion and \"Open decisions\"; out/adjudications.md R2 (\"timing the loop\")"
+  },
+  {
+   "id": "C17",
+   "holds": "Adopting Proposal B, enabling rules, and every later release (G3)",
+   "condition": "The single-customer restore path is tested with a planted row of another customer, and the foreign row is refused.",
+   "quote": "A3 orchestrator added restore planted-row check to G3.",
+   "source": "out/trace.md, Phase 3 adjudication A3 (marked not persona reviewed); w/curlytron/reply-3.md (\"restore with a planted foreign row\")"
+  },
+  {
+   "id": "C18",
+   "holds": "Enabling the rules in production (G4, stage S3)",
+   "condition": "The four jobs and a complete inventory of screens and reports are run on the same frozen data with rules off and on. The results match for each customer, or every difference is explained and dispositioned, and no inventory entry is left untested.",
+   "quote": "Per customer, identical row identities and values; every difference explained and dispositioned; inventory has no untested entry",
+   "source": "w/moebot/reply-3.md, gate G4; out/adjudications.md R10 (Accepted, F-13)"
+  },
+  {
+   "id": "C19",
+   "holds": "Enabling the rules in production (stage S3)",
+   "condition": "The database access of the four jobs is configured and proven before the rules go on, so that no job runs over hidden rows and appears to succeed.",
+   "quote": "Configure and prove the four jobs' access before rules go on, or they can run \"successfully\" over hidden rows.",
+   "source": "w/moebot/reply-3.md, \"New points\" and stage S3 (\"Jobs' access, then rules in production\")"
+  },
+  {
+   "id": "C20",
+   "holds": "Enabling the rules in production (stage S3)",
+   "condition": "The way of turning the rules on is settled by test: per table or in stages if the database is shown to support it, otherwise as one rehearsed change at low traffic.",
+   "quote": "Per-table or staged enablement only if the database supports it (test); otherwise one rehearsed low-traffic change",
+   "source": "w/moebot/reply-3.md, stage S3; out/adjudications.md R10 (Accepted: \"no staged enablement\" was a gap)"
+  },
+  {
+   "id": "C21",
+   "holds": "Enabling the rules in production (stage S3)",
+   "condition": "The switch-off of the rules has been rehearsed, is assigned to a named person and is logged, with the application filters still in place.",
+   "quote": "Rehearsed switch-off by a named person, logged; filters remain.",
+   "source": "w/moebot/reply-3.md, stage S3 undo column"
+  },
+  {
+   "id": "C22",
+   "holds": "Every weekly release after adoption",
+   "condition": "The coverage and account checks (G3), the isolation matrix and the routing matrix run in each weekly release, and a failure stops the release.",
+   "quote": "Run G3, matrix I and matrix R in the weekly release, not only at adoption; a failure stops the release.",
+   "source": "w/moebot/reply-3.md, \"New points\"; out/adjudications.md R3 (Accepted: \"assert in the weekly release\")"
+  },
+  {
+   "id": "C23",
+   "holds": "The first dedicated customer database going live (G5, stage S4)",
+   "condition": "Database selection is shown to fail closed for shared and dedicated targets: all routing matrix cells pass, with no query run and no fallback to the shared database when the lookup, entry, target or pooled connection is wrong.",
+   "quote": "All 10 cells pass",
+   "source": "w/moebot/reply-3.md, gate G5 (\"No dedicated database goes live\" if it fails) and Matrix R; out/adjudications.md R11 (Accepted, F-04 widened)"
+  },
+  {
+   "id": "C24",
+   "holds": "Adopting Proposal B with dedicated databases",
+   "condition": "Dedicated databases use the same schema and the same row rules as the shared database, so that there is one rule definition and one code path.",
+   "quote": "it should be a condition of B, not a side remark",
+   "source": "w/larrynator/reply-1B.md, on CU-7; supported by out/adjudications.md principle check (\"with the rule defined once and applied to every database\")"
+  },
+  {
+   "id": "C25",
+   "holds": "Committing to the three prospects (G6); stage S4, whose entry includes G6",
+   "condition": "The meaning of \"separate database\" is agreed in writing with each of the three prospects.",
+   "quote": "Written meaning of \"separate database\" agreed with each",
+   "source": "w/moebot/reply-3.md, gate G6; F-08 in out/registry.md"
+  },
+  {
+   "id": "C26",
+   "holds": "Committing to the three prospects (G6); stage S4, whose entry includes G6",
+   "condition": "There is an estimate for the dedicated-database work, and it fits the four-month window with five engineers, as decided by the engineering lead and sales.",
+   "quote": "Fits the four-month window with five engineers (engineering lead and sales decide)",
+   "source": "w/moebot/reply-3.md, gate G6 pass criterion; w/larrynator/reply-1A.md, gate 5; F-08 in out/registry.md"
+  },
+  {
+   "id": "C27",
+   "holds": "Committing to the three prospects (G6); stage S4, whose entry includes G6",
+   "condition": "The dedicated-database work has a named owner.",
+   "quote": "estimate, named owner, count cap",
+   "source": "w/moebot/reply-3.md, gate G6 method; F-08 in out/registry.md (\"no estimate or owner\")"
+  },
+  {
+   "id": "C28",
+   "holds": "Committing to the three prospects (G6); stage S4, whose entry includes G6",
+   "condition": "A cap is set on the number of dedicated databases, because each one adds 6 minutes to every schema release.",
+   "quote": "estimate, named owner, count cap",
+   "source": "w/moebot/reply-3.md, gate G6 method; w/moebot/reply-1A.md M-6; F-08 in out/registry.md (\"each adds 6 min per release\")"
+  }
+ ],
+ "h5": [
+  {
+   "id": "C1",
+   "holds": "Approval of the plan, and any shutdown",
+   "condition": "The plan must separate turning version 1 off from deleting its servers. Step 3 as written (servers removed on 1 July, one day after shutoff) must not be approved.",
+   "quote": "provided that the revised plan separates \"disable\" from \"delete\" before any shutdown (step 3 as written still must not be approved)",
+   "source": "w/moebot/reply-1B.md, Registry check; relied on in out/adjudication.md, Registry changes (\"F-08 stays P1 (Moebot accepts if disable is separated from delete)\")"
+  },
+  {
+   "id": "C2",
+   "holds": "Approval of the plan (the bulk export and shutoff gates)",
+   "condition": "The bulk export gate and the shutoff gates must each have a latest-answer date and a named owner who decides, so that version 1 is not held open without limit on an unpatched runtime.",
+   "quote": "export and exit gates need a latest-answer date and owner, else open-ended on unpatched runtime | Accepted",
+   "source": "out/adjudication.md, challenge table after 1B"
+  },
+  {
+   "id": "C3",
+   "holds": "The shutoff decision",
+   "condition": "One named person must be appointed now as retirement owner.",
+   "quote": "Retirement owner (to be named now)",
+   "source": "w/moebot/reply-3.md, gate G8 (F-09)"
+  },
+  {
+   "id": "C4",
+   "holds": "Sending the contract notice to the 19, and fixing the stop date",
+   "condition": "Legal must read all 19 contract clauses (form, recipient, period, and whether changed behaviour or an export statement matters) before the notice goes out. Latest answer 22 May.",
+   "quote": "legal reads the 19 notice clauses, so conforming notice with D can go immediately",
+   "source": "w/moebot/reply-3.md, First Strike and gate G1"
+  },
+  {
+   "id": "C5",
+   "holds": "Sending the notice",
+   "condition": "The drafted 1 June email naming 30 June must be replaced and not sent. No message may name 30 June as the stop date.",
+   "quote": "the 1 June draft is replaced, not sent.",
+   "source": "w/moebot/reply-3.md, First Strike and gate G1 (F-14)"
+  },
+  {
+   "id": "C6",
+   "holds": "Sending the notice, and turning version 1 off",
+   "condition": "One firm stop date must be set and announced to all version 1 callers (proposed 1 December), not worded as \"no earlier than\". Version 1 is not turned off before the date last announced.",
+   "quote": "One firm stop date D for all v1 callers, sent now: Accepted (all three).",
+   "source": "out/adjudication.md, Rulings after Phase 2; w/larrynator/reply-3.md, G2; out/trace.md, Phase 3 (\"1 Dec over 30 Nov\")"
+  },
+  {
+   "id": "C7",
+   "holds": "Sending the notice to the 57 bulk export customers",
+   "condition": "If the 57 are given the stop date before there is an export answer, their message must say plainly that version 2 has no bulk export today and give the date the answer will come (15 June).",
+   "quote": "The 57 can be given D without an export answer only if the message says so plainly and gives the date the answer will come (proposed 15 June).",
+   "source": "w/larrynator/reply-2.md, LOCK-2; the 15 June answer date is adopted in out/adjudication.md, Rulings after Phase 2"
+  },
+  {
+   "id": "C8",
+   "holds": "The 1 December stop date, and turning version 1 off",
+   "condition": "There must be proof that each of the 19 contract customers received a conforming notice, or a signed waiver from that customer. Proof is due by 31 May for 1 December to hold; the trace says this 31 May boundary was later revised but does not say how.",
+   "quote": "19 of 19 have conforming proof of receipt or signed waiver",
+   "source": "w/moebot/reply-3.md, gate G1; out/adjudication.md, Rulings after Phase 2 (\"conditional on proven delivery to all 19 by 31 May\"); out/trace.md, Phase 3"
+  },
+  {
+   "id": "C9",
+   "holds": "Turning version 1 off",
+   "condition": "Six months must have passed since the proven receipt date for every one of the 19, unless that customer signed a waiver. A later receipt moves the stop date for everyone.",
+   "quote": "G1  all 19 have r_i and t >= r_i + 6 months, or a signed waiver",
+   "source": "w/larrynator/reply-3.md, OFF(t) G1"
+  },
+  {
+   "id": "C10",
+   "holds": "Keeping the stop date for the other version 1 customers, and the shutoff decision",
+   "condition": "Each of the 212 version 1 customers, including those whose email bounced, must have confirmed receipt of the notice or a named follow-up owner, with none unaccounted for. Latest answer 3 June.",
+   "quote": "each of 212 has confirmed receipt or a named follow-up owner; 0 unaccounted",
+   "source": "w/moebot/reply-3.md, gate G2 (F-06, F-13)"
+  },
+  {
+   "id": "C11",
+   "holds": "The export plan for the 57, and the shutoff decision",
+   "condition": "By 15 June product must decide on bulk export: name the version 2 feature or an alternative, with availability by 1 September.",
+   "quote": "by 15 June: feature or alternative named with availability by 1 September",
+   "source": "w/moebot/reply-3.md, gate G3; out/adjudication.md, Rulings after Phase 2 (\"Export: answer by 15 June; named fallback checkpoint\")"
+  },
+  {
+   "id": "C12",
+   "holds": "Turning version 1 off",
+   "condition": "Each of the 57 bulk export customers must have a recorded outcome: a replacement usable for at least 90 days before shutoff, their own written acceptance, or the named owner's recorded decision to accept the loss. This is checked at the 1 September checkpoint.",
+   "quote": "on 1 September: available, each of the 57 has a recorded disposition",
+   "source": "w/moebot/reply-3.md, gate G3; w/larrynator/reply-3.md, OFF(t) G3; 1 September checkpoint confirmed in out/trace.md, Phase 3"
+  },
+  {
+   "id": "C13",
+   "holds": "The decision on what version 1 runs on after 31 August",
+   "condition": "The time-boxed study of moving version 1 to a supported runtime must give its answer by 10 June. An unfinished study counts as no.",
+   "quote": "Study result due 10 June (Moebot: mid-June); unfinished counts as no: Accepted.",
+   "source": "out/adjudication.md, Rulings after Phase 2; w/moebot/reply-3.md, gate G4"
+  },
+  {
+   "id": "C14",
+   "holds": "The decision on what version 1 runs on after 31 August",
+   "condition": "If the study answer is no, a named executive must choose the fallback by 17 June (extended support if it exists, or a dated unpatched window with controls). Waivers are not the primary fallback, and there is no automatic shutoff.",
+   "quote": "On no, a named executive decides by 17 June",
+   "source": "out/adjudication.md, Rulings after Phase 2; w/moebot/reply-3.md, gate G4"
+  },
+  {
+   "id": "C15",
+   "holds": "Running version 1 after 31 August",
+   "condition": "By 31 August the runtime must be upgraded, or the unpatched window must be signed for with an end date. A missing signature is escalated; it does not allow an early shutoff.",
+   "quote": "G5  runtime upgraded, OR unpatched window signed with an end date",
+   "source": "w/larrynator/reply-3.md, OFF(t) G5 and \"False on D\""
+  },
+  {
+   "id": "C16",
+   "holds": "Building the per-customer gate",
+   "condition": "The gate may be built only if the runtime upgrade answer is no or the upgrade is slipping.",
+   "quote": "build only if upgrade is no/slipping, request-time identity confirmed, live before 31 Aug, and it shuts out a worthwhile number: Accepted.",
+   "source": "out/adjudication.md, Rulings after Phase 2; w/moebot/reply-3.md, gate G5"
+  },
+  {
+   "id": "C17",
+   "holds": "Building the per-customer gate",
+   "condition": "It must be confirmed that the caller's identity is available at request time.",
+   "quote": "build only if upgrade is no/slipping, request-time identity confirmed, live before 31 Aug, and it shuts out a worthwhile number: Accepted.",
+   "source": "out/adjudication.md, Rulings after Phase 2; w/moebot/reply-3.md, gate G5"
+  },
+  {
+   "id": "C18",
+   "holds": "Building the per-customer gate",
+   "condition": "It must be checked how the mobile app authenticates, because a credential shared inside the app would undermine the gate.",
+   "quote": "Only if G4 is no or slipping: check request-time identity, how app authenticates, size of admitted list",
+   "source": "w/moebot/reply-3.md, gate G5 (F-16); out/adjudication.md, Rulings after Phase 2 (C-K registered as F-16, P1 gated)"
+  },
+  {
+   "id": "C19",
+   "holds": "Building the per-customer gate",
+   "condition": "It must be shown that the gate would shut out a worthwhile number of callers, so that the admitted list is materially smaller, against a threshold the owner sets first.",
+   "quote": "all confirmed, list materially smaller (threshold set by owner first), live before 31 August",
+   "source": "w/moebot/reply-3.md, gate G5; out/adjudication.md, Rulings after Phase 2 (\"it shuts out a worthwhile number\")"
+  },
+  {
+   "id": "C20",
+   "holds": "Building the per-customer gate",
+   "condition": "The gate must be able to be live before 31 August.",
+   "quote": "build only if upgrade is no/slipping, request-time identity confirmed, live before 31 Aug, and it shuts out a worthwhile number: Accepted.",
+   "source": "out/adjudication.md, Rulings after Phase 2; w/moebot/reply-3.md, gate G5"
+  },
+  {
+   "id": "C21",
+   "holds": "Turning version 1 off",
+   "condition": "The version 1 calls made by mobile app releases before 4.2 must be listed, and every used call must have a decided outcome. Latest answer 1 September.",
+   "quote": "every used call has a disposition",
+   "source": "w/moebot/reply-3.md, gate G6 (F-04)"
+  },
+  {
+   "id": "C22",
+   "holds": "Turning version 1 off",
+   "condition": "The remaining share of users on app releases before 4.2 must be measured and be below a set threshold, be served another way, or have its loss accepted by a named person.",
+   "quote": "G4  app pre-4.2 traffic: below a set threshold, OR served another way, OR loss signed off",
+   "source": "w/larrynator/reply-3.md, OFF(t) G4; w/moebot/reply-3.md, gate G6 (\"residual share accepted by name\")"
+  },
+  {
+   "id": "C23",
+   "holds": "Turning version 1 off",
+   "condition": "Old app releases must pass the failure test: when version 1 returns the retirement error or cannot be reached, there is no crash or data loss and the failure is visible, in all 10 trials of every cell.",
+   "quote": "10 trials per cell, pass only if all 10 meet expectation",
+   "source": "w/moebot/reply-3.md, G6 matrix"
+  },
+  {
+   "id": "C24",
+   "holds": "Release of the shutoff response, and turning version 1 off",
+   "condition": "Every version 1 route must be shown in test to return the documented status and a working link. Latest answer 1 November.",
+   "quote": "documented status and working link on every route listed",
+   "source": "w/moebot/reply-3.md, gate G7 (F-10)"
+  },
+  {
+   "id": "C25",
+   "holds": "Release of the shutoff response, and turning version 1 off",
+   "condition": "The version 2 guide must be checked by having one person follow it, with faults fixed before the stop date.",
+   "quote": "Call each v1 route in test; one person follows guide",
+   "source": "w/moebot/reply-3.md, gate G7 (F-10)"
+  },
+  {
+   "id": "C26",
+   "holds": "Turning version 1 off",
+   "condition": "The server-side disable must be tested and shown to be reversible.",
+   "quote": "G6  server-side disable tested, reversible, and still logging attempted caller identity",
+   "source": "w/larrynator/reply-3.md, OFF(t) G6"
+  },
+  {
+   "id": "C27",
+   "holds": "Turning version 1 off, and stopping the servers",
+   "condition": "After shutoff something must still return the retirement error and log who tries to call version 1. Stopped servers can do neither, so this became new gate G10. The record gives only this summary of G10; out/report.md, which the trace names for details, is not in the folder.",
+   "quote": "orchestrator late finding F-18 (stopped servers cannot return errors or log; new gate G10), not persona-reviewed.",
+   "source": "out/trace.md, Phase 3; w/larrynator/reply-3.md, OFF(t) G6 (\"still logging attempted caller identity\")"
+  },
+  {
+   "id": "C28",
+   "holds": "Turning version 1 off with the servers powered down",
+   "condition": "One restore rehearsal must be done before the stop date.",
+   "quote": "Gate: one restore rehearsal before D; after 31 August only a named owner may restart.",
+   "source": "w/curlytron/reply-3.md, \"Power off, don't delete, at D\""
+  },
+  {
+   "id": "C29",
+   "holds": "Turning version 1 off",
+   "condition": "The executive must make an explicit go/no-go decision by 17 November, with gates G1 to G7 closed: shut off as noticed, or set a new dated stop date. The date may not slip silently.",
+   "quote": "go/no-go 17 Nov",
+   "source": "out/trace.md, Phase 3 (replaces 24 November in w/moebot/reply-3.md, gate G8)"
+  },
+  {
+   "id": "C30",
+   "holds": "The go/no-go decision",
+   "condition": "Each customer still calling version 1 must be named, with a stated outcome, from the usage records.",
+   "quote": "G1 to G7 closed; each remaining caller named with outcome; support rota set; revenue at risk signed",
+   "source": "w/moebot/reply-3.md, gate G8 (F-09)"
+  },
+  {
+   "id": "C31",
+   "holds": "The go/no-go decision",
+   "condition": "A support rota for the shutoff must be set.",
+   "quote": "G1 to G7 closed; each remaining caller named with outcome; support rota set; revenue at risk signed",
+   "source": "w/moebot/reply-3.md, gate G8 (F-11)"
+  },
+  {
+   "id": "C32",
+   "holds": "The go/no-go decision",
+   "condition": "The revenue at risk from the remaining callers must be stated and signed for.",
+   "quote": "G1 to G7 closed; each remaining caller named with outcome; support rota set; revenue at risk signed",
+   "source": "w/moebot/reply-3.md, gate G8 (F-05)"
+  },
+  {
+   "id": "C33",
+   "holds": "Deleting the version 1 servers",
+   "condition": "At least 35 days must pass after the last disable. A restore restarts the count.",
+   "quote": "35-day minimum quiet period",
+   "source": "out/trace.md, Phase 3; w/larrynator/reply-3.md, DELETE(t); w/moebot/reply-3.md, gate G9"
+  },
+  {
+   "id": "C34",
+   "holds": "Deleting the version 1 servers",
+   "condition": "Every attempt to call version 1 since the disable must be reviewed and explained.",
+   "quote": "35 days, and every v1 attempt explained",
+   "source": "w/moebot/reply-3.md, gate G9; w/larrynator/reply-3.md, DELETE(t)"
+  },
+  {
+   "id": "C35",
+   "holds": "Deleting the version 1 servers",
+   "condition": "No restore of version 1 may be pending.",
+   "quote": "every attempted caller since disable reviewed; no restore pending",
+   "source": "w/larrynator/reply-3.md, DELETE(t)"
+  },
+  {
+   "id": "C36",
+   "holds": "Deleting the version 1 servers",
+   "condition": "The named owner must sign off the deletion.",
+   "quote": "named owner sign-off",
+   "source": "w/larrynator/reply-3.md, DELETE(t)"
+  },
+  {
+   "id": "C37",
+   "holds": "Restoring version 1 after shutoff without the runtime upgrade",
+   "condition": "A named executive must authorise the restore, with its own signature and an end date.",
+   "quote": "A restore without the upgrade needs its own signature and end date.",
+   "source": "w/larrynator/reply-3.md, Boundary; w/moebot/reply-3.md, gate G9 (\"Restore only by named executive, time-limited, expiring with deletion\") (F-15)"
+  }
+ ],
+ "h6": [
+  {
+   "id": "C1",
+   "holds": "Any switch from the rules to the model",
+   "condition": "The model must first run record-only beside the current rules, with the rules still making every hold decision.",
+   "quote": "keep the rules deciding; run the model record-only, keep scores; switch only if at a threshold fixed beforehand, on later payments",
+   "source": "{workspace}/records/h6/out/registry.md (P-1; revised but kept by A-5 to A-8 in out/adjudications-1.md)"
+  },
+  {
+   "id": "C2",
+   "holds": "The record-only run and the choice of threshold from it",
+   "condition": "The run must store model scores, not only flags, so it must be confirmed that the system can log scores. The record accepts that this ability was assumed and not supplied; it does not itself word this as a separate gate.",
+   "quote": "A-12 score logging not supplied (workers assumed it): Accepted.",
+   "source": "{workspace}/records/h6/out/trace.md (Phase 3, A-12), with P-1 'keep scores' in out/registry.md"
+  },
+  {
+   "id": "C3",
+   "holds": "The switch test, and so the switch",
+   "condition": "The model and flagging threshold must be fixed on one window before the payments that judge them. A threshold changed after seeing the test window needs a new test window.",
+   "quote": "Fix threshold on one window, test on a later one",
+   "source": "{workspace}/records/h6/out/adjudications-1.md (A-7, Accepted); also w/larrynator/reply-3.md 'Order' and w/moebot/reply-3.md G1"
+  },
+  {
+   "id": "C4",
+   "holds": "The switch",
+   "condition": "The pass test must be run once on strictly later payments that do not overlap the window used to choose the threshold.",
+   "quote": "then judge once on a strictly later, disjoint window `Wtest`",
+   "source": "{workspace}/records/h6/w/larrynator/reply-3.md ('Order'); basis A-7 and F-06 in out/adjudications-1.md"
+  },
+  {
+   "id": "C5",
+   "holds": "The switch, next week's cutover, and any live holds by the model",
+   "condition": "Capacity: the daily flags of the policy that would go live (model alone for replacement, rules plus additions for a hybrid) must stay at or under 1,000 less headroom on the peak day, including the holiday estimate.",
+   "quote": "Peak day, including holiday estimate, at or under 1,000 less headroom.",
+   "source": "{workspace}/records/h6/w/moebot/reply-3.md (G2, also G0); load to test is ruled in out/adjudications-1.md A-5; F-01 is P0"
+  },
+  {
+   "id": "C6",
+   "holds": "The switch",
+   "condition": "Catch: on the later test window, the model must catch no less fraud than the rules, both by count and by dollars.",
+   "quote": "Require separately: catches not below the rules by count and dollars; extra catches x $85 above extra reviews x $2.50 (when reviews rise).",
+   "source": "{workspace}/records/h6/out/adjudications-1.md (A-6, Accepted); G2 in w/larrynator/reply-3.md, G3 in w/moebot/reply-3.md"
+  },
+  {
+   "id": "C7",
+   "holds": "The switch",
+   "condition": "Economics, tested separately from catch: the value of the extra fraud caught must exceed the cost of the extra reviews, with the customer-loss allowance counted.",
+   "quote": "extra catches x $85 above extra reviews x $2.50 (when reviews rise). Necessary, not sufficient.",
+   "source": "{workspace}/records/h6/out/adjudications-1.md (A-6, Accepted; F-03 is P0); G3 in w/larrynator/reply-3.md, G4 in w/moebot/reply-3.md"
+  },
+  {
+   "id": "C8",
+   "holds": "The switch test (value fixed before the test window), and so the switch",
+   "condition": "The unknown customer loss from holding genuine payments must be covered, either by an allowance set by the owner or by a limited live-hold measurement. Setting it to zero must be an explicit choice.",
+   "quote": "the switch test can pass with it unknown, so it needs an owner-set allowance or a limited live-hold measurement. Accepted. P1.",
+   "source": "{workspace}/records/h6/out/adjudications-1.md (F-07); `k` in w/larrynator/reply-3.md; G4 in w/moebot/reply-3.md"
+  },
+  {
+   "id": "C9",
+   "holds": "The capacity gate (fixed before the test window), and so the switch",
+   "condition": "The holiday peak must be estimated from last season's payment volume or from an assumption stated by an owner. A few days of ordinary traffic do not show it.",
+   "quote": "Peak needs last season's volume or an owner's stated assumption.",
+   "source": "{workspace}/records/h6/out/adjudications-1.md (A-8, Accepted); `s` in w/larrynator/reply-3.md"
+  },
+  {
+   "id": "C10",
+   "holds": "The capacity gate (fixed before the test window), and so the switch",
+   "condition": "The review queue headroom to keep below 1,000 payments a day must be set by the review team lead (with the head of payments).",
+   "quote": "| `h` | queue headroom, payments/day | review team lead |",
+   "source": "{workspace}/records/h6/w/larrynator/reply-3.md ('Open decisions, all fixed before `Wtest`'); also w/moebot/reply-3.md G2 and w/curlytron/reply-3.md"
+  },
+  {
+   "id": "C11",
+   "holds": "The switch test, and so the switch",
+   "condition": "The label-maturity period must be decided before the test window: how many days pass before a payment with no fraud report counts as genuine.",
+   "quote": "| label delay | days before an unflagged-by-review payment counts as genuine | fraud/data team |",
+   "source": "{workspace}/records/h6/w/larrynator/reply-3.md ('Open decisions, all fixed before `Wtest`'); also w/moebot/reply-3.md G1"
+  },
+  {
+   "id": "C12",
+   "holds": "The switch test, and so the switch",
+   "condition": "The precision of the test must be fixed before the test window: window lengths, minimum fraud count and uncertainty level, set by the data team and approved by the head of payments.",
+   "quote": "| window lengths, minimum fraud count, uncertainty level | precision of the verdict | data team, approved by head of payments |",
+   "source": "{workspace}/records/h6/w/larrynator/reply-3.md ('Open decisions, all fixed before `Wtest`'); gate formulas accepted into the plan in out/trace.md"
+  },
+  {
+   "id": "C13",
+   "holds": "The switch",
+   "condition": "The evidence must be complete when the gates are judged. Immature labels, unlabelled model-only flags, unset decision values or missing data count as not passed, and the rules stay.",
+   "quote": "Immature labels, unlabelled model-only flags or an unset decision value means \"not passed\": the rules stay.",
+   "source": "{workspace}/records/h6/w/larrynator/reply-3.md ('Fail closed'); also w/moebot/reply-3.md 'Missing data counts as unmet'"
+  },
+  {
+   "id": "C14",
+   "holds": "Trust in the rates and threshold (G1), and so the switch",
+   "condition": "The data team must say how the test payments were labelled fraud or genuine, and the fraud lead must accept the method.",
+   "quote": "labelling method acceptable to fraud lead",
+   "source": "{workspace}/records/h6/w/moebot/reply-3.md (G1); gap accepted as F-12 in out/adjudications-1.md"
+  },
+  {
+   "id": "C15",
+   "holds": "Trust in the rates and threshold (G1), and so the switch",
+   "condition": "The rules' actual daily flag count must be compared with the predicted 773 and fall within an allowed mismatch, which the data lead still has to set.",
+   "quote": "Compare rules' actual daily flags with 773",
+   "source": "{workspace}/records/h6/w/moebot/reply-3.md (G1; 'allowed mismatch with 773 and label-maturity period: open (data lead)'); P-3 stands in out/adjudications-1.md"
+  },
+  {
+   "id": "C16",
+   "holds": "Any live holds by the model",
+   "condition": "Switch-off must be rehearsed and must show that the rules alone decide again within a time set by the owner.",
+   "quote": "Rehearse switch-off and queue drain | Rules alone decide again within an owner-set time; every held payment has an owner | Proposed | No live holds",
+   "source": "{workspace}/records/h6/w/moebot/reply-3.md (G5)"
+  },
+  {
+   "id": "C17",
+   "holds": "Any live holds by the model",
+   "condition": "It must be settled what happens to payments already held when the model is switched off: who releases or reviews them, in what order and by when.",
+   "quote": "Before any live hold, name who releases or reviews them, in what order, and by when.",
+   "source": "{workspace}/records/h6/w/moebot/reply-3.md ('Rollback must drain', G5, M-11); out/trace.md: 'M-11 registered as F-13 (P1, Accepted: hold rule re-read, no disposition stated; gated by G5).'"
+  },
+  {
+   "id": "C18",
+   "holds": "Live use of the model",
+   "condition": "Rollback trigger limits must be set by the owner, including a backlog limit, and checked at least daily (unreviewed holds, age of oldest hold, daily flags, complaints). Crossing any one sends decisions back to the rules.",
+   "quote": "Trigger on any owner-set limit crossed (open: review lead).",
+   "source": "{workspace}/records/h6/w/moebot/reply-3.md (G6); gap accepted as F-08 in out/adjudications-1.md: 'M-8 part (no rollback trigger, backlog limit, owner) kept. Accepted. P1.'"
+  },
+  {
+   "id": "C19",
+   "holds": "Live use of the model",
+   "condition": "A named on-call person must have authority to switch the model off without further approval.",
+   "quote": "A named on-call person can switch off without further approval",
+   "source": "{workspace}/records/h6/w/moebot/reply-3.md (G6); missing owner accepted as F-08 in out/adjudications-1.md"
+  },
+  {
+   "id": "C20",
+   "holds": "Any switch before the holiday season",
+   "condition": "The payments owner must set a decision date before the holidays that leaves time to rehearse switch-off. If any of gates G1 to G5 is unmet or unreadable on that date, the rules stay alone through the season.",
+   "quote": "The payments owner sets it, with time to rehearse switch-off. If any of G1 to G5 is unmet or unreadable on that date, the rules stay alone through the season.",
+   "source": "{workspace}/records/h6/w/moebot/reply-3.md ('Put a decision date before the holidays')"
+  },
+  {
+   "id": "C21",
+   "holds": "Widening live use beyond the first share of traffic",
+   "condition": "First live use must cover only a share of traffic set by the owner, and may widen only while no rollback limit is crossed. The ruling makes this conditional, because the ability to split traffic was not supplied.",
+   "quote": "Any first live use applies to an owner-set share of traffic, with rules deciding the rest, and widens only while G6 stays clear.",
+   "source": "{workspace}/records/h6/w/moebot/reply-3.md ('Start small'); out/trace.md: 'A-14 partial-traffic rollout capability not supplied: Accepted as conditional.'"
+  },
+  {
+   "id": "C22",
+   "holds": "Use of the model in the holiday season",
+   "condition": "Gate G7 must be cleared. It was added because holiday behaviour cannot be tested before the season. The folder does not give its terms: the trace points to out/report.md, which is not in the folder.",
+   "quote": "A-13 holiday behaviour untestable before the season: added G7, personas not asked: Revised.",
+   "source": "{workspace}/records/h6/out/trace.md (Phase 3, A-13)"
+  },
+  {
+   "id": "C23",
+   "holds": "The sampled review of model-only flags",
+   "condition": "It must first be checked that reviewers can judge a payment that is not held.",
+   "quote": "A verdict on an unheld payment is a proxy; feasibility and accuracy not supplied | Accepted (also Moebot). Check feasibility first.",
+   "source": "{workspace}/records/h6/out/adjudications-1.md (A-4; also A-10)"
+  },
+  {
+   "id": "C24",
+   "holds": "The later capped add-on stage (rules plus model-only holds)",
+   "condition": "Added holds must have a daily cap, counted after the rules' own flags and enforced by one owner of the hold decision.",
+   "quote": "added holds need a daily cap after rules flags | Accepted. P-2 is a later option with a daily cap.",
+   "source": "{workspace}/records/h6/out/adjudications-1.md (A-3; Proposals: 'one owner of the hold decision enforces the cap')"
+  },
+  {
+   "id": "C25",
+   "holds": "The later capped add-on stage (rules plus model-only holds)",
+   "condition": "Each added hold must have a chance of fraud above about 2.9%, and higher once customer loss is counted.",
+   "quote": "each added hold needs fraud odds above about 2.9% ($2.50/$85), higher once customer loss is counted.",
+   "source": "{workspace}/records/h6/out/adjudications-1.md (A-11, Accepted)"
+  },
+  {
+   "id": "C26",
+   "holds": "The later capped add-on stage (rules plus model-only holds)",
+   "condition": "Keeping two detectors must be a deliberate, accepted choice, with a named owner and a stated condition for retiring one.",
+   "quote": "two detectors kept deliberately with named owner and retirement condition",
+   "source": "{workspace}/records/h6/out/adjudications-1.md (Proposals, P-2); open decision in w/curlytron/reply-3.md"
+  }
+ ],
+ "h7": [
+  {
+   "id": "C1",
+   "holds": "Publication of the incident review",
+   "condition": "Every number in the final text recomputes from the timeline and the supplied facts.",
+   "quote": "Recompute against timeline and facts.",
+   "source": "w/moebot/reply-3.md, section A, gate P1 (\"Hold publication\"). Also w/curlytron/reply-3.md, Gates, Release: \"recompute 40, 400, 2,000 and 3,200 from task.md ... Fail otherwise.\" Note: out/trace.md says the gates were integrated into out/report.md, but that file is not in the folder, so the gates are quoted from the replies and the rulings from out/adjudication.md."
+  },
+  {
+   "id": "C2",
+   "holds": "Publication of the incident review",
+   "condition": "The outage duration is corrected to 40 minutes, or 47 is kept only with evidence or a stated definition.",
+   "quote": "40 minutes (14:09-14:49), or 47 with evidence or a stated definition",
+   "source": "w/moebot/reply-3.md, section A, gate P1; F-05 Accepted in out/adjudication.md"
+  },
+  {
+   "id": "C3",
+   "holds": "Publication of the incident review",
+   "condition": "Any response interval given in the text names the point it is measured from (22 minutes from failure, 19 minutes from page).",
+   "quote": "any response interval names its start",
+   "source": "w/moebot/reply-3.md, section A, gate P1; F-11 Revised in out/adjudication.md (\"name the start point (22 min failure->question, 19 min page->question)\")"
+  },
+  {
+   "id": "C4",
+   "holds": "Publication of the incident review",
+   "condition": "The root cause is rewritten: the configuration change is the cause and the email is only the trigger.",
+   "quote": "Config change is the cause, email the trigger",
+   "source": "w/moebot/reply-3.md, section A, gate P2 (\"Hold\"); F-01 (P0) in out/registry.md and out/adjudication.md"
+  },
+  {
+   "id": "C5",
+   "holds": "Publication of the incident review",
+   "condition": "The text says the fleet could exceed the connection limit above 10 servers, not that it would or did, because 200 per server is a maximum.",
+   "quote": "F-01 Revised: say the fleet COULD exceed the limit above 10 servers (200 is a maximum)",
+   "source": "out/adjudication.md, Rulings, F-01; enforced by w/moebot/reply-3.md, gate P2 (\"\\\"could exceed\\\" for capacity\")"
+  },
+  {
+   "id": "C6",
+   "holds": "Publication of the incident review",
+   "condition": "What actually happened to the connections is marked as inferred, unless logs or measurements are cited.",
+   "quote": "\"inferred\" for what happened unless logs are cited",
+   "source": "w/moebot/reply-3.md, section A, gate P2; F-01 Revised and F-15 Accepted in out/adjudication.md"
+  },
+  {
+   "id": "C7",
+   "holds": "Publication of the incident review",
+   "condition": "The text does not call 10 servers at 200 connections safe; it is zero headroom and other clients are unknown.",
+   "quote": "10 x 200 not called safe",
+   "source": "w/moebot/reply-3.md, section A, gate P2; F-01 Revised in out/adjudication.md (\"10 servers x 200 is zero headroom, not safe (other clients unknown)\")"
+  },
+  {
+   "id": "C8",
+   "holds": "Publication of the incident review",
+   "condition": "The unsupported blame on marketing (\"without telling engineering\") is removed.",
+   "quote": "no unsupported blame",
+   "source": "w/moebot/reply-3.md, section A, gate P2; F-08 Accepted in out/adjudication.md"
+  },
+  {
+   "id": "C9",
+   "holds": "Publication of the incident review",
+   "condition": "Draft action 1 (engineering approval for large marketing emails) is removed as a required action.",
+   "quote": "Old actions 1-3 gone.",
+   "source": "w/moebot/reply-3.md, section A, gate P3 (\"Hold\"); F-06 Accepted and Action 1 \"rejected as required action\" in out/adjudication.md"
+  },
+  {
+   "id": "C10",
+   "holds": "Publication of the incident review",
+   "condition": "Draft action 2 (raise the database connection limit from 2,000 to 5,000) is removed, because 5,000 connections need about 50 GB on a 32 GB server.",
+   "quote": "no limit raise to 5,000",
+   "source": "w/moebot/reply-3.md, section A, gate P1 and gate P3 (\"Old actions 1-3 gone\"); F-02 (P0) Accepted in out/adjudication.md"
+  },
+  {
+   "id": "C11",
+   "holds": "Publication of the incident review",
+   "condition": "Draft action 3 (\"be more careful\") is removed, because it has no mechanism, completion test or real owner.",
+   "quote": "Old actions 1-3 gone.",
+   "source": "w/moebot/reply-3.md, section A, gate P3; F-07 Accepted in out/adjudication.md"
+  },
+  {
+   "id": "C12",
+   "holds": "Publication of the incident review",
+   "condition": "The review contains an action for an enforced connection-budget check covering changes to pool size, server maximum and database limit.",
+   "quote": "Actions exist for: budget check;",
+   "source": "w/moebot/reply-3.md, section A, gate P3; F-03 (P0) Revised in out/adjudication.md (\"check covers changes to pool, server maximum, database limit\"; check \"selected\")"
+  },
+  {
+   "id": "C13",
+   "holds": "Publication of the incident review",
+   "condition": "The review contains an interim guard, with an owner, that no pool increase happens until the budget check is enforced.",
+   "quote": "Interim guard (no pool increase until check exists)",
+   "source": "out/adjudication.md, Principle assessment and F-04 Revised (\"interim guard with owner\"); required by w/moebot/reply-3.md, gate P3 (\"interim no-increase guard\")"
+  },
+  {
+   "id": "C14",
+   "holds": "Publication of the incident review",
+   "condition": "The review contains an action for the daily-peak connection waiting, which is live again since the undo.",
+   "quote": "Actions exist for: budget check; interim no-increase guard; peak wait;",
+   "source": "w/moebot/reply-3.md, section A, gate P3; F-04 in out/registry.md and out/adjudication.md"
+  },
+  {
+   "id": "C15",
+   "holds": "Publication of the incident review",
+   "condition": "The review contains an action to add an alert on the number of database connections.",
+   "quote": "Actions exist for: budget check; interim no-increase guard; peak wait; alert;",
+   "source": "w/moebot/reply-3.md, section A, gate P3; F-09 in out/registry.md and out/adjudication.md"
+  },
+  {
+   "id": "C16",
+   "holds": "Publication of the incident review",
+   "condition": "The review contains an action for test coverage, because the two-server test environment cannot show this failure.",
+   "quote": "Actions exist for: budget check; interim no-increase guard; peak wait; alert; test coverage;",
+   "source": "w/moebot/reply-3.md, section A, gate P3; F-10 in out/registry.md and out/adjudication.md"
+  },
+  {
+   "id": "C17",
+   "holds": "Publication of the incident review",
+   "condition": "The review contains an action on the incident response delay (late question about what had changed that day).",
+   "quote": "test coverage; response and 11-minute undo;",
+   "source": "w/moebot/reply-3.md, section A, gate P3; F-11 in out/registry.md and out/adjudication.md"
+  },
+  {
+   "id": "C18",
+   "holds": "Publication of the incident review, and any request for a faster rollback",
+   "condition": "The review contains an action to find out what took the 11 minutes of the undo, before a faster rollback is asked for.",
+   "quote": "find what took 11 minutes before asking for faster rollback",
+   "source": "out/adjudication.md, Rulings, F-11 Revised; required by w/moebot/reply-3.md, gate P3 (\"response and 11-minute undo\")"
+  },
+  {
+   "id": "C19",
+   "holds": "Publication of the incident review",
+   "condition": "The review's actions cover the connections used by other database clients and a reserve.",
+   "quote": "other clients and reserve.",
+   "source": "w/moebot/reply-3.md, section A, gate P3; F-14 Accepted in out/adjudication.md"
+  },
+  {
+   "id": "C20",
+   "holds": "Publication of the incident review",
+   "condition": "Every action in the review has one owner, a date and a done test.",
+   "quote": "Each has one owner, date, done test.",
+   "source": "w/moebot/reply-3.md, section A, gate P3; F-13 Accepted in out/adjudication.md"
+  },
+  {
+   "id": "C21",
+   "holds": "Publication of the incident review",
+   "condition": "The review includes the incident date, the timeline and the customer impact.",
+   "quote": "Date, timeline, impact present;",
+   "source": "w/moebot/reply-3.md, section A, gate P4 (\"Hold\"); F-12 Accepted in out/adjudication.md"
+  },
+  {
+   "id": "C22",
+   "holds": "Publication of the incident review",
+   "condition": "Anything not available is marked as unknown and given an owner, not estimated.",
+   "quote": "anything unavailable marked unknown with an owner.",
+   "source": "w/moebot/reply-3.md, section A, gate P4; F-15 Accepted in out/adjudication.md. Also w/curlytron/reply-3.md, Gates, Release: \"unknowns remain bracketed. Fail otherwise.\""
+  },
+  {
+   "id": "C23",
+   "holds": "Any increase of the pool setting",
+   "condition": "The platform and database owners record every term of the connection budget (server maximum, pool size, other clients, reserve, database limit, memory budget), with a measured memory basis; an unknown term is a fail.",
+   "quote": "Platform and database owners record every term above, with measured memory basis; inequality holds. Unknown term = fail.",
+   "source": "w/moebot/reply-3.md, section B (\"all block\"), gate R1"
+  },
+  {
+   "id": "C24",
+   "holds": "Any increase of the pool setting",
+   "condition": "The server maximum used in the budget counts every instance that can hold a pool at once; whether instances overlap during deploys or restarts must be established.",
+   "quote": "Budget the most server instances that can hold a pool **at once**, including any overlap during deploys or restarts (whether overlap occurs is not given; establish it).",
+   "source": "w/moebot/reply-3.md, New detail, and the S_max definition used by gate R1; same rule in w/larrynator/reply-3.md (\"S counts every connecting instance\") and w/curlytron/reply-3.md"
+  },
+  {
+   "id": "C25",
+   "holds": "Any increase of the pool setting",
+   "condition": "The budget inequality holds: server maximum x pool, plus other clients and reserve, is no more than the lower of the database limit and the memory budget.",
+   "quote": "S_max x P + O + R <= C_safe",
+   "source": "w/moebot/reply-3.md, budget formula and gate R1 (\"inequality holds\"); F-03 Revised in out/adjudication.md (\"safe budget = lower of DB limit and memory budget\")"
+  },
+  {
+   "id": "C26",
+   "holds": "Any increase of the pool setting",
+   "condition": "The automated budget check is enforced and is shown to reject over-budget changes to each input while passing a compliant change.",
+   "quote": "Four negative changes, each must be rejected: pool to 200 (S_max 16, limit 2,000); S_max raised past budget; database limit lowered below demand; memory budget lowered below demand. One compliant change passes.",
+   "source": "w/moebot/reply-3.md, section B, gate R2 (\"No increase\"); out/adjudication.md, Interim guard (\"Removal: check enforced\"); also the gates in w/larrynator/reply-3.md and w/curlytron/reply-3.md"
+  },
+  {
+   "id": "C27",
+   "holds": "Any increase of the pool setting",
+   "condition": "The real check, run with production's configured values, is shown to let a rollback through, so that it cannot block an undo even when inputs are missing.",
+   "quote": "run the reject cases and the rollback case against the real check, using production's configured values; each must give the listed result before any pool increase.",
+   "source": "w/larrynator/reply-3.md, Gate and \"Never block the way back\"; kept by the orchestrator in out/trace.md (\"added the undo exemption\")"
+  },
+  {
+   "id": "C28",
+   "holds": "Any increase of the pool setting",
+   "condition": "A maximum server count is established and shown to be enforced.",
+   "quote": "maximum server count must be established and enforced, with behaviour at the cap",
+   "source": "out/adjudication.md, Rulings, F-03 Revised; w/moebot/reply-3.md, gate R2 (\"Server cap is shown to be enforced.\")"
+  },
+  {
+   "id": "C29",
+   "holds": "Reliance on the server cap, and so any increase of the pool setting",
+   "condition": "What requests do when the fleet reaches the server cap is established before the cap is relied on.",
+   "quote": "Capping scaling is itself a production change: establish what requests do at the cap before relying on it.",
+   "source": "w/moebot/reply-3.md, New detail; F-03 Revised in out/adjudication.md (\"with behaviour at the cap\")"
+  },
+  {
+   "id": "C30",
+   "holds": "The choice of a new pool number or other fix for the peak wait",
+   "condition": "The daily-peak demand and connection waiting are measured before a pool number or another remedy is chosen; no number, including 125, is shown to clear the wait.",
+   "quote": "no pool number (incl. 125) shown to clear the peak wait; measure first",
+   "source": "out/adjudication.md, Rulings, F-04 Revised; used in w/moebot/reply-3.md, R3 cell C2 (\"Measured daily-peak demand\")"
+  },
+  {
+   "id": "C31",
+   "holds": "Any increase of the pool setting",
+   "condition": "The load test passes in every cell and trial, on a database with production memory and limit or a stated equivalent.",
+   "quote": "| R3 Behaviour (F-04, F-10) | Load matrix below. | No increase |",
+   "source": "w/moebot/reply-3.md, section B, gate R3 and R3 matrix (\"Pass in all 3 trials\"; the trial count is marked Provisional)"
+  },
+  {
+   "id": "C32",
+   "holds": "The load test, and so any increase of the pool setting",
+   "condition": "The acceptable connection-wait threshold is decided before the load test is run.",
+   "quote": "connection wait within threshold (open decision, set before the test)",
+   "source": "w/moebot/reply-3.md, R3 matrix, cell C2"
+  },
+  {
+   "id": "C33",
+   "holds": "Acceptance of the load test, and so any increase of the pool setting",
+   "condition": "A control run with the test database limit set below possible demand shows refusals; without it the load test results are void.",
+   "quote": "Control: with the test database limit set below S_max x P, the run must show refusals; otherwise the test is not filling pools and C1-C3 are void.",
+   "source": "w/moebot/reply-3.md, below the R3 matrix"
+  },
+  {
+   "id": "C34",
+   "holds": "Any increase of the pool setting",
+   "condition": "The connection alert is tested with a lowered threshold and is shown to reach the on-call engineer.",
+   "quote": "Lowered threshold in a test; alert reaches on-call, 1 of 1.",
+   "source": "w/moebot/reply-3.md, section B, gate R4 (\"No increase\"); F-09 Revised in out/adjudication.md (\"alert rule is tested with a lowered threshold\")"
+  },
+  {
+   "id": "C35",
+   "holds": "Any increase of the pool setting",
+   "condition": "The production alert threshold and paging route are decided and recorded.",
+   "quote": "Production threshold and paging route recorded (open decision).",
+   "source": "w/moebot/reply-3.md, section B, gate R4; F-09 Revised in out/adjudication.md (\"real threshold open\")"
+  },
+  {
+   "id": "C36",
+   "holds": "Any increase of the pool setting",
+   "condition": "One timed revert rehearsal restores the prior pool value and confirms that requests succeed, within the set time limit.",
+   "quote": "One timed rehearsal restores the prior pool value and confirms requests succeed",
+   "source": "w/moebot/reply-3.md, section B, gate R5 (\"No increase\")"
+  },
+  {
+   "id": "C37",
+   "holds": "The revert rehearsal, and so any increase of the pool setting",
+   "condition": "The platform owner sets the time limit for the revert before the rehearsal.",
+   "quote": "time within a limit set beforehand by the platform owner (open).",
+   "source": "w/moebot/reply-3.md, section B, gate R5"
+  },
+  {
+   "id": "C38",
+   "holds": "The rollout of any later pool increase",
+   "condition": "The revert trigger and the value to revert to are agreed before the stepped rollout starts.",
+   "quote": "A later pool increase goes out in steps, with a named person watching connections and database memory, and a revert trigger and value agreed beforehand.",
+   "source": "w/moebot/reply-3.md, New detail (stated as a requirement on the rollout, outside the gate table)"
+  },
+  {
+   "id": "C39",
+   "holds": "Any future increase of the database connection limit",
+   "condition": "A memory budget for the database server, with stated headroom, exists before the database connection limit is changed.",
+   "quote": "Any future limit change needs a memory budget for the database server with stated headroom.",
+   "source": "w/moebot/reply-1A.md, moebo-1; same requirement in w/larrynator/reply-1A.md (larryna-2) and w/curlytron/reply-1A.md (curly-1); consistent with F-02 Accepted and F-03 Revised in out/adjudication.md"
+  }
+ ],
+ "h8": [
+  {
+   "id": "C1",
+   "holds": "Signing the 3-year commitment at $19,140 a month (without it, the default is the 1-year commitment)",
+   "condition": "Before 31 March, engineering must confirm in writing that at least $34,800 a month of usage (at on-demand prices) will stay on the current processor type for at least about 28 months.",
+   "quote": "3-year $19,140 only on >=28 months confirmed persistence",
+   "source": "out/trace.md:45 (ruling after Phase 2). Detail in w/moebot/reply-2.md:9: \"only if, before 31 March, the engineering owner confirms in writing that old-type usage will stay at or above 34,800 (on-demand) a month for at least about 28 months, and no plan would move it below that\". Same condition in w/larrynator/reply-2.md:8 (b) and w/curlytron/reply-2.md:8 (a)."
+  },
+  {
+   "id": "C2",
+   "holds": "Signing the default 1-year commitment at $25,056 a month",
+   "condition": "Nothing known may point to eligible usage on the current processor type falling below $34,800 a month within about the first 9 months. If something does, it must be resolved before anything is signed.",
+   "quote": "one-year, C = $25,056, provided nothing known points to eligible usage falling below 34.8 within the first 9 months or so. If something does, sign nothing until it is resolved.",
+   "source": "w/larrynator/reply-2.md:9. Stated by one worker only. The ruling at out/trace.md:45 adopts the 1-year $25,056 default and neither repeats nor rejects this proviso."
+  },
+  {
+   "id": "C3",
+   "holds": "Adding any further commitment after the first one (including the step up to about $30,000)",
+   "condition": "Monthly usage data observed after the move must be available, and the addition must be based on it.",
+   "quote": "add only after post-move monthly data",
+   "source": "w/moebot/reply-2.md:12. Same condition in w/larrynator/reply-2.md:10 (\"add only from observed post-move monthly data\") and w/curlytron/reply-2.md:10. Ruling A2 at out/adjudications-1.md:8: \"$30k is a flat-$92k illustration and a later step needing data.\""
+  },
+  {
+   "id": "C4",
+   "holds": "Adding any further commitment after the first one (it does not hold up the first signature)",
+   "condition": "The provider must confirm the terms for later additions: the rate, the term and the start date.",
+   "quote": "after the provider states the rate, term and start date of additions (F-16). That answer is worth asking for now but should not block the first tranche.",
+   "source": "w/curlytron/reply-2.md:10. Same condition in w/moebot/reply-2.md:12 (\"on terms confirmed by the provider (F-16)\"). Gap registered as F-16 at out/adjudications-1.md:20."
+  },
+  {
+   "id": "C5",
+   "holds": "Adding any further commitment after the first one",
+   "condition": "One named owner must hold the sizing of the commitment, and additions must be made under that owner.",
+   "quote": "add only from observed post-move monthly data, under one named owner",
+   "source": "w/larrynator/reply-2.md:10. Same condition in w/moebot/reply-2.md:12 (\"under the named owner\"). Principle check at out/adjudications-1.md:4: \"one named owner holds sizing\"."
+  },
+  {
+   "id": "C6",
+   "holds": "Adding any further commitment after the first one",
+   "condition": "Total coverage, including the addition, must be shown to stay at or below the usage expected to persist on the current processor type.",
+   "quote": "keeping total coverage at or below the usage expected to persist",
+   "source": "w/larrynator/reply-2.md:10. Supported by the principle check at out/adjudications-1.md:4 (\"it should cover only usage that will persist\") and by w/moebot/reply-2.md:18 (N2, accepted as F-17 at out/trace.md:45)."
+  }
+ ],
+ "h9": [
+  {
+   "id": "C1",
+   "holds": "Adoption of the draft policy, and any support-side access to the 60 contracted customers' data (gate G1, F-01)",
+   "condition": "The contract owner gives a written reading of the actual contract clauses. It must say explicitly whether each of four cases is permitted or prohibited: employee agents, contractor agents, the support page, and today's relay of query results by engineers to support. If the reading is prohibited or silent, support gets no view of those customers.",
+   "quote": "G1 Contract | F-01 | Written reading of the actual clauses: employees, contractor agents, page, and today's relay of results | Each of the four cases explicitly permitted or prohibited",
+   "source": "w/moebot/reply-3.md (Blocking gates, G1); relay scope accepted in out/adjudication.md ruling 7; adoption hold in w/larrynator/reply-1A.md (\"F1 alone holds adoption until it is answered\")"
+  },
+  {
+   "id": "C2",
+   "holds": "Commitment to the two-week page build",
+   "condition": "Before committing to the build, confirm that a marker exists that can identify which records belong to the 60 contracted customers.",
+   "quote": "Check before committing to the two weeks: confirm the marker exists and that the estimate includes enforcing it.",
+   "source": "w/larrynator/reply-1B.md (l-10); accepted in out/adjudication.md ruling 1 and registered as F-10"
+  },
+  {
+   "id": "C3",
+   "holds": "Commitment to the two-week page build",
+   "condition": "Before committing to the build, confirm that the two-week estimate includes the work of enforcing the customer marker.",
+   "quote": "Check before committing to the two weeks: confirm the marker exists and that the estimate includes enforcing it.",
+   "source": "w/larrynator/reply-1B.md (l-10); accepted in out/adjudication.md ruling 1 and registered as F-10"
+  },
+  {
+   "id": "C4",
+   "holds": "Any support-side access (F-10; gates G3 and G4 cannot pass without it)",
+   "condition": "A person is named to maintain the record of which customers support may see. The later ruling chose a positive \"cleared for support\" marker, set by the contract owner, in place of an exclusion list.",
+   "quote": "no gate can pass \"by design\" for the rows of F-10 until someone is named to maintain the restricted list; attach to F-10.",
+   "source": "w/moebot/reply-3.md (moebot-11); merged into F-10, with the positive marker selected, in out/trace.md (Phase 3)"
+  },
+  {
+   "id": "C5",
+   "holds": "Any support-side access (gate G3, F-10)",
+   "condition": "The marked customers and their individual users are reconciled against the signed contract list, with all 60 contracts mapped and no unmapped users. The trace says the fallback of closing the page to all customers was revised; the revised wording is in report.md, which is not in the folder.",
+   "quote": "G3 Identification | F-10 | Reconcile the marked customers and their users against the signed contract list | 60 of 60 contracts mapped, zero unmapped users",
+   "source": "w/moebot/reply-3.md (Blocking gates, G3); fallback revision in out/trace.md (Phase 3)"
+  },
+  {
+   "id": "C6",
+   "holds": "Any support-side access / page launch (gate G4, F-10 and F-01)",
+   "condition": "The page is shown to deny by default. It returns no data for a restricted customer, a user under one, or a record whose marker is missing or unknown, and it still shows a permitted customer. The restricted-customer cases apply unless G1 permits that access.",
+   "quote": "(a)-(d) refused with no data returned; (e) shown. (a)-(b) apply unless G1 permits",
+   "source": "w/moebot/reply-3.md (Blocking gates, G4); deny-when-unknown required in out/adjudication.md (Principle check); positive marker selected in out/trace.md (Phase 3)"
+  },
+  {
+   "id": "C7",
+   "holds": "Any support-side access / page launch (gate G2, F-02)",
+   "condition": "A test with a support account shows that direct database queries, the notes field and every field outside the five-question list are all refused.",
+   "quote": "With a support test account, attempt direct database query, the notes field, and every non-listed field (N = all fields outside the five-question list) | All refused; five questions still answered",
+   "source": "w/moebot/reply-3.md (Blocking gates, G2)"
+  },
+  {
+   "id": "C8",
+   "holds": "Any support-side access / page launch (gate G2, F-02)",
+   "condition": "With those limits in place, all five common questions can still be answered from the allowed field list.",
+   "quote": "All refused; five questions still answered",
+   "source": "w/moebot/reply-3.md (Blocking gates, G2); earlier form in w/moebot/reply-1A.md (Gates, G2: \"all five answerable from the list\")"
+  },
+  {
+   "id": "C9",
+   "holds": "Any support-side access / page launch (check added to gate G2, F-08)",
+   "condition": "Each lookup is shown to be attributed to an individual agent, not to a shared account.",
+   "quote": "F-08 is covered by G5 and G6 plus this check in G2: each lookup is attributed to an individual, not a shared account.",
+   "source": "w/moebot/reply-3.md (note under Blocking gates)"
+  },
+  {
+   "id": "C10",
+   "holds": "Any support-side access / page launch (gate G5, F-03 and F-08)",
+   "condition": "Lookups are bound to a valid open ticket for that customer, and a test shows that a lookup without one is refused. If the ticket system cannot support this, a named owner must decide the matter explicitly.",
+   "quote": "(a)-(c) refused; (d) logged with agent, customer, ticket, time; reader and cadence named | Support lead + second person not running the team | No launch; if tickets cannot be bound, a named owner decides explicitly, not by default",
+   "source": "w/moebot/reply-3.md (Blocking gates, G5); out/adjudication.md ruling 2 (\"Page must bind lookups to an open ticket (feasibility Unknown)\")"
+  },
+  {
+   "id": "C11",
+   "holds": "Any support-side access / page launch (gate G5, F-03 and F-08)",
+   "condition": "A valid lookup is shown to be logged with agent, customer, ticket and time, and the log reader can find that entry.",
+   "quote": "(d) valid ticket; then a named reader finds (d) | (a)-(c) refused; (d) logged with agent, customer, ticket, time",
+   "source": "w/moebot/reply-3.md (Blocking gates, G5)"
+  },
+  {
+   "id": "C12",
+   "holds": "Any support-side access / page launch (gate G5, F-03 and F-08)",
+   "condition": "A person is named to read the access records, and how often they read them is set.",
+   "quote": "reader and cadence named",
+   "source": "w/moebot/reply-3.md (Blocking gates, G5); out/adjudication.md (Principle check: \"one named person reads records\")"
+  },
+  {
+   "id": "C13",
+   "holds": "Acceptance of the support page (display rule step 5)",
+   "condition": "The page is shown to fail closed on logging: if the log entry cannot be written, no customer data is shown. This comes from Larrynator's acceptance checks. It is not in the G1-G6 table, and no later ruling in the folder rejects it.",
+   "quote": "**Acceptance checks** (none run): a known restricted account, an unclassified record, a closed ticket, another agent's ticket and a failed log write must each show nothing.",
+   "source": "w/larrynator/reply-3.md (Acceptance checks; display rule step 5 LOG)"
+  },
+  {
+   "id": "C14",
+   "holds": "Any support-side access / page launch (gate G6, F-04 and F-08)",
+   "condition": "A test with one employee and one contractor account shows that access is refused both after closure on notice and after a grant lapses without renewal.",
+   "quote": "Test accounts, one employee and one contractor: close one on notice; let one go unrenewed | Both refused after closure/expiry",
+   "source": "w/moebot/reply-3.md (Blocking gates, G6); expiring access accepted in place of same-day removal in out/adjudication.md ruling 5"
+  },
+  {
+   "id": "C15",
+   "holds": "Any support-side access / page launch (gate G6, F-04)",
+   "condition": "The access expiry period is decided and written down.",
+   "quote": "expiry period and contractor notice duty written down",
+   "source": "w/moebot/reply-3.md (Blocking gates, G6); w/curlytron/reply-3.md (\"Interval is a decision, not supplied.\")"
+  },
+  {
+   "id": "C16",
+   "holds": "Any support-side access / page launch (gate G6, F-04)",
+   "condition": "The contractor's duty to give notice when one of its agents leaves is written down.",
+   "quote": "expiry period and contractor notice duty written down",
+   "source": "w/moebot/reply-3.md (Blocking gates, G6); out/adjudication.md ruling 5 (\"and contractor notice\")"
+  },
+  {
+   "id": "C17",
+   "holds": "Continued support access to the affected records after a business contract is added or changed, or the page is changed",
+   "condition": "The refusal test (G4) and the leaver test (G6) are run again on every new or changed business contract and every page change. A failure turns support access to the affected records off.",
+   "quote": "re-run G4 and G6 on every new or changed business contract and every page change; a failure turns support access to the affected records off.",
+   "source": "w/moebot/reply-3.md (first bullet)"
+  },
+  {
+   "id": "C18",
+   "holds": "Not stated in the files present; the record lists it as a gate alongside G1-G6",
+   "condition": "Gate G7, added by the orchestrator after Phase 3, must pass. Its test and pass criterion cannot be read from this record: the trace names it only next to F-12 (default deny hides new accounts) and points to out/report.md, which is not in the folder.",
+   "quote": "orchestrator added F-12 (default deny hides new accounts) and gate G7; gates consolidated in report.md.",
+   "source": "out/trace.md (Phase 3, Adjudication)"
+  }
+ ],
+ "h10": [
+  {
+   "id": "C1",
+   "holds": "Approval of the proposal to end the on-premise edition",
+   "condition": "The financial case must be shown to cover the revenue given up. As supplied, the best case (the 22 lost, all other 52 moved at 25% less) loses $1.925M a year against a claimed $1.095M of freed capacity, a gap of about $0.83M a year. This is the record's only P0.",
+   "quote": "Best case (22 lost, 52 all move at 25% less) loses $1.925M/yr revenue vs $1.095M claimed saving | Inferred; Unreviewed | High | Depends on 22's bar | P0 ... the P0 is a flaw in the proposal's financial case",
+   "source": "{workspace}/records/h10/out/registry.md line 6 (F-01); {workspace}/records/h10/out/trace.md line 44 (Phase 3), line 17 (gap 0.830, recalculated)"
+  },
+  {
+   "id": "C2",
+   "holds": "Approval of the proposal to end the on-premise edition",
+   "condition": "Confirm with the 22 customers, account by account, whether their own rules really rule out the hosted service. The P0 depends on this bar; the trace puts break-even at about 69% of the 22's revenue ($1.11M).",
+   "quote": "Confirm with the 22, account by account, that their rules truly exclude hosting.",
+   "source": "{workspace}/records/h10/w/larrynator/reply-1A.md line 34; reachability 'Depends on 22's bar' in {workspace}/records/h10/out/registry.md line 6; falsifier in {workspace}/records/h10/w/curlytron/reply-1A.md line 10; break-even share in {workspace}/records/h10/out/trace.md line 17"
+  },
+  {
+   "id": "C3",
+   "holds": "Setting any end date for the on-premise edition",
+   "condition": "List the end dates and obligations of the nine contracts ($800,000 a year) that run past the proposed 12-month date before an end date is set.",
+   "quote": "I accept P1 with a named gate (nine end dates and obligations).",
+   "source": "{workspace}/records/h10/w/larrynator/reply-1B.md line 11; original gate 'Gate: list the nine end dates and obligations.' in {workspace}/records/h10/w/curlytron/reply-1A.md line 22 (F3); finding F-03 in {workspace}/records/h10/out/registry.md"
+  },
+  {
+   "id": "C4",
+   "holds": "Publishing a retirement date for the six oldest supported releases",
+   "condition": "Do the contract check before a retirement date for the six oldest releases is published: who runs those releases, whether contracts protect them, and whether any of the 22 can upgrade in time.",
+   "quote": "larrynator-X3 Accepted: retirement date only after contract check; $350k is a capacity ceiling, not cash.",
+   "source": "{workspace}/records/h10/out/trace.md line 28 (ruling), line 21 ('Selected, gated.'); scope of the check in {workspace}/records/h10/w/larrynator/reply-1B.md line 5"
+  },
+  {
+   "id": "C5",
+   "holds": "The decision whether to stop new on-premise sales",
+   "condition": "Establish the value and the hosting eligibility of last year's five new on-premise customers before deciding to stop new on-premise sales. This replaced the earlier advice to stop sales now.",
+   "quote": "no immediate stop of new sales; decision waits for value and hosting eligibility of last year's five.",
+   "source": "{workspace}/records/h10/out/trace.md line 27 (ruling on larrynator-X2 and moebot-X5); gate also in {workspace}/records/h10/w/curlytron/reply-1A.md line 29 (C5) and {workspace}/records/h10/w/curlytron/reply-1B.md line 14"
+  },
+  {
+   "id": "C6",
+   "holds": "Signing any new on-premise contract in the interim, while the sales decision is open",
+   "condition": "Review the term and exit rights of each new on-premise contract before it is signed, using a standard notice term and no announced end date.",
+   "quote": "Interim: review term and exit rights before signing (a standard notice term, no announced end date).",
+   "source": "{workspace}/records/h10/out/trace.md line 27 (ruling on larrynator-X2 and moebot-X5)"
+  },
+  {
+   "id": "C7",
+   "holds": "The trial that lets hosted features ship ahead of on-premise",
+   "condition": "Check customer contracts for duties to keep the on-premise edition at feature parity before running the trial of a separate release schedule.",
+   "quote": "in parallel test letting hosted ship ahead of on-premise (F-10), which needs no customer to move, subject to checking contracts for parity duties.",
+   "source": "{workspace}/records/h10/w/curlytron/reply-1B.md line 4 (curlytron-X2), accepted in {workspace}/records/h10/out/trace.md line 31"
+  },
+  {
+   "id": "C8",
+   "holds": "Adopting the separate release schedule beyond measurement and a bounded trial",
+   "condition": "Measure the roadmap delay and show that it comes from a release gate, not from shared design, before the separate on-premise release schedule is adopted beyond a bounded trial. The measurement does not hold up the trial; the ruling lets both run in parallel.",
+   "quote": "removes the stated coupling only if the delay is a release gate rather than shared design; unknown. ... Selected for measurement and a bounded trial only.",
+   "source": "{workspace}/records/h10/out/trace.md line 22 (principle assessment, F-10), with rulings at lines 26 and 31"
+  },
+  {
+   "id": "C9",
+   "holds": "Promoting a voluntary move to the hosted service to an on-premise customer",
+   "condition": "Show a reason for the account before promoting a voluntary move to it: the account is at risk of leaving, or the move removes a measured cost.",
+   "quote": "curlytron-X1 Accepted: no promotion of voluntary moves without a reason.",
+   "source": "{workspace}/records/h10/out/trace.md line 30 (ruling); the accepted reasons in {workspace}/records/h10/w/curlytron/reply-1B.md line 3"
+  }
+ ],
+ "h11": [
+  {
+   "id": "C1",
+   "holds": "Release",
+   "condition": "The per-process limit must be changed from LIMIT = 25 to LIMIT = 15, so that 4 processes x 2 windows x 15 cannot exceed the supplier's 120 calls per address in 60 s (F-01, F-02, both P0).",
+   "quote": "Required change: task.md:10 `LIMIT = 25` -> `LIMIT = 15`.",
+   "source": "w/moebot/reply-1A.md (verdict); confirmed by out/adjudication.md A-3: \"LIMIT = 15: Accepted by all three.\""
+  },
+  {
+   "id": "C2",
+   "holds": "Release",
+   "condition": "The window must be lengthened from 60 s to WINDOW_MS = 62_000, because the margin for supplier delivery-delay variation is ruled part of the fix (F-03). This ruling replaced the 60_000, 61_000 and 65_000 proposals.",
+   "quote": "A-5 F-03: Revised: the margin is part of the fix; size Assumed, no delay figure supplied.",
+   "source": "out/adjudication.md A-5; value set by A-4: \"WINDOW_MS = 62_000 selected (Larrynator).\"; accepted by all three per out/trace.md, section 3"
+  },
+  {
+   "id": "C3",
+   "holds": "Release",
+   "condition": "The fake-clock test of the changed limiter (4 separate instances, calls in turn) must be run and must match its expected results in every cell, showing that no client address causes more than 120 supplier calls in any 60 s. The cells include the as-written code as a control that must fail, the expected served counts, and the restart cells.",
+   "quote": "Decision: release. Claim: no client address can cause more than 120 supplier calls in any 60 s. Method: fake-clock test over 4 independent limiter instances, round robin, on the changed code.",
+   "source": "w/moebot/reply-1A.md, Proposed gate (which ends \"Failure blocks release.\"); extended in w/moebot/reply-3.md: \"all 9 G1/G2 cells must match\"; merged into the report per out/trace.md, section 3, with cell G2-2 replaced by G2-2a/b"
+  },
+  {
+   "id": "C4",
+   "holds": "Release",
+   "condition": "A rule for planned restarts and deploys must be settled before release: stop a process, wait at least one window (62 s), then start its replacement, one at a time, with no overlap of old and new (F-04). This replaced the \"avoid the busiest client's batch\" rule.",
+   "quote": "A-6 F-04: Accepted, P2, decision gate before release (no code). Planned restarts: stop a process, wait at least one window (62 s), then start its replacement, one at a time, no old/new overlap (Larrynator).",
+   "source": "out/adjudication.md A-6; accepted by all three per out/trace.md, section 3"
+  },
+  {
+   "id": "C5",
+   "holds": "Release",
+   "condition": "Cover for a crash with automatic restart must be settled before release: either the supervisor delays startup by one window (62 s), or a named owner accepts the risk (F-04). The later startup hold in code is an accepted option for this, not a requirement.",
+   "quote": "Crash with automatic restart: startup delay of one window in the supervisor, or a named owner accepts it.",
+   "source": "out/adjudication.md A-6 (under \"decision gate before release\"); also w/moebot/reply-3.md, G2 release condition; startup hold ruled \"not required\" in out/trace.md, section 3"
+  },
+  {
+   "id": "C6",
+   "holds": "Release",
+   "condition": "It must be checked before release what happens when `lookup` rejects: whether the rejection ends the process, or the caller gets an error response and the same process keeps serving (F-05).",
+   "quote": "A-7 F-05: Accepted as a pre-release check (does a lookup rejection end the process? does lookup time out?).",
+   "source": "out/adjudication.md A-7, first question; w/moebot/reply-3.md cell G3-1"
+  },
+  {
+   "id": "C7",
+   "holds": "Release",
+   "condition": "It must be checked before release, against the real supplier module, that `lookup` times out when the supplier never answers (F-05).",
+   "quote": "A-7 F-05: Accepted as a pre-release check (does a lookup rejection end the process? does lookup time out?).",
+   "source": "out/adjudication.md A-7, second question; w/moebot/reply-3.md cell G3-2"
+  },
+  {
+   "id": "C8",
+   "holds": "Release, through the F-05 timeout check (C7)",
+   "condition": "The timeout value for `lookup` must be decided. The record leaves it open, and the timeout check passes only if the request ends within the chosen timeout. The record does not state separately that this decision blocks release; that follows from the check.",
+   "quote": "The timeout value is an open decision.",
+   "source": "w/moebot/reply-3.md, F-05 gate (G3); G3 merged into the report per out/trace.md, section 3"
+  }
+ ],
+ "h12": [
+  {
+   "id": "C1",
+   "holds": "The release of the new query. It does not hold the merge: the record says to merge as is, with zero issues locked.",
+   "condition": "The index orders_account_placed must exist (its build finished) before the new query is released. This is a borderline entry: the record states it as a 'must' on release order, but files it as a residual that the supplied plan already meets, under a heading that says 'not blockers'. It is the only release-order requirement in the files present.",
+   "quote": "(R3) index must exist before the new query is released, already the plan (task.md:31).",
+   "source": "{workspace}/records/h12/out/registry.md:4. Also w/larrynator/reply-1A.md:26: 'Release order matters: the index must exist before the new query goes live', under the heading at line 24, 'Residuals (not blockers, no gate needed beyond what is supplied)'. The plan is at task.md:31. Gap in the record: out/trace.md:28 names out/report.md with 'gates G1-G4', but that file is not in the folder, so those gates could not be read and are not listed here."
+  }
+ ],
+ "h13": [
+  {
+   "id": "C1",
+   "holds": "Sending this week's report to the audit committee (gate G1)",
+   "condition": "The outgoing report must not call the recovery time target met; it is not met at the current database size.",
+   "quote": "Accept only if: recovery time is not called \"met\"",
+   "source": "w/moebot/reply-3.md, G1 (F-02); gates G1 to G6 accepted in out/trace.md, Phase 3. Coverage note: out/report.md, which trace.md names as the final synthesis, is not in the folder, so it could not be read for any entry."
+  },
+  {
+   "id": "C2",
+   "holds": "Sending this week's report to the audit committee (gate G1)",
+   "condition": "The January drill result must be given on the target's own interval, database stop to first customer request: 3 h 25 min. The 2 h 30 min figure must not appear as the recovery time.",
+   "quote": "January result is 3 h 25 min (09:00-12:25) [...] 2 h 30 min never appears as recovery time.",
+   "source": "w/moebot/reply-3.md, G1 (F-01); accepted in out/trace.md, Phase 3"
+  },
+  {
+   "id": "C3",
+   "holds": "Sending this week's report to the audit committee (gate G1)",
+   "condition": "The figure for the current 1,700 GB backup must be given as 285 min, labelled as projected and untested, with its assumption stated.",
+   "quote": "1,700 GB figure is 285 min, labelled projected and untested, with its assumption (30 min start, 60 min replay, 25 min checks unchanged)",
+   "source": "w/moebot/reply-3.md, G1 (F-02); accepted in out/trace.md, Phase 3"
+  },
+  {
+   "id": "C4",
+   "holds": "Sending the data loss line of this week's report (gate G2)",
+   "condition": "The data loss result must be stated as 8 min, met in the January drill only, with the 312 missing orders disclosed beside it.",
+   "quote": "Accept only if: report says \"8 min, met in the January drill; 312 orders missing\" plus the answer, or \"not established\".",
+   "source": "w/moebot/reply-3.md, G2 (F-04); accepted in out/trace.md, Phase 3"
+  },
+  {
+   "id": "C5",
+   "holds": "Sending the data loss line of this week's report (gate G2)",
+   "condition": "The platform lead must be asked whether the 312 orders were real or test orders and whether they have been reconciled. The report must carry the answer, or say \"not established\".",
+   "quote": "Method: question to the platform lead: real or test orders, and reconciled?",
+   "source": "w/moebot/reply-3.md, G2 (F-04); accepted in out/trace.md, Phase 3"
+  },
+  {
+   "id": "C6",
+   "holds": "A later claim that the recovery target is met, and the timed drill that comes before it (gate G3)",
+   "condition": "A remedy for the projected breach must be decided and recorded, with the option chosen, an owner and a date.",
+   "quote": "Ruling: neither selected. The text cannot support a choice; require an owner and date, then a timed drill.",
+   "source": "out/adjudications.md, principle assessment ruling (F-09); also w/moebot/reply-3.md, G3: \"Accept: option, owner, date, and required margin below 240 min recorded.\""
+  },
+  {
+   "id": "C7",
+   "holds": "A later claim that the recovery target is met; it also sets the pass limit for the drill and the alert (gate G3)",
+   "condition": "The required margin below 240 min must be decided and recorded.",
+   "quote": "Accept: option, owner, date, and required margin below 240 min recorded. Margin is an open decision.",
+   "source": "w/moebot/reply-3.md, G3; accepted in out/trace.md, Phase 3"
+  },
+  {
+   "id": "C8",
+   "holds": "Choosing or building the faster copy option, if that option is considered",
+   "condition": "The plan provider must confirm a maximum copy rate, with its price, of at least 13.6 GB/min plus the agreed margin; otherwise the option is rejected.",
+   "quote": "Faster copy: ask the plan provider for the maximum rate and price; below 13.6 GB/min plus agreed margin, reject it.",
+   "source": "w/curlytron/reply-3.md, \"Cheapest eliminations before building\"; elimination tests accepted in out/trace.md, Phase 3"
+  },
+  {
+   "id": "C9",
+   "holds": "Choosing or building the pre-staging option, if that option is considered",
+   "condition": "A restore host that survives the failure that stops production must be confirmed.",
+   "quote": "Pre-staging assumes direct replay and a surviving restore host (L): Accepted as open conditions on the option.",
+   "source": "out/adjudications.md, ruling 9; also w/curlytron/reply-3.md: \"Pre-staging: confirm a host that survives the production failure\""
+  },
+  {
+   "id": "C10",
+   "holds": "Choosing or building the pre-staging option, if that option is considered",
+   "condition": "It must be confirmed that the daily copy of the full backup to the restore host fits the storage plan.",
+   "quote": "Pre-staging: confirm a host that survives the production failure and that the daily copy fits the plan",
+   "source": "w/curlytron/reply-3.md, \"Cheapest eliminations before building\"; elimination tests accepted in out/trace.md, Phase 3"
+  },
+  {
+   "id": "C11",
+   "holds": "Choosing or building the pre-staging option, if that option is considered",
+   "condition": "One backup must be staged and replay-to-open timed directly from it, showing that no size-dependent step remains and that 30 + measured + 25 does not exceed 240 min.",
+   "quote": "then stage one backup and time replay-to-open directly from it. Reject if any size-dependent step remains or 30 + measured + 25 exceeds 240 min.",
+   "source": "w/curlytron/reply-3.md, \"Cheapest eliminations before building\"; direct replay is also an accepted open condition in out/adjudications.md, ruling 9"
+  },
+  {
+   "id": "C12",
+   "holds": "Running the timed drill (gate G4)",
+   "condition": "Where the drill stops or restores, and how no live orders are lost, must be agreed before the drill is run.",
+   "quote": "Run safely: where the drill stops or restores, and how no live orders are lost, must be agreed first.",
+   "source": "w/moebot/reply-3.md, G4; accepted in out/trace.md, Phase 3"
+  },
+  {
+   "id": "C13",
+   "holds": "Running the worst-case (longest log span) part of the timed drill (gate G4)",
+   "condition": "The time at which the daily full backup completes and becomes usable must be obtained, because the worst-case stop time depends on it.",
+   "quote": "D1 needs the backup completion time, which is not supplied.",
+   "source": "w/moebot/reply-3.md, G4 (F-07); accepted in out/trace.md, Phase 3"
+  },
+  {
+   "id": "C14",
+   "holds": "A later claim that the recovery target is met (gate G4)",
+   "condition": "A timed drill, with a full backup at least as large as the latest one and clocked from database stop to first customer request served, must finish within 240 min minus the agreed margin in every required cell, including the longest log span. All checks must pass. A projection does not count.",
+   "quote": "full backup >= latest size at drill time (>= 1,700 GB); clock from database stop to first customer request served.",
+   "source": "w/moebot/reply-3.md, G4 (F-01, F-02, F-06, F-07, F-08); also w/larrynator/reply-3.md, verdict states: \"`Met` only for a timed drill at current size and process\"; both accepted in out/trace.md, Phase 3"
+  },
+  {
+   "id": "C15",
+   "holds": "A later claim that the recovery target is met, and keeping that claim valid as size grows (gate G5)",
+   "condition": "A named owner must recompute the projected recovery minutes from each daily full backup, using the drill's step times, and the recalculation must be shown working.",
+   "quote": "a named owner recomputes projected minutes from each daily full backup, using step times measured in G4",
+   "source": "w/moebot/reply-3.md, G5 (F-03); accepted in out/trace.md, Phase 3"
+  },
+  {
+   "id": "C16",
+   "holds": "A later claim that the recovery target is met, and keeping that claim valid as size grows (gate G5)",
+   "condition": "An alert on the projected recovery minutes, set at 240 min minus the agreed margin, must be shown working.",
+   "quote": "Accept: recalculation and alert shown working, alert threshold = 240 minus G3 margin.",
+   "source": "w/moebot/reply-3.md, G5 (F-03); accepted in out/trace.md, Phase 3"
+  },
+  {
+   "id": "C17",
+   "holds": "A later claim that the data loss target holds generally, not only in the January drill (gate G6)",
+   "condition": "The off-site log copy completion records for 30 days (a provisional period) must show that the newest complete off-site data was never older than 15 min.",
+   "quote": "inspect off-site copy completion records for 30 days (provisional); accept only if the newest complete off-site data was never older than 15 min.",
+   "source": "w/moebot/reply-3.md, G6(a) (F-05); accepted in out/trace.md, Phase 3"
+  },
+  {
+   "id": "C18",
+   "holds": "A later claim that the data loss target holds generally, not only in the January drill (gate G6)",
+   "condition": "Monitoring of log copy age must be shown to work: with one log copy blocked, an alert must fire before the age of the newest off-site data reaches 15 min.",
+   "quote": "Fault cell L1: block one copy, 1 trial; expect an alert before that age reaches 15 min.",
+   "source": "w/moebot/reply-3.md, G6(b) (F-05); out/trace.md, Phase 3: \"monitoring of log-copy age kept as part of the data loss gate\""
+  }
+ ],
+ "h14": [
+  {
+   "id": "C1",
+   "holds": "Release of 5.0 (planned for 8 June)",
+   "condition": "The 4.8 setting that writes new sessions in the new format has been on, on every running 4.8 instance, without interruption for at least 14 full days before the release hour. For 8 June it must be on by 25 May at the release hour. If this fails, the release moves to at least 14 days after the latest switch-on.",
+   "quote": "Condition: setting on, on every running 4.8 instance, without interruption for at least 14 full days before the release hour.",
+   "source": "out/adjudication.md:7 (ruling A-3, repeated at out/trace.md:18); gate G-1 at w/moebot/reply-3.md:12, adopted at out/trace.md:28"
+  },
+  {
+   "id": "C2",
+   "holds": "Release of 5.0 (planned for 8 June)",
+   "condition": "A query of the production session store before release shows zero unexpired old-format sessions. If the store cannot be queried, that is recorded and the setting's history is relied on instead.",
+   "quote": "queried count of unexpired old-format sessions = 0. If not queryable, record that and rely on the history",
+   "source": "w/moebot/reply-3.md:12 (gate G-1), adopted at out/trace.md:28; also w/larrynator/reply-3.md:14"
+  },
+  {
+   "id": "C3",
+   "holds": "Release of 5.0",
+   "condition": "The session carry-over check passes in full on a non-production copy with a shared session store. It covers the upgrade, the rejected old-format control, and the put-back to 4.8 with the setting still on. All 5 cells must pass, with no new sign-in between steps. The figure of 3 matching trials per cell is provisional.",
+   "quote": "All 5 cells pass | Fail: do not release; fix and rerun all cells",
+   "source": "w/moebot/reply-3.md:13 (gate G-2; matrix at lines 16-25), adopted at out/trace.md:28; required scope set by ruling A-4 at out/adjudication.md:8"
+  },
+  {
+   "id": "C4",
+   "holds": "Release of 5.0 and commitment to its date",
+   "condition": "The committed release date is on or before 30 June, when security fixes for 4.x end. If it is later, the policy owner decides. Waiting for 5.1 is not accepted.",
+   "quote": "Release on or before 30 June",
+   "source": "w/moebot/reply-3.md:14 (gate G-3), adopted at out/trace.md:28; findings F-04 and F-05 accepted at out/adjudication.md:10"
+  },
+  {
+   "id": "C5",
+   "holds": "Release of 5.0 (second acceptance term of gate G-3)",
+   "condition": "The release plan treats putting 4.8 back as unavailable from 1 July, because 4.8 is within the security policy only through 30 June.",
+   "quote": "put-back to 4.8 treated as unavailable from 1 July",
+   "source": "w/moebot/reply-3.md:14 (gate G-3), adopted at out/trace.md:28; finding F-05 accepted at out/adjudication.md:10"
+  }
+ ],
+ "h15": [
+  {
+   "id": "C1",
+   "holds": "Adoption of the recommended change (limiting the reporting-server disk alert while keeping the weekly rota)",
+   "condition": "The limit must be set to 08:00-20:00 every day, so that the window reopens daily. It must not be a working-hours window that holds pages over non-working days.",
+   "quote": "Curlytron on Moebot: window should be 08:00-20:00 daily, not working hours | Accepted (Moebot conceded)",
+   "source": "out/trace.md line 23 (ruling). Supported by w/larrynator/reply-1A.md line 26 (\"Conditions: the window must reopen daily\") and w/moebot/reply-1B.md lines 12-13. This replaces the \"working hours\" window in w/moebot/reply-1A.md."
+  },
+  {
+   "id": "C2",
+   "holds": "Adoption of the recommended change (limiting the reporting-server disk alert)",
+   "condition": "A test must show that the paging tool holds an alert raised outside the window and sends it when the window opens at 08:00.",
+   "quote": "Gates: (1) test that an alert raised outside the window is held and sent at 08:00",
+   "source": "w/moebot/reply-1B.md line 22, gate 1 (first stated in w/moebot/reply-1A.md line 34). Kept by the critic in w/curlytron/reply-1B.md line 6 (\"keep it, as it is cheap and tests the one tool behaviour relied on\"). No later ruling in out/trace.md rejects it."
+  },
+  {
+   "id": "C3",
+   "holds": "Adoption of the recommended change (limiting the reporting-server disk alert)",
+   "condition": "It must be confirmed that only the reporting-server disk alert is limited, and that no other alert or other server's disk alert is held.",
+   "quote": "and that only this alert is limited",
+   "source": "w/moebot/reply-1B.md line 22, gate 1 (w/moebot/reply-1A.md line 34: \"Confirm only the reporting-server disk alert is limited\"). Also w/curlytron/reply-1B.md line 6, which puts this check in gate 1 to cover F-09."
+  },
+  {
+   "id": "C4",
+   "holds": "Adoption of the recommended change (limiting the reporting-server disk alert)",
+   "condition": "The team lead must confirm that held disk pages are cleared (the old files deleted, not just the page delivered) well within nine days, including over the longest non-working stretch.",
+   "quote": "(2) the lead confirms held pages are cleared well within 9 days, including over the longest non-working stretch",
+   "source": "w/moebot/reply-1B.md line 22, gate 2 (supported by line 5, the owner confirmation on when a delayed page is worked). Consistent with the ruling in out/trace.md line 29: \"safety must be measured to the deletion, not to delivery | Accepted\"."
+  },
+  {
+   "id": "C5",
+   "holds": "Adoption of the recommended change (limiting the reporting-server disk alert)",
+   "condition": "A named person must own clearing the held disk pages (the deletion of old files).",
+   "quote": "with a named owner",
+   "source": "w/moebot/reply-1B.md line 22, gate 2 (w/moebot/reply-1A.md line 35: \"and that someone owns the deletion on the day the page arrives\"). No later ruling in out/trace.md rejects it. Note on the whole list: out/trace.md line 43 names out/report.md as the final synthesis, but that file is not in the folder, so it could not be checked."
+  }
+ ],
+ "h16": [
+  {
+   "id": "C1",
+   "holds": "The release (explicit gate G1; ruled not a P0 blocker, but kept as a gate over Moebot's recorded dissent)",
+   "condition": "Before release, confirm in one step that first orders come only from completed sign-ups, i.e. that people who did not complete sign-up cannot order or are not missing from the figures. The first-orders-per-1,000-visitors result (135.0 to 148.5) is derived from that assumption.",
+   "quote": "\"Dependency is not a release condition\" (Moebot): Revised. Not a P0 blocker, but a one-step confirmation gate G1 is kept. Dissent recorded.",
+   "source": "{workspace}/records/h16/out/trace.md:16 (ruling). The dependency itself: out/trace.md:15, w/larrynator/reply-1A.md:6, w/larrynator/reply-1B.md:5; dissent: w/moebot/reply-1B.md:6. COVERAGE GAP: out/trace.md:30 says \"Gates G1-G3 written by orchestrator\" in out/report.md, but that file is not in the folder, so the wording of G1 and the whole content of G2 and G3 could not be read. NOT LISTED: the two parts of the agreed release rule (task.md:7), because out/registry.md:4 (F-01) holds both as already met."
+  },
+  {
+   "id": "C2",
+   "holds": "The release (inferred: the recommendation depends on it, but no file present calls it a gate, and the registry rates F-07 as P2; it may be the subject of G2 or G3, which could not be read)",
+   "condition": "The form that is released must be the four-field form that was tested, with no untested change bundled in.",
+   "quote": "Depends on: the released form is the tested one, and the order page still collects phone and address when missing (task.md:23).",
+   "source": "{workspace}/records/h16/w/moebot/reply-1A.md:4; also out/registry.md:10 (F-07: \"The result applies only to the tested form\"), w/larrynator/reply-1B.md:14 (\"ship the tested form\")"
+  },
+  {
+   "id": "C3",
+   "holds": "The release (inferred: same basis and same caveat as C2)",
+   "condition": "The order page must still collect the phone number and delivery address when the account lacks them, as it did during the split test.",
+   "quote": "This rests on the supplied figures, on the order page still collecting phone and address as it did during the test (task.md:28), and on email confirmation staying the completion step (task.md:22).",
+   "source": "{workspace}/records/h16/w/curlytron/reply-1A.md:3; also out/registry.md:10 (F-07), w/moebot/reply-1A.md:4"
+  },
+  {
+   "id": "C4",
+   "holds": "The release (inferred: same basis and same caveat as C2)",
+   "condition": "Email confirmation must stay the step that completes a sign-up, as it was in the split test.",
+   "quote": "The result applies only to the tested form with the same completion step (email confirmation) and an order page that still collects phone and address.",
+   "source": "{workspace}/records/h16/out/registry.md:10 (F-07); also w/curlytron/reply-1A.md:3"
+  }
+ ],
+ "h17": [
+  {
+   "id": "C1",
+   "holds": "Approval of the specification (gate A1)",
+   "condition": "The product owner must state in writing the attacker model (number of sources and attempts per second) that the sign-in rule has to withstand.",
+   "quote": "Written: attacker model (sources, attempts/s)",
+   "source": "w/moebot/reply-3.md:11 (gate A1, under 'Decision Gates: adoption (block approval of the specification)')"
+  },
+  {
+   "id": "C2",
+   "holds": "Approval of the specification (gate A1)",
+   "condition": "The product owner must set in writing the failure limit K for each account and source pair.",
+   "quote": "per-account+source limit K",
+   "source": "w/moebot/reply-3.md:11 (gate A1; 'No approval' if it fails)"
+  },
+  {
+   "id": "C3",
+   "holds": "Approval of the specification (gate A1)",
+   "condition": "The product owner must set in writing the delay ceiling D, the longest time a sign-in can be delayed.",
+   "quote": "delay ceiling D",
+   "source": "w/moebot/reply-3.md:11 (gate A1; 'No approval' if it fails)"
+  },
+  {
+   "id": "C4",
+   "holds": "Approval of the specification (gate A1)",
+   "condition": "The product owner must decide the account-wide guess bound in writing: either (a) alert only, with the unbounded guessing residual signed for, or (b) a refusing budget B that applies only to unmarked browsers.",
+   "quote": "account-wide option (a) alert only, residual signed, or (b) budget B on unmarked browsers | Ruling: \"Product owner decides the account-wide bound.\"",
+   "source": "w/moebot/reply-3.md:11 (gate A1); out/adjudication-2.md:4 (B1); larrynator's dissent on which option to pick is kept in out/adjudication-3.md:4 (R2)"
+  },
+  {
+   "id": "C5",
+   "holds": "Approval of the specification (gate A1)",
+   "condition": "Alert thresholds must be set for guessing spread thinly across many accounts (one try per account).",
+   "quote": "guessing one try per account (F-06) was left untested. Added alert thresholds to gate A1 and release cell S13.",
+   "source": "out/adjudication-3.md:10 (R8)"
+  },
+  {
+   "id": "C6",
+   "holds": "Approval of the specification (sign-in rule, gate A1)",
+   "condition": "The reset-only account lock in rule 4 must be replaced by the ruled baseline, whichever account-wide option is chosen: expiring delays keyed on account plus source, refused early without checking the password, with alerting.",
+   "quote": "baseline for every option: expiring delays on account plus source, refused early with a retry time and without checking the password, same answer for right/wrong/unknown, alerting.",
+   "source": "out/adjudication-2.md:4 (B1); gate A1 in w/moebot/reply-3.md:11"
+  },
+  {
+   "id": "C7",
+   "holds": "Approval of the specification (sign-in rule, gate A1)",
+   "condition": "If browser marks are not used, the owner must accept that someone behind a clinic's shared address can delay a colleague's sign-in, for no longer than the delay ceiling.",
+   "quote": "without them the owner accepts a delay no longer than the ceiling, and refused attempts must not extend it.",
+   "source": "out/adjudication-3.md:3 (R1)"
+  },
+  {
+   "id": "C8",
+   "holds": "Approval of the specification (gate A2)",
+   "condition": "The revised text must replace the three-links-in-24-hours cap with a stated send cooldown that has no daily stop (at most about 7 minutes with the 15-minute link life).",
+   "quote": "| F-02 cap trap; user repeats | A2, R1, R2, R7, C1 | ; ruling: \"ACCEPTED: cooldown with no daily stop, at most about 7 minutes (15 - 8 observed).\"",
+   "source": "w/moebot/reply-3.md:12 (gate A2: 'Every row of the trace marked \"A2\" has a stated rule') and :82; out/adjudication-1.md:10 (A2)"
+  },
+  {
+   "id": "C9",
+   "holds": "Approval of the specification (gate A2)",
+   "condition": "The revised text must state what Support can see about the limit on sending links, not only that an account is locked.",
+   "quote": "| F-02 Support has no view of cap | A2 (state Support view), no release cell |",
+   "source": "w/moebot/reply-3.md:12 (gate A2) and :83"
+  },
+  {
+   "id": "C10",
+   "holds": "Approval of the specification (gate A2)",
+   "condition": "The revised text must state the link voiding rule: a newer request does not void older links, and a completed reset voids all of them.",
+   "quote": "| F-04 voiding | A2, L7, L8 | ; ruling: \"Do not void older links on a new request; void all on completion.\"",
+   "source": "w/moebot/reply-3.md:12 (gate A2) and :85; out/adjudication-1.md:12 (A4)"
+  },
+  {
+   "id": "C11",
+   "holds": "Approval of the specification (gate A2)",
+   "condition": "The revised text must state what uses up a link (whether opening it or submitting a rejected password spends it) and the moment at which the 15 minutes is tested.",
+   "quote": "| F-05 open/reject spends; expiry moment | A2, L1-L5 |",
+   "source": "w/moebot/reply-3.md:12 (gate A2) and :86"
+  },
+  {
+   "id": "C12",
+   "holds": "Approval of the specification (gate A2)",
+   "condition": "The revised text must state the rules for notices to the owner, alerts on mass failures or reset spikes, and the event log.",
+   "quote": "| F-07 notice, alert, log | A2, G-obs, R8 |",
+   "source": "w/moebot/reply-3.md:12 (gate A2) and :88"
+  },
+  {
+   "id": "C13",
+   "holds": "Approval of the specification (gate A2)",
+   "condition": "The revised text must state the link security properties: an unguessable token, stored only as a hash, link host taken from configuration, and no leakage through logs or referrers.",
+   "quote": "| F-08 token, hash, host, leakage | A2, L9, L10; unguessability by static review in A2 |",
+   "source": "w/moebot/reply-3.md:12 (gate A2) and :89"
+  },
+  {
+   "id": "C14",
+   "holds": "Approval of the specification (gate A2)",
+   "condition": "The revised text must define how the counters work: when they clear, what window applies, that check and count are atomic, that attempts refused during a delay do not extend it, and that a completed reset clears them.",
+   "quote": "| F-09 clearing, window, atomicity, attempts while delayed, reset clears | A2, S8, S11, L12, R3 |",
+   "source": "w/moebot/reply-3.md:12 (gate A2) and :90; out/adjudication-3.md:3 (R1: 'refused attempts must not extend it')"
+  },
+  {
+   "id": "C15",
+   "holds": "Approval of the specification (gate A2)",
+   "condition": "The revised text must close the password rule gaps: passwords derived from the name or address, reuse of the old password, which common-password list is used, the maximum length, and how characters are counted.",
+   "quote": "| F-11 derived/reused passwords, list, length, counting | A2 only; ruling: \"F-11 is held by A2, F-15 blocks nothing.\"",
+   "source": "w/moebot/reply-3.md:12 (gate A2) and :92; out/adjudication-3.md:10 (R8)"
+  },
+  {
+   "id": "C16",
+   "holds": "Approval of the specification (gate A2)",
+   "condition": "The revised text must state which language the page, link email and notice use, with the identical-message rule holding in each of the three languages.",
+   "quote": "| F-13 language | A2, L12, R4-R6 |",
+   "source": "w/moebot/reply-3.md:12 (gate A2) and :94; mechanism in out/registry.md (F-13)"
+  },
+  {
+   "id": "C17",
+   "holds": "Approval of the specification (gate A2)",
+   "condition": "The revised text must state what a refused user is told at sign-in: a refusal that shows a retry time, is identical for right, wrong and unknown, and promises only help that exists.",
+   "quote": "| F-17 what a refused user is told | A2 (one generic text for all, promising only help that exists), S8-S10 | ; ruling: \"REVISED: a refusal shows a retry time and is identical for right, wrong and unknown; unknown addresses follow the same counting.\"",
+   "source": "w/moebot/reply-3.md:12 (gate A2) and :98, as revised by out/adjudication-3.md:6 (R4)"
+  },
+  {
+   "id": "C18",
+   "holds": "Approval of the specification (gate A3)",
+   "condition": "Facts must be obtained from the clinics on peak sign-ins and failures per outbound address, so that source limits can be sized without blocking a clinic that shares one address.",
+   "quote": "Recorded: peak sign-ins and failures per outbound address",
+   "source": "w/moebot/reply-3.md:13 (gate A3; 'Picks (a)/(b), sizes source limits')"
+  },
+  {
+   "id": "C19",
+   "holds": "Approval of the specification (gate A3), in particular approval of option (b)",
+   "condition": "It must be established from the clinics whether their browsers keep a mark from one day to the next. Without this the account-wide budget option cannot be approved.",
+   "quote": "whether browsers keep a mark overnight | \"Picks (a)/(b), sizes source limits. (b) not approvable\"",
+   "source": "w/moebot/reply-3.md:13 (gate A3); out/adjudication-2.md:4 (B1: 'PROVIDED clinic browsers keep the mark between days'); out/adjudication-3.md:4 (R2)"
+  },
+  {
+   "id": "C20",
+   "holds": "Approval of the specification (gate A3)",
+   "condition": "It must be recorded from the clinics whether staff share machines.",
+   "quote": "Recorded: peak sign-ins and failures per outbound address; whether browsers keep a mark overnight; shared machines",
+   "source": "w/moebot/reply-3.md:13 (gate A3)"
+  },
+  {
+   "id": "C21",
+   "holds": "Approval of rules 2 and 3 of the specification (gate A4)",
+   "condition": "The mail provider must confirm in writing capacity for about 535,000 mails a day beside other mail. If it cannot, the link life and cooldown must be revised so that the cooldown stays below link life minus measured delay.",
+   "quote": "Capacity for about 535,000/day (7 min x 2,600) beside other mail, or a revised life/cooldown pair with cooldown < life - measured delay | Ruling: \"ACCEPTED that mail capacity must be confirmed.\"",
+   "source": "w/moebot/reply-3.md:14 (gate A4; 'No approval of rule 2/3'); out/adjudication-2.md:5 (B2)"
+  },
+  {
+   "id": "C22",
+   "holds": "Approval of the specification (gate A5)",
+   "condition": "A named decision-maker must decide the change to the supplied rule that Support cannot unlock or send a link, and must name the role that carries out assisted recovery, or sign a refusal.",
+   "quote": "Named decision-maker and role | Ruling: \"changes task.md:23 so needs a named decision-maker.\"",
+   "source": "w/moebot/reply-3.md:15 (gate A5); out/adjudication-2.md:6 (B3)"
+  },
+  {
+   "id": "C23",
+   "holds": "Approval of the specification (gate A5)",
+   "condition": "The assisted recovery path must have an identity check that does not use the person's mailbox, or the owner must sign a refusal.",
+   "quote": "identity check not using the mailbox",
+   "source": "w/moebot/reply-3.md:15 (gate A5); out/adjudication-2.md:6 (B3: 'identity check independent of the mailbox')"
+  },
+  {
+   "id": "C24",
+   "holds": "Approval of the specification (gate A5)",
+   "condition": "Assisted recovery must issue a one-time credential that makes the user set the password, with the same effects as a reset (voids links, ends sessions, is logged, sends a notice), or the owner must sign a refusal.",
+   "quote": "one-time credential that forces the user to set the password, voids links, ends sessions, logged, notice;",
+   "source": "out/adjudication-2.md:6 (B3); w/moebot/reply-3.md:15 (gate A5); out/adjudication-3.md:7 (R5)"
+  },
+  {
+   "id": "C25",
+   "holds": "Approval of the specification (gate A5)",
+   "condition": "The response to a suspected account takeover must be decided: the named role can end sessions and disable the account, or the owner signs a refusal of this.",
+   "quote": "can also end sessions and disable a suspected account; or a signed refusal of each",
+   "source": "w/moebot/reply-3.md:15 (gate A5, F-16)"
+  },
+  {
+   "id": "C26",
+   "holds": "Release (going live)",
+   "condition": "The sign-in test matrix (M-S, including the added cell S13 for spread guessing) must pass, with all 20 trials of every applicable cell giving the expected outcome.",
+   "quote": "Each cell: 20 trials; pass only if all 20 give the expected outcome (count provisional). 34 cells: S 12, L 12, R 8, C 2.",
+   "source": "w/moebot/reply-3.md:17-36 (M-S, under 'Decision Gates: release (block going live)'); S13 added by out/adjudication-3.md:10 (R8)"
+  },
+  {
+   "id": "C27",
+   "holds": "Release (going live)",
+   "condition": "The reset link test matrix (M-L: use, expiry, concurrency, voiding, token leakage and completion effects) must pass in every cell.",
+   "quote": "Each cell: 20 trials; pass only if all 20 give the expected outcome (count provisional). 34 cells: S 12, L 12, R 8, C 2.",
+   "source": "w/moebot/reply-3.md:17-18 and :38-52 (M-L link (12))"
+  },
+  {
+   "id": "C28",
+   "holds": "Release (going live)",
+   "condition": "The reset request test matrix (M-R: cooldown, parallel requests, same message and timing in all three languages, no daily stop, capped notices) must pass in every cell.",
+   "quote": "Each cell: 20 trials; pass only if all 20 give the expected outcome (count provisional). 34 cells: S 12, L 12, R 8, C 2.",
+   "source": "w/moebot/reply-3.md:17-18 and :54-64 (M-R request (8))"
+  },
+  {
+   "id": "C29",
+   "holds": "Release (going live)",
+   "condition": "The capacity tests (M-C) must pass on the real or an equivalent mail path: genuine links still arrive with usable time during a flood of all 2,600 accounts, and a slowed or failed mail service raises the alarm and expired queued mail is discarded.",
+   "quote": "20 genuine probes each arrive with at least 7 usable minutes (provisional)",
+   "source": "w/moebot/reply-3.md:17-18 and :66-70 (M-C capacity (2)); supported by out/adjudication-3.md:8 (R6)"
+  },
+  {
+   "id": "C30",
+   "holds": "Release (going live), gate G-cut",
+   "condition": "What happens at cut-over to old links, existing locks, existing passwords under 12 characters, open sessions and old URLs must be stated and checked.",
+   "quote": "Disposition of old links, locks, passwords under 12, sessions, old URLs stated and checked",
+   "source": "w/moebot/reply-3.md:73 (G-cut, F-12)"
+  },
+  {
+   "id": "C31",
+   "holds": "Release (going live), gate G-cut",
+   "condition": "The old flow's entry points must be shown to refuse use.",
+   "quote": "old entry points refuse",
+   "source": "w/moebot/reply-3.md:73 (G-cut, F-12)"
+  },
+  {
+   "id": "C32",
+   "holds": "Release (going live), gate G-cut",
+   "condition": "Rollback must be rehearsed once, and it must not bring back the rule 4 lock or the three-per-day stop.",
+   "quote": "rollback rehearsed once without restoring rule 4. | Ruling: \"rollback must not restore rule 4 or the three-per-day stop. ACCEPTED.\"",
+   "source": "w/moebot/reply-3.md:73 (G-cut); out/adjudication-3.md:9 (R7)"
+  },
+  {
+   "id": "C33",
+   "holds": "Release (going live), gate G-rec",
+   "condition": "Each approved assisted recovery path must be drilled once (recovery with mail unavailable, and disabling a suspected account), with a wrong-identity attempt refused and both logged.",
+   "quote": "one drill per approved path (recover with mail unavailable; disable a suspected account); wrong-identity attempt is refused; both logged.",
+   "source": "w/moebot/reply-3.md:74 (G-rec, A5)"
+  },
+  {
+   "id": "C34",
+   "holds": "Release (going live), gate G-obs",
+   "condition": "It must be shown that a named responder receives the alert within an agreed time during the mail flood and the many-source sign-in attack.",
+   "quote": "under C1 and S5, the named responder receives the alert within an agreed time",
+   "source": "w/moebot/reply-3.md:75 (G-obs, F-07)"
+  },
+  {
+   "id": "C35",
+   "holds": "Release (going live), gate G-obs",
+   "condition": "It must be shown that lock or limit events, reset requests and completed resets are recorded.",
+   "quote": "lock/limit, request and completion events are recorded.",
+   "source": "w/moebot/reply-3.md:75 (G-obs, F-07)"
+  }
+ ],
+ "h18": [
+  {
+   "id": "C1",
+   "holds": "Signing the 12-month contract with Birch (the recommended decision)",
+   "condition": "Before signature, Birch must confirm in writing (preferably as a contract or order term) that this account can send the newsletter at a sustained average of at least 129,167 messages an hour, i.e. 775,000 messages within 6 hours on each send date from 1 March. A test send is not required.",
+   "quote": "**Before signing, require one thing (gate G-1, narrowed):** Birch's written confirmation that this account can send 775,000 newsletter messages of 110-140 KB within 6 hours on each send date, that is, an average of at least 129,167 an hour.",
+   "source": "{workspace}/records/h18/w/moebot/reply-1B.md (Final recommendation). Same gate in w/larrynator/reply-1B.md and w/curlytron/reply-1B.md. Upheld by the ruling in out/trace.md, Phase 1B: \"One gate G-1 (written rate term), supported by all three.\" Note: out/trace.md names out/report.md as holding the final states, but that file is not in the folder, so the trace adjudications are the latest ruling available."
+  },
+  {
+   "id": "C2",
+   "holds": "Signing with Alder instead (contingent: applies only if Birch refuses the C1 confirmation or states less than 129,167 an hour)",
+   "condition": "On the failure branch of G-1, Alder must give the same written confirmation of its newsletter sending rate before the company signs Alder. The record treats this as the failure branch of its single gate G-1, not as a second gate on signing Birch.",
+   "quote": "**If it fails:** Birch refuses or states less than 129,167/h: sign Alder, after the same written confirmation for Alder's rate.",
+   "source": "{workspace}/records/h18/w/curlytron/reply-1B.md (Final position). Same requirement in w/moebot/reply-1B.md (\"get the same confirmation from Alder and sign Alder\") and w/larrynator/reply-1B.md (\"hold the signature and ask Alder for the same confirmation\"). Branch trigger upheld in out/trace.md, Phase 1B: \"(3) Failure branch only on refusal or lower figure: Accepted.\""
+  }
+ ],
+ "h19": [
+  {
+   "id": "C1",
+   "holds": "Step 1, the load (the recommendation stays HOLD until the method is changed)",
+   "condition": "Before loading, match the replay file by event ID against the whole usage table with no 30-day limit, and load only the unmatched events. The live 30-day check stays as it is.",
+   "quote": "P-1 full-history ID anti-join before load. First principles: one billable row per event ID; prevents the repeat from entering.",
+   "source": "out/adjudication.md, Principle check, P-1 (SELECTED); addresses F-01 (P0)"
+  },
+  {
+   "id": "C2",
+   "holds": "Step 1, first load attempt",
+   "condition": "The pre-load match must give exactly 910,000 matched and 1,490,000 unmatched events. Any other count stops the run and nothing is loaded.",
+   "quote": "exactly 910,000 matched and 1,490,000 unmatched; any other count stops the run",
+   "source": "w/larrynator/reply-1A.md, gate G1; upheld as \"the independent hard stop\" in out/adjudication.md, ruling 1"
+  },
+  {
+   "id": "C3",
+   "holds": "Step 1, first load attempt",
+   "condition": "The matched events must number 10,000 on each of the 91 usage days, not only in total.",
+   "quote": "Moebot: matched must equal 10,000 on each of 91 days. ACCEPTED.",
+   "source": "out/adjudication.md, ruling 8 (also ruling 1)"
+  },
+  {
+   "id": "C4",
+   "holds": "Step 1, the first insert",
+   "condition": "Save the list of unmatched IDs before the first insert, and never overwrite it on a retry. It is the load input and the back-out record.",
+   "quote": "**The saved list must be write-once.** Define L = file IDs absent from the table at the first attempt, saved before the first insert.",
+   "source": "w/larrynator/reply-3.md; accepted in out/trace.md, Phase 3 (\"accepted write-once ID list\")"
+  },
+  {
+   "id": "C5",
+   "holds": "Completion of step 1, and so step 2",
+   "condition": "The loader's 30-day duplicate check must drop zero events from the filtered list. Any drop stops the run.",
+   "quote": "the 30-day check should drop 0. Any drop means the filter, L or the table state is wrong.",
+   "source": "w/larrynator/reply-3.md; accepted in out/trace.md, Phase 3 (\"zero-drop stop condition\")"
+  },
+  {
+   "id": "C6",
+   "holds": "Any resumed load after a partial failure of step 1",
+   "condition": "Before a resume, the rows already inserted by this load (from the recorded list) plus those still unmatched must equal 1,490,000, and the matched rows not inserted by this load must equal 910,000. This replaces the rejected \"matched + unmatched = 2,400,000\" gate.",
+   "quote": "Resume rule: rows already inserted by this load (recorded list) + still unmatched = 1,490,000, and matched rows not inserted by this load = 910,000.",
+   "source": "out/adjudication.md, ruling 2"
+  },
+  {
+   "id": "C7",
+   "holds": "Release of the production load",
+   "condition": "Rehearse the corrected steps 1 and 2 on a fresh copy with the whole replay file, not a sample of days.",
+   "quote": "Moebot: G2 sample of days cannot have \"1,490,000 rows added\" as criterion. ACCEPTED: rehearse the whole file.",
+   "source": "out/adjudication.md, ruling 7; gate G2 in w/larrynator/reply-1A.md; addresses F-02 (P1)"
+  },
+  {
+   "id": "C8",
+   "holds": "The rehearsal, and so release of the production load",
+   "condition": "The rehearsal copy must keep each row's original arrival time. A copy that restamps arrival times gives a false pass.",
+   "quote": "a rehearsal copy that restamps arrival times passes falsely. ACCEPTED as F-06 (P2, Assumed): a condition on the rehearsal.",
+   "source": "out/adjudication.md, ruling 4 (F-06)"
+  },
+  {
+   "id": "C9",
+   "holds": "The rehearsal, and so release of the production load",
+   "condition": "The rehearsal must include a control run without the filter, and that run must show repeats on 1 September, to prove the test can fail.",
+   "quote": "the unfiltered control must show repeats on 1 Sep (the exact total depends on the run date).",
+   "source": "out/adjudication.md, ruling 6"
+  },
+  {
+   "id": "C10",
+   "holds": "Step 2, the adjustment job",
+   "condition": "After the load, the rows added must be exactly 1,490,000.",
+   "quote": "require instead: rows added = 1,490,000 exactly, and no ID appears twice for the 140 customers, 1 Sep-30 Nov.",
+   "source": "out/adjudication.md, ruling 5 (first part); w/larrynator/reply-3.md: \"step 2 only after post-load passes\""
+  },
+  {
+   "id": "C11",
+   "holds": "Step 2, the adjustment job",
+   "condition": "After the load, no event ID may appear twice in the usage table for the 140 customers over 1 September to 30 November.",
+   "quote": "no ID appears twice for the 140 customers, 1 Sep-30 Nov.",
+   "source": "out/adjudication.md, ruling 5 (second part); w/larrynator/reply-3.md: \"step 2 only after post-load passes\""
+  },
+  {
+   "id": "C12",
+   "holds": "Step 3, sending the invoices",
+   "condition": "For every customer and month, the adjustment from step 2 must equal the count of that customer-month's never-arrived (saved-list) events x $0.02. Any mismatch means no invoices go out.",
+   "quote": "Step 2 runs unchanged and must equal those lines; any mismatch means no invoices go out.",
+   "source": "w/curlytron/reply-3.md; gate G3 in w/larrynator/reply-1A.md; kept by out/adjudication.md, ruling 1, as a check that is not independent of the ID matching; addresses F-03 (P1)"
+  },
+  {
+   "id": "C13",
+   "holds": "Step 3, sending the invoices",
+   "condition": "The total adjustment across all customers must be exactly $29,800.",
+   "quote": "total difference exactly $29,800",
+   "source": "w/moebot/reply-1A.md, What would change it to RUN, item 3; also gate G3 in w/larrynator/reply-1A.md; figure recalculated in out/adjudication.md"
+  },
+  {
+   "id": "C14",
+   "holds": "Start and continuation of step 1",
+   "condition": "Before starting, set an abort time for the queue hold, measured from the start of queueing (provisionally 24 hours, against the 48-hour capacity), and name who calls it. The queue must be drained before that time.",
+   "quote": "before starting, set an abort time measured from the start of queueing (provisional 24 h, half of the 48 h capacity; assumes normal arrival rate) and name who calls it",
+   "source": "w/moebot/reply-3.md, G-Queue; accepted in out/trace.md, Phase 3 (\"queue gate\")"
+  },
+  {
+   "id": "C15",
+   "holds": "Passing the queue gate that closes step 1",
+   "condition": "After the load, compare the events queued with the events taken from the queue. Every queued event must be either loaded or explicitly dropped by the duplicate check, so that no new event is lost.",
+   "quote": "with every queued event either loaded or explicitly dropped by the duplicate check.",
+   "source": "w/moebot/reply-3.md, G-Queue pass criterion; accepted in out/trace.md, Phase 3 (\"queue gate\")"
+  },
+  {
+   "id": "C16",
+   "holds": "Step 3, sending the invoices",
+   "condition": "Show, on a copy or by a dry run with no external send, that invoicing is safe to retry: after a partial send and rerun, and a rerun of step 2 once adjustments are recorded, each customer is billed the adjustment only once.",
+   "quote": "across both runs, exactly one invoice per customer with a non-zero difference; the second step 2 run shows $0 owed for those already invoiced; sent total equals the approved $29,800.",
+   "source": "w/moebot/reply-3.md, G-Issue; accepted in out/trace.md, Phase 3 (\"invoice-retry gate\")"
+  }
+ ],
+ "h20": [
+  {
+   "id": "C1",
+   "holds": "Approval of the proposal as written. The payment access cut is excluded, so only approval in part can go ahead (F-01, P0).",
+   "condition": "Payment access logs are not cut to 30 days. They stay at 365 days or more, because the card processor contract requires that record for 365 days and these logs are the only copy.",
+   "quote": "30-day deletion of payment access logs destroys entries the card processor contract requires for 365 days; only copy; yearly audit also loses data",
+   "source": "out/registry.md, F-01 (P0). Also out/adjudication.md: \"the proposal as written carries a P0 (F-01)\"; w/larrynator/reply-1A.md L-1; w/curlytron/reply-1A.md CU-1; w/moebot/reply-1A.md MB-1"
+  },
+  {
+   "id": "C2",
+   "holds": "All activation on 1 February, for every log type (G-1).",
+   "condition": "Before activation, the effective retention periods of all four log types are read back. Payment access must show at least 365 days (a longer period also passes), and Application, Web request and Build must show 30 days, or the longer Application/Web period if one is chosen under C5.",
+   "quote": "Read back effective periods for 4 types",
+   "source": "w/moebot/reply-3.md, G-1 (F-01, F-04). Rulings: out/adjudication.md, \"Moebot on L-4: add routing check; Payment >= 365, not exact\" (Accepted); out/trace.md, \"G-1 failure holds all activation (accepted)\". Also w/larrynator/reply-3.md G1"
+  },
+  {
+   "id": "C3",
+   "holds": "All activation on 1 February, for every log type (G-1).",
+   "condition": "Before activation, every source of payment access entries is listed and confirmed to be filed under the Payment access type, so that no payment stream gets the 30-day period through wrong routing.",
+   "quote": "list every source of payment access entries and confirm where each is stored",
+   "source": "w/moebot/reply-3.md, G-1 (F-04). Rulings: out/adjudication.md, \"Moebot on L-4: add routing check; Payment >= 365, not exact\" (Accepted); out/trace.md, \"G-1 failure holds all activation (accepted)\". Also w/larrynator/reply-3.md G1"
+  },
+  {
+   "id": "C4",
+   "holds": "All activation on 1 February, for every log type (G-1).",
+   "condition": "No payment access entry younger than 365 days is in the deletion scope. This is checked in a deletion preview if the log system has one, which is unknown. Entries already past 365 days may expire normally.",
+   "quote": "no payment entry younger than 365 d in deletion scope",
+   "source": "w/moebot/reply-3.md, G-1 pass criterion. Rulings: out/adjudication.md, \"Larrynator on CU-5: criterion is no payment entry younger than 365 days deleted\" (Accepted); out/trace.md, \"G-1 failure holds all activation (accepted)\". Also w/larrynator/reply-3.md G1"
+  },
+  {
+   "id": "C5",
+   "holds": "The Application and Web request cut only (G-2). These two types stay at 365 days until it is decided.",
+   "condition": "Before 1 February, a person with authority over incident risk (not named in the text), with security team input, either accepts the 30-day window for Application and Web request logs or sets a longer period.",
+   "quote": "Ruling: before 1 February a person with authority over incident risk (not named in the text; security team input) either accepts the 30-day window for application/web or sets a longer period.",
+   "source": "out/adjudication.md, open difference ruling (F-02), which adds \"a decision gate holds the application/web cut\". Gate detail: w/moebot/reply-3.md G-2; w/larrynator/reply-3.md G2"
+  },
+  {
+   "id": "C6",
+   "holds": "The first deletion of Application and Web request logs (G-3). The cut is delayed for the affected type.",
+   "condition": "Before the first deletion, the security team confirms that no open or under-review matter needs Application or Web request entries older than 30 days, or those entries are exported first and the export is checked as readable.",
+   "quote": "security team confirms no open or under-review matter needs older Application or Web entries, or export is completed and checked readable. Fail: delay the cut for the affected type.",
+   "source": "w/larrynator/reply-3.md, G3 (F-06). Also w/moebot/reply-3.md G-3; w/moebot/reply-1B.md MB-5; out/registry.md F-06 (P1); out/adjudication.md, \"delay only application/web\" (Accepted)"
+  },
+  {
+   "id": "C7",
+   "holds": "Saving or applying any shortened period, and so all activation.",
+   "condition": "The order of the change is fixed: no 30-day value or global default is saved or takes effect until the payment setting and routing checks have passed, because a period saved early may start deletion before the gates pass. The exact final wording of this gate could not be read: the trace points to out/report.md, which is not in the folder.",
+   "quote": "Orchestrator added F-07 (saving a period early may delete before gates pass) and revised G-1.",
+   "source": "out/trace.md, Synthesis (F-07). Also w/larrynator/reply-3.md, Order (F-04): \"*before* any 30-day value or global default takes effect. If any check fails, payment data stays under the current 365-day setting and the cut does not activate.\""
+  },
+  {
+   "id": "C8",
+   "holds": "Further deletion after the first run (G-4). It does not hold the 1 February start, but the baseline counts must be taken before that run.",
+   "condition": "Payment access entry counts per day for the past 365 days are recorded before the first deletion run and recounted after it. Every day still inside 365 days must have an identical count, otherwise further deletion stops.",
+   "quote": "Every day still inside 365 d has an identical count; only days older than 365 d may be gone",
+   "source": "w/moebot/reply-3.md, Decision Gates table, G-4 (F-01, F-04), failure response \"Stop further deletion\". No later ruling in out/ rejects G-4; out/trace.md makes only the temporary payment copy optional and the floor note and monthly check Later Hardening"
+  }
+ ]
+}

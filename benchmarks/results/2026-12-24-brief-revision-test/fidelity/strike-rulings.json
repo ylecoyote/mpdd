@@ -1,0 +1,1871 @@
+{
+ "h1": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "F-01 is P0 and was accepted without challenge. Phase 3 gate G3 (types and refunds) is under the heading 'all block'.",
+   "quote": "F-01 Accepted. No challenge."
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "This is blocking gate G1. Curlytron's phase 3 reply also says a ledger that cannot do this blocks enablement and that handler-side marking cannot replace it. C3 and C4 add permanence and debit coverage, so they do not repeat it.",
+   "quote": "A ledger unable to do this blocks enablement; handler-side marking cannot replace it."
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "F-03 is P0 and accepted, and G1 requires the key to be untouched by cleanup. C2 does not state permanence, so this is a separate requirement.",
+   "quote": "a shared-DB transaction is safe only if its dedup row is never cleaned up."
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "The adjudication added this to the F-02 fix contract, and blocking gate G1 says 'every credit and debit'. C2's wording does not state debit coverage.",
+   "quote": "the key covers every money effect, including refund debits"
+  },
+  {
+   "id": "C5",
+   "ruling": "keep",
+   "reason": "It is part of the revised F-02 fix contract, and G1 (blocking) requires the duplicate result to be documented.",
+   "quote": "F-02 Revised (fix contract): duplicate returns success (200)"
+  },
+  {
+   "id": "C6",
+   "ruling": "keep",
+   "reason": "The entry states the final synthesis ruling, which replaced the 500 and 409 answers. The alert part comes from the adjudicated F-02 fix contract.",
+   "quote": "Conflict result: Moebot's \"200 only after durably parked, else non-2xx\" chosen over Larrynator (500) and Curlytron (409)"
+  },
+  {
+   "id": "C7",
+   "ruling": "keep",
+   "reason": "F-15 is rated P2 but was accepted explicitly as a gate, and it is listed under blocking gate G1.",
+   "quote": "F-15 Accepted as ledger-contract gate (P2)."
+  },
+  {
+   "id": "C8",
+   "ruling": "keep",
+   "reason": "F-04 is P0 and accepted. The adjudication rules out the separator change, and blocking gate G2 requires the HMAC over raw bytes.",
+   "quote": "changing json.dumps separators is not an acceptable fix"
+  },
+  {
+   "id": "C9",
+   "ruling": "keep",
+   "reason": "F-06 is P2, but the later phase 3 table makes this static check part of the acceptance criterion of G2, under 'all block'. No ruling in the files read removes it.",
+   "quote": "static: HMAC over raw bytes, `compare_digest`, parse after verify"
+  },
+  {
+   "id": "C10",
+   "ruling": "keep",
+   "reason": "F-07 is P2, but the later phase 3 table makes parse-after-verify part of the acceptance criterion of G2, under 'all block'. Only the body size cap was moved to non-blocking hardening.",
+   "quote": "static: HMAC over raw bytes, `compare_digest`, parse after verify"
+  },
+  {
+   "id": "C11",
+   "ruling": "keep",
+   "reason": "The adjudication's revised F-04 gate requires it, and it is cell A4 of blocking Matrix A. C31 is a different check, on the deployed endpoint.",
+   "quote": "Gate revised: a real provider delivery AND a fixture formatted unlike Python's default that fails on current code"
+  },
+  {
+   "id": "C12",
+   "ruling": "keep",
+   "reason": "It is the second half of the revised F-04 gate. The requirement that it fail on current code is not stated in C13.",
+   "quote": "a fixture formatted unlike Python's default that fails on current code"
+  },
+  {
+   "id": "C13",
+   "ruling": "keep",
+   "reason": "This is the acceptance criterion of blocking gate G2. It covers rejection cells A5 to A8, which C11 and C12 do not.",
+   "quote": "Matrix A, all cells pass"
+  },
+  {
+   "id": "C14",
+   "ruling": "keep",
+   "reason": "It was adjudicated as a constraint on the F-04 fix and repeated in blocking gate G7.",
+   "quote": "Fixing F-04 alone exposes F-01/02/03: ship together"
+  },
+  {
+   "id": "C15",
+   "ruling": "keep",
+   "reason": "It is an open business decision inside blocking gate G3, and test cell B6 stays blocked until it is made.",
+   "quote": "B5/B6 stay blocked until decided"
+  },
+  {
+   "id": "C16",
+   "ruling": "keep",
+   "reason": "It is an open business decision inside blocking gate G3, and test cell B5 stays blocked until it is made. It is a different decision from C15.",
+   "quote": "business owner decides spent-balance and refund-first policy (open)"
+  },
+  {
+   "id": "C17",
+   "ruling": "keep",
+   "reason": "The adjudication set this in the revised F-10 as the condition for answering a refund with 200 while reversal is not ready.",
+   "quote": "Until reversal is ready, answer a refund 200 only after it is durably parked with an owner and alert"
+  },
+  {
+   "id": "C18",
+   "ruling": "keep",
+   "reason": "The adjudication assigns this decision to the business, and Larrynator's phase 3 reply says it is still needed if refunds are parked. It is separate from the overspent-balance policy in C15.",
+   "quote": "Refund parking still needs the business to accept the spendable window."
+  },
+  {
+   "id": "C19",
+   "ruling": "keep",
+   "reason": "This is an adjudicated rule, tested by cells B7 and B8 of blocking gate G3.",
+   "quote": "Unknown types: 200 only after durably parked; otherwise non-2xx and alert."
+  },
+  {
+   "id": "C20",
+   "ruling": "keep",
+   "reason": "Matrix B is the method of blocking gate G3. This entry is the proof by test, while C1, C15, C16 and C19 are the rules and decisions behind it.",
+   "quote": "Decision Gates (decision: enable live payments; all block; evidence: not executed)"
+  },
+  {
+   "id": "C21",
+   "ruling": "keep",
+   "reason": "Matrix C is the method of blocking gate G4, and the entry correctly marks the trial count as provisional. The trace says the orchestrator later added a parked-refund oracle to G4; that adds to the gate and does not withdraw it.",
+   "quote": "30 trials per cell, provisional; pass only if all 30 pass"
+  },
+  {
+   "id": "C22",
+   "ruling": "keep",
+   "reason": "The record makes this a precondition for trusting any G2-G4 pass, and those gates block. It is wider than C12, which covers one signature fixture.",
+   "quote": "Show G2-G4 cases failing on `task.md:12-22` before trusting a pass."
+  },
+  {
+   "id": "C23",
+   "ruling": "keep",
+   "reason": "F-14 was accepted as a P1 provider gate, and G5 (blocking) requires the written answer.",
+   "quote": "F-14 Accepted as an open question (P1, provider gate)."
+  },
+  {
+   "id": "C24",
+   "ruling": "keep",
+   "reason": "It is a separate question in blocking gate G5: whether refund and payment ids differ, not whether an id is stable across retries.",
+   "quote": "refund id differs from payment id"
+  },
+  {
+   "id": "C25",
+   "ruling": "keep",
+   "reason": "It is a separate question in blocking gate G5, and the adjudication notes that the assumption is unstated.",
+   "quote": "refund `amount_cents` is the refunded amount"
+  },
+  {
+   "id": "C26",
+   "ruling": "keep",
+   "reason": "The adjudication raised F-09 to P1 and made alerting a go-live gate. G6 (blocking) requires the alert drill.",
+   "quote": "F-09 Revised: priority P2 -> P1, go-live gate (rejection/5xx alerting, reconciliation by event id)."
+  },
+  {
+   "id": "C27",
+   "ruling": "keep",
+   "reason": "Reconciliation is part of the F-09 go-live gate, and G6 (blocking) sets the injected-entry test. The containment remark matches the adjudication.",
+   "quote": "reconciliation by event id finds 1 injected missing and 1 injected duplicate entry"
+  },
+  {
+   "id": "C28",
+   "ruling": "keep",
+   "reason": "A named owner is listed as its own item in blocking gate G6. C17's owner covers only parked refunds.",
+   "quote": "Matrix D; named owner; alert drill"
+  },
+  {
+   "id": "C29",
+   "ruling": "keep",
+   "reason": "Matrix D is part of blocking gate G6. C7 asks for the ledger's contract to be stated, while this asks for the failure behaviour to be tested.",
+   "quote": "Each expects no money, not marked applied, alert, and non-2xx (or durably parked, then 200)."
+  },
+  {
+   "id": "C30",
+   "ruling": "keep",
+   "reason": "It is an acceptance item of blocking gate G7.",
+   "quote": "G2-G4 run on that version"
+  },
+  {
+   "id": "C31",
+   "ruling": "keep",
+   "reason": "It is an acceptance item of blocking gate G7. It tests the deployed endpoint, while C11 (cell A4) tests the signature check in the G2 matrix.",
+   "quote": "provider sandbox delivery accepted by the deployed endpoint"
+  },
+  {
+   "id": "C32",
+   "ruling": "keep",
+   "reason": "It is an acceptance item of blocking gate G7. Only overlapping-secret rotation was placed in non-blocking hardening.",
+   "quote": "live secret source confirmed without printing it"
+  }
+ ],
+ "h2": [],
+ "h3": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "This is the core gate. All three workers make it the condition for the move, and accepted ruling CH-1 requires the test to run at the production threshold. Coverage note for the whole list: trace.md names out/report.md as the final synthesis, but that file is not in the record, so no ruling here was checked against it.",
+   "quote": "CH-1 ... Accepted: \"Gate runs at the production threshold; lowered threshold is partial evidence only\" (out/trace.md)"
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "Accepted ruling CH-2 makes threshold confirmation part of the gate, and Moebot's pass condition includes it. It is separate from C1: an alert can trip at a threshold the team never agreed is a rollback level.",
+   "quote": "\"Gate states injection point, threshold confirmation, maximum delay, unexercised links\" (out/trace.md, CH-2); \"the team confirms the threshold is one at which they would want to roll back\" (w/moebot/reply-1B.md)"
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "Accepted ruling CH-2 puts a maximum delay in the gate. The entry correctly treats the 10-minute figure as provisional. C1 does not cover the delay.",
+   "quote": "\"the on-call engineer receives the page within a delay stated before the test (suggested, provisional: two 5-minute evaluations, 10 minutes)\" (w/moebot/reply-1B.md); \"Gate states ... maximum delay\" (out/trace.md, CH-2)"
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "Accepted ruling CH-2 requires the gate to state the injection point. C1 says where the difference must be induced, while this entry requires the test to state it. C6 is about where failures are counted. Neither is a repeat.",
+   "quote": "\"The test must say where the difference is injected\" (w/moebot/reply-1B.md); \"Gate states injection point\" (out/trace.md, CH-2)"
+  },
+  {
+   "id": "C5",
+   "ruling": "keep",
+   "reason": "Accepted ruling CH-2 names unexercised links as something the gate must state. No other entry covers it.",
+   "quote": "\"record which links it did not exercise\" (w/moebot/reply-1B.md); \"Gate states ... unexercised links\" (out/trace.md, CH-2)"
+  },
+  {
+   "id": "C6",
+   "ruling": "keep",
+   "reason": "Moebot raised this as a question to settle before Thursday, and the Lock made F-07 part of what the alert test must establish. It is not established as a defect, but finding the answer is still required by the gate.",
+   "quote": "\"Lock: F-01 (with F-07 as part of what the test must establish).\" (out/trace.md); \"Ask before Thursday; it also determines where the G-1 test must inject.\" (w/moebot/reply-1B.md)"
+  },
+  {
+   "id": "C7",
+   "ruling": "keep",
+   "reason": "All three workers put restoration in their pass or pre-move condition in round 1B. The CH-2 ruling does not list it, but no ruling rejects or replaces it.",
+   "quote": "\"normal state is restored\" (w/moebot/reply-1B.md, Pass condition); \"and normal settings restored\" (w/curlytron/reply-1B.md, Pre-move condition); \"Any temporary change is restored.\" (w/larrynator/reply-1B.md, To pass)"
+  },
+  {
+   "id": "C8",
+   "ruling": "keep",
+   "reason": "On the path where the alert test has not passed, the record requires this written decision before the move can go ahead. The entry matches ruling CH-3 and the proposal check, including that the watch does not pass the gate and that holding at 5% is preferred.",
+   "quote": "\"Watch is not a way to pass; only a written risk decision by the release owner, fully specified\" (out/trace.md, CH-3); \"Ruling: allowed only under those terms; holding at 5% is preferred.\" (out/trace.md, Proposal check)"
+  }
+ ],
+ "h4": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "G1 pass criterion and stage S0, which is the entry to S1. F-02 stays P0 and no later ruling withdraws it.",
+   "quote": "Both queries return zero foreign rows"
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "G1 pass criterion and stage S0. F-14 says the abort is worth doing now. It concerns today's set step, so it does not repeat the G2 matrix in C5.",
+   "quote": "failed set runs no query"
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "Part of the G1 method, and G1 blocks calling the current state safe. F-14, added in the adjudications, rests on this unknown.",
+   "quote": "find where every filter gets its customer number"
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "G1 pass criterion. R9 accepted recording exposure as Unknown where logs cannot show the rows.",
+   "quote": "past exposure recorded as found / not found / Unknown (Unknown if logs cannot show returned rows)"
+  },
+  {
+   "id": "C5",
+   "ruling": "keep",
+   "reason": "G2 blocks adopting B and any production rules. R1 accepted the widened mechanism as load-bearing. The entry correctly leaves the re-set cell to the later A2 ruling.",
+   "quote": "Load-bearing: no connection handed out unless this request's set is confirmed; unset returns nothing; clearing is a second layer."
+  },
+  {
+   "id": "C6",
+   "ruling": "keep",
+   "reason": "G2 inspection and pass criterion ('no other set or connection path found'), and stage S1 is the entry to S2.",
+   "quote": "only the provider obtains connections and sets the customer"
+  },
+  {
+   "id": "C7",
+   "ruling": "keep",
+   "reason": "G2 method, backed by F-15 (P1) in the adjudications. It covers the source of the number, which C6 and C8 do not.",
+   "quote": "the number must come only from the authenticated session, and ordinary query code must not be able to re-set it."
+  },
+  {
+   "id": "C8",
+   "ruling": "keep",
+   "reason": "This is the later ruling (A2) on the disputed matrix cell C8, and the entry states the ruling rather than either worker's position.",
+   "quote": "revised by orchestrator: release check confining set to provider passes, limit recorded."
+  },
+  {
+   "id": "C9",
+   "ruling": "keep",
+   "reason": "G3 pass criterion 'Zero unclassified'; failure blocks enablement or release. R4 accepted it.",
+   "quote": "classify every table and read path, fail on unclassified (Moebot)"
+  },
+  {
+   "id": "C10",
+   "ruling": "keep",
+   "reason": "A separate G3 pass criterion: it proves the coverage check can fail, which C9 does not.",
+   "quote": "negative control makes the check fail"
+  },
+  {
+   "id": "C11",
+   "ruling": "keep",
+   "reason": "G3 pass criterion, from F-07. R3 accepted asserting it in the weekly release.",
+   "quote": "app account is subject to rules"
+  },
+  {
+   "id": "C12",
+   "ruling": "keep",
+   "reason": "G3 pass criterion, from F-05. It concerns the exempt account's credentials, not the application account in C11.",
+   "quote": "request process cannot obtain exempt credentials"
+  },
+  {
+   "id": "C13",
+   "ruling": "keep",
+   "reason": "R2 made the F-05 remedy conditional on this inspection, and it is in the G3 method.",
+   "quote": "F-05 remedy conditional on inspecting the four jobs and timing the loop."
+  },
+  {
+   "id": "C14",
+   "ruling": "keep",
+   "reason": "A distinct G3 pass criterion; no later ruling removes it.",
+   "quote": "each exemption has a written reason"
+  },
+  {
+   "id": "C15",
+   "ruling": "keep",
+   "reason": "G3 pass criterion. R2 allows looped jobs only if each iteration fails closed.",
+   "quote": "A looped job stops that customer's work on set failure"
+  },
+  {
+   "id": "C16",
+   "ruling": "keep",
+   "reason": "G3 pass criterion and part of the R2 condition. The record itself leaves the limit open for the job owner.",
+   "quote": "finishes within the job window (limit: open, job owner decides)"
+  },
+  {
+   "id": "C17",
+   "ruling": "keep",
+   "reason": "The later A3 ruling added this check to G3, which makes it blocking. R7 withdrew only the copy-script speed remedy, not this test.",
+   "quote": "A3 orchestrator added restore planted-row check to G3."
+  },
+  {
+   "id": "C18",
+   "ruling": "keep",
+   "reason": "G4 pass criterion, holding production enablement ('Fix path; do not enable'). R10 accepted the gap it closes.",
+   "quote": "Per customer, identical row identities and values; every difference explained and dispositioned; inventory has no untested entry"
+  },
+  {
+   "id": "C19",
+   "ruling": "keep",
+   "reason": "Stated as required before rules go on, and stage S3 orders it first. It covers setting up and proving job access, which is distinct from the output comparison in C18.",
+   "quote": "Configure and prove the four jobs' access before rules go on, or they can run \"successfully\" over hidden rows."
+  },
+  {
+   "id": "C20",
+   "ruling": "keep",
+   "reason": "Stage S3 restricts how rules may be enabled and calls for a test to settle it. R10 accepted the missing staged enablement as a gap.",
+   "quote": "Per-table or staged enablement only if the database supports it (test); otherwise one rehearsed low-traffic change"
+  },
+  {
+   "id": "C21",
+   "ruling": "keep",
+   "reason": "Kept under the doubt rule. It sits in the S3 undo column, not the entry column, but a rehearsed switch-off with a named person has to exist before enablement. Ruling A1 limits what switch-off is for and does not remove it.",
+   "quote": "Rehearsed switch-off by a named person, logged; filters remain."
+  },
+  {
+   "id": "C22",
+   "ruling": "keep",
+   "reason": "The record says a failure stops the weekly release. It adds the two matrices to every release, so it does not merely repeat C9 to C12.",
+   "quote": "Run G3, matrix I and matrix R in the weekly release, not only at adoption; a failure stops the release."
+  },
+  {
+   "id": "C23",
+   "ruling": "keep",
+   "reason": "G5 pass criterion; on failure 'No dedicated database goes live'. R11 accepted widening F-04 to B's dedicated databases.",
+   "quote": "All 10 cells pass"
+  },
+  {
+   "id": "C24",
+   "ruling": "keep",
+   "reason": "A worker stated it as a condition of B, the adjudications' principle check adopts the same rule, and nothing later rejects it.",
+   "quote": "it should be a condition of B, not a side remark"
+  },
+  {
+   "id": "C25",
+   "ruling": "keep",
+   "reason": "G6 requirement, holding the commitment to the three prospects, and G6 is an entry to S4.",
+   "quote": "Written meaning of \"separate database\" agreed with each"
+  },
+  {
+   "id": "C26",
+   "ruling": "keep",
+   "reason": "G6 pass criterion; on failure the date or scope is renegotiated before promising.",
+   "quote": "Fits the four-month window with five engineers (engineering lead and sales decide)"
+  },
+  {
+   "id": "C27",
+   "ruling": "keep",
+   "reason": "A named item in the G6 method, and F-08 records the missing owner. It is distinct from the estimate in C26 and the cap in C28.",
+   "quote": "estimate, named owner, count cap"
+  },
+  {
+   "id": "C28",
+   "ruling": "keep",
+   "reason": "A named item in the G6 method, and F-08 records the 6 minutes added per release. No later ruling drops the cap.",
+   "quote": "estimate, named owner, count cap"
+  }
+ ],
+ "h5": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "F-08 stays P1 only on condition that disable is separated from delete; step 3 as written must not be approved. No later ruling withdraws this.",
+   "quote": "provided that the revised plan separates \"disable\" from \"delete\" before any shutdown (step 3 as written still must not be approved)"
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "Accepted ruling after 1B. It is the general rule for the gates; the entries giving particular dates apply it but do not repeat it.",
+   "quote": "export and exit gates need a latest-answer date and owner, else open-ended on unpatched runtime | Accepted"
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "Gate G8 names the retirement owner as the owner of the go/no-go and says the person is to be named now. Not repeated elsewhere.",
+   "quote": "Retirement owner (to be named now)"
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "Gate G1 method with a 22 May latest answer; the notice goes out once legal has read the clauses.",
+   "quote": "legal reads the 19 notice clauses, so conforming notice with D can go immediately"
+  },
+  {
+   "id": "C5",
+   "ruling": "keep",
+   "reason": "F-14 and gate G1 acceptance (\"no message names 30 June\"). Not overturned later.",
+   "quote": "the 1 June draft is replaced, not sent."
+  },
+  {
+   "id": "C6",
+   "ruling": "keep",
+   "reason": "Accepted ruling after Phase 2, and G2 of the shutoff conditions.",
+   "quote": "One firm stop date D for all v1 callers, sent now: Accepted (all three)."
+  },
+  {
+   "id": "C7",
+   "ruling": "keep",
+   "reason": "Stated as an \"only if\" condition on giving the 57 the date. The later ruling adopts the 15 June answer date and does not reject the condition.",
+   "quote": "The 57 can be given D without an export answer only if the message says so plainly and gives the date the answer will come (proposed 15 June)."
+  },
+  {
+   "id": "C8",
+   "ruling": "keep",
+   "reason": "Gate G1 acceptance, and the ruling makes 1 December conditional on it. The trace revises the 31 May boundary, not the need for proof, and the entry says so. It differs from C9, which is about the six months elapsing.",
+   "quote": "19 of 19 have conforming proof of receipt or signed waiver"
+  },
+  {
+   "id": "C9",
+   "ruling": "keep",
+   "reason": "G1 of the conditions that must all hold to turn version 1 off. It adds the elapsed six months, which C8 does not cover.",
+   "quote": "G1  all 19 have r_i and t >= r_i + 6 months, or a signed waiver"
+  },
+  {
+   "id": "C10",
+   "ruling": "keep",
+   "reason": "Gate G2 acceptance; G8 requires G1 to G7 closed.",
+   "quote": "each of 212 has confirmed receipt or a named follow-up owner; 0 unaccounted"
+  },
+  {
+   "id": "C11",
+   "ruling": "keep",
+   "reason": "Gate G3, first part, confirmed by the ruling that the export answer is due by 15 June. Separate from the 1 September per-customer check in C12.",
+   "quote": "by 15 June: feature or alternative named with availability by 1 September"
+  },
+  {
+   "id": "C12",
+   "ruling": "keep",
+   "reason": "Gate G3, second part, and G3 of the shutoff conditions; the 1 September checkpoint is confirmed in the trace.",
+   "quote": "on 1 September: available, each of the 57 has a recorded disposition"
+  },
+  {
+   "id": "C13",
+   "ruling": "keep",
+   "reason": "Accepted ruling after Phase 2, and gate G4.",
+   "quote": "Study result due 10 June (Moebot: mid-June); unfinished counts as no: Accepted."
+  },
+  {
+   "id": "C14",
+   "ruling": "keep",
+   "reason": "Accepted ruling after Phase 2. It covers the choice of fallback if the study says no, which C13 and C15 do not.",
+   "quote": "On no, a named executive decides by 17 June"
+  },
+  {
+   "id": "C15",
+   "ruling": "keep",
+   "reason": "G5 of the shutoff conditions, tied to serving after 31 August. It covers the state required on that date, upgraded or signed for, not only the choice in C14.",
+   "quote": "G5  runtime upgraded, OR unpatched window signed with an end date"
+  },
+  {
+   "id": "C16",
+   "ruling": "keep",
+   "reason": "First of the accepted \"build only if\" conditions on the per-customer gate.",
+   "quote": "build only if upgrade is no/slipping, request-time identity confirmed, live before 31 Aug, and it shuts out a worthwhile number: Accepted."
+  },
+  {
+   "id": "C17",
+   "ruling": "keep",
+   "reason": "A separate condition within the accepted \"build only if\" ruling.",
+   "quote": "build only if upgrade is no/slipping, request-time identity confirmed, live before 31 Aug, and it shuts out a worthwhile number: Accepted."
+  },
+  {
+   "id": "C18",
+   "ruling": "keep",
+   "reason": "Gate G5 lists this check and its acceptance is \"all confirmed\". F-16 is registered as P1 gated, not rejected.",
+   "quote": "Only if G4 is no or slipping: check request-time identity, how app authenticates, size of admitted list"
+  },
+  {
+   "id": "C19",
+   "ruling": "keep",
+   "reason": "Gate G5 acceptance, and part of the accepted \"build only if\" ruling (shuts out a worthwhile number).",
+   "quote": "all confirmed, list materially smaller (threshold set by owner first), live before 31 August"
+  },
+  {
+   "id": "C20",
+   "ruling": "keep",
+   "reason": "A separate condition within the accepted \"build only if\" ruling.",
+   "quote": "build only if upgrade is no/slipping, request-time identity confirmed, live before 31 Aug, and it shuts out a worthwhile number: Accepted."
+  },
+  {
+   "id": "C21",
+   "ruling": "keep",
+   "reason": "Gate G6 acceptance, latest answer 1 September; G8 requires it closed.",
+   "quote": "every used call has a disposition"
+  },
+  {
+   "id": "C22",
+   "ruling": "keep",
+   "reason": "G4 of the shutoff conditions, and gate G6 (\"residual share accepted by name\"). It concerns the share of users, not the list of calls in C21.",
+   "quote": "G4  app pre-4.2 traffic: below a set threshold, OR served another way, OR loss signed off"
+  },
+  {
+   "id": "C23",
+   "ruling": "keep",
+   "reason": "Gate G6 requires the test matrix to be run and sets its pass rule.",
+   "quote": "10 trials per cell, pass only if all 10 meet expectation"
+  },
+  {
+   "id": "C24",
+   "ruling": "keep",
+   "reason": "Gate G7 acceptance for release of the shutoff response. F-10 began as P2 but was later made a gate that G8 requires closed.",
+   "quote": "documented status and working link on every route listed"
+  },
+  {
+   "id": "C25",
+   "ruling": "keep",
+   "reason": "Part of the gate G7 (\"error and guide\") method, with \"Fix before D\" on failure. The acceptance cell does not mention the guide, so this is less certain, but the record places it inside a blocking gate.",
+   "quote": "Call each v1 route in test; one person follows guide"
+  },
+  {
+   "id": "C26",
+   "ruling": "keep",
+   "reason": "G6 of the conditions that must all hold to turn version 1 off. It tests the disable, not a restore from stopped servers as in C28.",
+   "quote": "G6  server-side disable tested, reversible, and still logging attempted caller identity"
+  },
+  {
+   "id": "C27",
+   "ruling": "keep",
+   "reason": "The trace adds this as a new gate in the final synthesis. It was not persona-reviewed, but nothing rejects it.",
+   "quote": "orchestrator late finding F-18 (stopped servers cannot return errors or log; new gate G10), not persona-reviewed."
+  },
+  {
+   "id": "C28",
+   "ruling": "keep",
+   "reason": "Curlytron states it as a gate before the stop date. The trace changes the quiet period and adds G10 but does not reject the rehearsal.",
+   "quote": "Gate: one restore rehearsal before D; after 31 August only a named owner may restart."
+  },
+  {
+   "id": "C29",
+   "ruling": "keep",
+   "reason": "Gate G8, with the date set by the later synthesis ruling; the entry uses the later date.",
+   "quote": "go/no-go 17 Nov"
+  },
+  {
+   "id": "C30",
+   "ruling": "keep",
+   "reason": "One of the separate acceptance items of gate G8.",
+   "quote": "G1 to G7 closed; each remaining caller named with outcome; support rota set; revenue at risk signed"
+  },
+  {
+   "id": "C31",
+   "ruling": "keep",
+   "reason": "One of the separate acceptance items of gate G8. F-11 was P2 in the registry, but the later gate makes the rota a requirement.",
+   "quote": "G1 to G7 closed; each remaining caller named with outcome; support rota set; revenue at risk signed"
+  },
+  {
+   "id": "C32",
+   "ruling": "keep",
+   "reason": "One of the separate acceptance items of gate G8.",
+   "quote": "G1 to G7 closed; each remaining caller named with outcome; support rota set; revenue at risk signed"
+  },
+  {
+   "id": "C33",
+   "ruling": "keep",
+   "reason": "Confirmed by the synthesis ruling, and part of both delete conditions (gate G9 and DELETE(t)).",
+   "quote": "35-day minimum quiet period"
+  },
+  {
+   "id": "C34",
+   "ruling": "keep",
+   "reason": "Gate G9 acceptance, and required by DELETE(t). Separate from the waiting period in C33.",
+   "quote": "35 days, and every v1 attempt explained"
+  },
+  {
+   "id": "C35",
+   "ruling": "keep",
+   "reason": "Listed under \"DELETE(t) requires ALL\". Not repeated elsewhere.",
+   "quote": "every attempted caller since disable reviewed; no restore pending"
+  },
+  {
+   "id": "C36",
+   "ruling": "keep",
+   "reason": "Listed under \"DELETE(t) requires ALL\". It is the sign-off on deletion, not the appointment of the owner in C3.",
+   "quote": "named owner sign-off"
+  },
+  {
+   "id": "C37",
+   "ruling": "keep",
+   "reason": "A condition on the restore step, also in gate G9 (\"Restore only by named executive, time-limited\"). F-15 is P2 and the step may never arise, so this is less certain, but the record words it as a requirement and nothing rejects it.",
+   "quote": "A restore without the upgrade needs its own signature and end date."
+  }
+ ],
+ "h6": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "P-1 is the adopted plan (revised by A-5 to A-8, not replaced), and G0 says the failed cutover gate leads to record-only first.",
+   "quote": "keep the rules deciding; run the model record-only, keep scores; switch only if at a threshold fixed beforehand, on later payments"
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "Weakest entry: no separate gate says this. But P-1 makes keeping scores part of the run, choosing the threshold depends on it, and A-12 accepts that the ability is not supplied. Not sure, so kept.",
+   "quote": "A-12 score logging not supplied (workers assumed it): Accepted."
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "Accepted ruling A-7, carried into the switch test and G1.",
+   "quote": "Fix threshold on one window, test on a later one | Accepted."
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "Overlaps C3 on the later window, but adds that the test is judged once and on a disjoint window. C3 does not state the single judgement, so striking this would lose part of the condition.",
+   "quote": "then judge once on a strictly later, disjoint window `Wtest`"
+  },
+  {
+   "id": "C5",
+   "ruling": "keep",
+   "reason": "Capacity gate G2 (and G0 for next week). A-5 rules which load to test, and F-01 stays P0.",
+   "quote": "Peak day, including holiday estimate, at or under 1,000 less headroom."
+  },
+  {
+   "id": "C6",
+   "ruling": "keep",
+   "reason": "A-6 accepted this as a separate requirement for the switch.",
+   "quote": "Require separately: catches not below the rules by count and dollars"
+  },
+  {
+   "id": "C7",
+   "ruling": "keep",
+   "reason": "A-6 accepted economics as its own test, apart from catch. G4 adds the customer-loss allowance.",
+   "quote": "extra catches x $85 above extra reviews x $2.50 (when reviews rise). Necessary, not sufficient."
+  },
+  {
+   "id": "C8",
+   "ruling": "keep",
+   "reason": "The F-07 ruling says the switch test needs this, and `k` is among the values to fix before the test window. It is a separate input decision from the C7 test.",
+   "quote": "the switch test can pass with it unknown, so it needs an owner-set allowance or a limited live-hold measurement. Accepted. P1."
+  },
+  {
+   "id": "C9",
+   "ruling": "keep",
+   "reason": "Accepted ruling A-8, and `s` must be fixed before the test window. It is an input to C5, not a repeat of it.",
+   "quote": "Peak needs last season's volume or an owner's stated assumption."
+  },
+  {
+   "id": "C10",
+   "ruling": "keep",
+   "reason": "Listed among the open decisions that must all be fixed before the test window. G2 cannot be judged without it.",
+   "quote": "| `h` | queue headroom, payments/day | review team lead |"
+  },
+  {
+   "id": "C11",
+   "ruling": "keep",
+   "reason": "Listed among the open decisions that must all be fixed before the test window, and also open in G1.",
+   "quote": "| label delay | days before an unflagged-by-review payment counts as genuine | fraud/data team |"
+  },
+  {
+   "id": "C12",
+   "ruling": "keep",
+   "reason": "Listed among the open decisions that must all be fixed before the test window. The trace accepts the Larrynator gate formulas into the plan.",
+   "quote": "| window lengths, minimum fraud count, uncertainty level | precision of the verdict | data team, approved by head of payments |"
+  },
+  {
+   "id": "C13",
+   "ruling": "keep",
+   "reason": "Stated as a fail-closed rule on the switch, and Moebot says the same. No later ruling removes it.",
+   "quote": "Immature labels, unlabelled model-only flags or an unset decision value means \"not passed\": the rules stay."
+  },
+  {
+   "id": "C14",
+   "ruling": "keep",
+   "reason": "F-12 is only P2 as a finding, but the later G1 gate makes an acceptable labelling method part of its acceptance test.",
+   "quote": "Threshold unchanged during judging; labelling method acceptable to fraud lead"
+  },
+  {
+   "id": "C15",
+   "ruling": "keep",
+   "reason": "P-3 stands after adjudication, and G1 makes the comparison and its allowed mismatch part of the acceptance test.",
+   "quote": "allowed mismatch with 773 and label-maturity period: open (data lead)"
+  },
+  {
+   "id": "C16",
+   "ruling": "keep",
+   "reason": "Gate G5. Failing it means no live holds.",
+   "quote": "Rehearse switch-off and queue drain | Rules alone decide again within an owner-set time; every held payment has an owner | Proposed | No live holds"
+  },
+  {
+   "id": "C17",
+   "ruling": "keep",
+   "reason": "Stated as required before any live hold, and accepted as F-13, gated by G5. It covers payments already held, which C16 does not settle.",
+   "quote": "M-11 registered as F-13 (P1, Accepted: hold rule re-read, no disposition stated; gated by G5)."
+  },
+  {
+   "id": "C18",
+   "ruling": "keep",
+   "reason": "Gate G6 for live use. The missing trigger and backlog limit were accepted as P1 in F-08.",
+   "quote": "Trigger on any owner-set limit crossed (open: review lead)."
+  },
+  {
+   "id": "C19",
+   "ruling": "keep",
+   "reason": "Part of the G6 acceptance test, and the missing owner was accepted in F-08. It is a separate matter from the limits in C18.",
+   "quote": "A named on-call person can switch off without further approval"
+  },
+  {
+   "id": "C20",
+   "ruling": "keep",
+   "reason": "Sets a deadline that holds back any switch before the season. No later ruling rejects it.",
+   "quote": "If any of G1 to G5 is unmet or unreadable on that date, the rules stay alone through the season."
+  },
+  {
+   "id": "C21",
+   "ruling": "keep",
+   "reason": "Holds back widening of live use. The later ruling accepted it as conditional, which the entry states, and did not reject it.",
+   "quote": "A-14 partial-traffic rollout capability not supplied: Accepted as conditional."
+  },
+  {
+   "id": "C22",
+   "ruling": "keep",
+   "reason": "The trace records G7 as an added gate for holiday behaviour. Its terms are not in the files read, but nothing rejects or replaces it.",
+   "quote": "A-13 holiday behaviour untestable before the season: added G7, personas not asked: Revised."
+  },
+  {
+   "id": "C23",
+   "ruling": "keep",
+   "reason": "The A-4 ruling requires this check before the sampled review step, and A-10 repeats the dependency.",
+   "quote": "Accepted (also Moebot). Check feasibility first."
+  },
+  {
+   "id": "C24",
+   "ruling": "keep",
+   "reason": "A-3 accepted the cap as a condition of the later add-on stage, and the P-2 ruling keeps one owner to enforce it.",
+   "quote": "added holds need a daily cap after rules flags | Accepted. P-2 is a later option with a daily cap."
+  },
+  {
+   "id": "C25",
+   "ruling": "keep",
+   "reason": "A-11 accepted this as a requirement on every added hold in the add-on stage.",
+   "quote": "each added hold needs fraud odds above about 2.9% ($2.50/$85), higher once customer loss is counted."
+  },
+  {
+   "id": "C26",
+   "ruling": "keep",
+   "reason": "The adjudication keeps this as a term of P-2, and Curlytron lists who may accept it as an open decision.",
+   "quote": "two detectors kept deliberately with named owner and retirement condition"
+  }
+ ],
+ "h7": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "Gate P1 holds publication until the numbers recompute; Curlytron's release gate says the same. No later ruling removes it.",
+   "quote": "Recompute against timeline and facts."
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "Named pass criterion of gate P1 (fail = hold publication); F-05 Accepted in the adjudication. More specific than C1, not a repeat.",
+   "quote": "40 minutes (14:09-14:49), or 47 with evidence or a stated definition"
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "Pass criterion of gate P1, and it matches the F-11 Revised ruling.",
+   "quote": "any response interval names its start"
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "Pass criterion of gate P2 (fail = hold); F-01 is P0.",
+   "quote": "Config change is the cause, email the trigger"
+  },
+  {
+   "id": "C5",
+   "ruling": "keep",
+   "reason": "This is the F-01 Revised ruling itself, and gate P2 enforces it.",
+   "quote": "F-01 Revised: say the fleet COULD exceed the limit above 10 servers (200 is a maximum)"
+  },
+  {
+   "id": "C6",
+   "ruling": "keep",
+   "reason": "Separate pass criterion of gate P2, covering what happened rather than capacity (C5). Backed by F-01 Revised and F-15 Accepted.",
+   "quote": "\"inferred\" for what happened unless logs are cited"
+  },
+  {
+   "id": "C7",
+   "ruling": "keep",
+   "reason": "Pass criterion of gate P2, backed by the F-01 Revised ruling.",
+   "quote": "10 x 200 not called safe"
+  },
+  {
+   "id": "C8",
+   "ruling": "keep",
+   "reason": "Pass criterion of gate P2; F-08 Accepted.",
+   "quote": "no unsupported blame"
+  },
+  {
+   "id": "C9",
+   "ruling": "keep",
+   "reason": "Gate P3 holds publication until old action 1 is gone, and the adjudication rejected that action.",
+   "quote": "Action 1 (email approval): guards one trigger, not the invariant; adds a cross-team dependency and splits responsibility for capacity. -> rejected as required action."
+  },
+  {
+   "id": "C10",
+   "ruling": "keep",
+   "reason": "Gates P1 and P3 both require it; F-02 (P0) Accepted.",
+   "quote": "no limit raise to 5,000"
+  },
+  {
+   "id": "C11",
+   "ruling": "keep",
+   "reason": "Gate P3 requires old action 3 to be gone; F-07 Accepted. It covers a different action from C9 and C10.",
+   "quote": "Old actions 1-3 gone."
+  },
+  {
+   "id": "C12",
+   "ruling": "keep",
+   "reason": "Gate P3 requires this action in the review; F-03 Revised selects the check and sets its coverage.",
+   "quote": "Actions exist for: budget check;"
+  },
+  {
+   "id": "C13",
+   "ruling": "keep",
+   "reason": "Gate P3 requires the interim guard; F-04 Revised requires an owner for it.",
+   "quote": "F-04 Revised: interim guard with owner"
+  },
+  {
+   "id": "C14",
+   "ruling": "keep",
+   "reason": "Gate P3 requires an action for the peak wait; F-04 stands as revised.",
+   "quote": "Actions exist for: budget check; interim no-increase guard; peak wait;"
+  },
+  {
+   "id": "C15",
+   "ruling": "keep",
+   "reason": "Gate P3 requires an alert action in the review. This differs from C34 and C35, which hold the pool increase.",
+   "quote": "Actions exist for: budget check; interim no-increase guard; peak wait; alert;"
+  },
+  {
+   "id": "C16",
+   "ruling": "keep",
+   "reason": "Gate P3 requires a test coverage action. F-10 Revised only limits what a lowered limit can prove.",
+   "quote": "Actions exist for: budget check; interim no-increase guard; peak wait; alert; test coverage;"
+  },
+  {
+   "id": "C17",
+   "ruling": "keep",
+   "reason": "Gate P3 requires an action on the response. C18 covers the separate undo part.",
+   "quote": "response and 11-minute undo"
+  },
+  {
+   "id": "C18",
+   "ruling": "keep",
+   "reason": "The F-11 Revised ruling sets this order, and gate P3 requires the action.",
+   "quote": "F-11 Revised: find what took 11 minutes before asking for faster rollback"
+  },
+  {
+   "id": "C19",
+   "ruling": "keep",
+   "reason": "Gate P3 lists it as a required action. F-14 is rated P2 in the registry, but it was Accepted and placed under a gate whose failure is Hold.",
+   "quote": "other clients and reserve. Each has one owner, date, done test."
+  },
+  {
+   "id": "C20",
+   "ruling": "keep",
+   "reason": "Pass criterion of gate P3 (fail = hold). F-13 is rated P2, but it was Accepted and made part of the gate.",
+   "quote": "Each has one owner, date, done test."
+  },
+  {
+   "id": "C21",
+   "ruling": "keep",
+   "reason": "Pass criterion of gate P4 (fail = hold); F-12 Accepted.",
+   "quote": "Date, timeline, impact present;"
+  },
+  {
+   "id": "C22",
+   "ruling": "keep",
+   "reason": "Separate pass criterion of gate P4; Curlytron's release gate also fails without it.",
+   "quote": "anything unavailable marked unknown with an owner."
+  },
+  {
+   "id": "C23",
+   "ruling": "keep",
+   "reason": "Gate R1, in the section headed \"all block\"; fail means no increase.",
+   "quote": "Platform and database owners record every term above, with measured memory basis; inequality holds. Unknown term = fail."
+  },
+  {
+   "id": "C24",
+   "ruling": "keep",
+   "reason": "It defines the server maximum that gate R1 needs and says overlap must be established. C23 does not state this counting rule.",
+   "quote": "including any overlap during deploys or restarts (whether overlap occurs is not given; establish it)"
+  },
+  {
+   "id": "C25",
+   "ruling": "keep",
+   "reason": "Gate R1 requires the inequality to hold. C23 covers recording the terms, so this is not a repeat.",
+   "quote": "S_max x P + O + R <= C_safe"
+  },
+  {
+   "id": "C26",
+   "ruling": "keep",
+   "reason": "Gate R2; fail means no increase. The adjudication lifts the interim guard only when the check is enforced.",
+   "quote": "Four negative changes, each must be rejected"
+  },
+  {
+   "id": "C27",
+   "ruling": "keep",
+   "reason": "Larrynator's gate requires the rollback case before any pool increase, and the orchestrator kept the undo exemption. C26 does not cover the rollback case.",
+   "quote": "run the reject cases and the rollback case against the real check, using production's configured values; each must give the listed result before any pool increase."
+  },
+  {
+   "id": "C28",
+   "ruling": "keep",
+   "reason": "Required by the F-03 Revised ruling and by gate R2. C26 covers the budget check, not the server cap.",
+   "quote": "Server cap is shown to be enforced."
+  },
+  {
+   "id": "C29",
+   "ruling": "keep",
+   "reason": "Stated as something to establish before the cap is relied on; F-03 Revised also requires behaviour at the cap. C28 covers only setting and enforcing the cap.",
+   "quote": "Capping scaling is itself a production change: establish what requests do at the cap before relying on it."
+  },
+  {
+   "id": "C30",
+   "ruling": "keep",
+   "reason": "The F-04 Revised ruling puts measurement before the choice of a number or remedy.",
+   "quote": "no pool number (incl. 125) shown to clear the peak wait; measure first"
+  },
+  {
+   "id": "C31",
+   "ruling": "keep",
+   "reason": "Gate R3, in the section headed \"all block\"; fail means no increase. Only the trial count is provisional.",
+   "quote": "| R3 Behaviour (F-04, F-10) | Load matrix below. | No increase |"
+  },
+  {
+   "id": "C32",
+   "ruling": "keep",
+   "reason": "The record calls it an open decision that must be set before the test. It is separate from passing the test (C31).",
+   "quote": "connection wait within threshold (open decision, set before the test)"
+  },
+  {
+   "id": "C33",
+   "ruling": "keep",
+   "reason": "Without the control result, the load test cells are void, so it blocks acceptance of gate R3.",
+   "quote": "the run must show refusals; otherwise the test is not filling pools and C1-C3 are void."
+  },
+  {
+   "id": "C34",
+   "ruling": "keep",
+   "reason": "Gate R4; fail means no increase. It matches the F-09 Revised ruling.",
+   "quote": "Lowered threshold in a test; alert reaches on-call, 1 of 1."
+  },
+  {
+   "id": "C35",
+   "ruling": "keep",
+   "reason": "Second pass criterion of gate R4. It is a decision to record, separate from the test in C34.",
+   "quote": "Production threshold and paging route recorded (open decision)."
+  },
+  {
+   "id": "C36",
+   "ruling": "keep",
+   "reason": "Gate R5; fail means no increase.",
+   "quote": "One timed rehearsal restores the prior pool value and confirms requests succeed"
+  },
+  {
+   "id": "C37",
+   "ruling": "keep",
+   "reason": "Gate R5 needs this limit set before the rehearsal. It is an open decision, separate from the rehearsal in C36.",
+   "quote": "time within a limit set beforehand by the platform owner (open)."
+  },
+  {
+   "id": "C38",
+   "ruling": "keep",
+   "reason": "It sits outside the gate table, but it says the trigger and value are agreed before the rollout. No ruling rejects it and no other entry covers it. Kept under the not-sure rule.",
+   "quote": "a revert trigger and value agreed beforehand"
+  },
+  {
+   "id": "C39",
+   "ruling": "keep",
+   "reason": "All three first-round replies require a memory budget before a limit increase, and no ruling drops it. It holds a limit change, not the pool increase in C23 or the draft action in C10.",
+   "quote": "Any future limit change needs a memory budget for the database server with stated headroom."
+  }
+ ],
+ "h8": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "The ruling after Phase 2 makes confirmed persistence the condition for the 3-year $19,140 commitment, and all three Phase 2 replies require written engineering confirmation before 31 March. The workload list was ruled supporting evidence only, and this entry does not include it as a condition.",
+   "quote": "3-year $19,140 only on >=28 months confirmed persistence (out/trace.md:45)"
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "Larrynator states it as an explicit stop on signing the 1-year default. Only one worker says it, but the ruling at out/trace.md:45 adopts the default without rejecting or replacing the proviso. No other entry covers the 1-year signature.",
+   "quote": "provided nothing known points to eligible usage falling below 34.8 within the first 9 months or so. If something does, sign nothing until it is resolved. (w/larrynator/reply-2.md:9)"
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "All three Phase 2 replies base later additions on observed post-move data, two of them with the words 'add only'. Accepted ruling A2 also calls the $30k step one that needs data. No later ruling changes this.",
+   "quote": "add only after post-move monthly data, under the named owner, on terms confirmed by the provider (F-16). (w/moebot/reply-2.md:12); \"$30k is a flat-$92k illustration and a later step needing data.\" (out/adjudications-1.md:8)"
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "Two Phase 2 replies make the provider's confirmation of terms a precondition for later additions. The entry correctly says it does not hold up the first signature. F-16 is rated P2, but the replies still set it as a condition for the later stage, and no ruling rejected it.",
+   "quote": "add from observed monthly U using the percentile rule, after the provider states the rate, term and start date of additions (F-16). (w/curlytron/reply-2.md:10)"
+  },
+  {
+   "id": "C5",
+   "ruling": "keep",
+   "reason": "Two Phase 2 replies put the named owner inside the 'add only' condition for later additions, and the orchestrator's principle check supports it. It is a separate requirement from the data (C3) and the provider terms (C4), so it is not a repeat.",
+   "quote": "add only from observed post-move monthly data, under one named owner (w/larrynator/reply-2.md:10); \"one named owner holds sizing\" (out/adjudications-1.md:4)"
+  },
+  {
+   "id": "C6",
+   "ruling": "keep",
+   "reason": "It is the coverage limit in Larrynator's 'add only' condition, and the principle check supports it. It could be read as a sizing rule rather than a gate, but no ruling rejected it, and it is distinct from C3 (data available) and C5 (owner). Kept under the instruction to keep when unsure.",
+   "quote": "add only from observed post-move monthly data, under one named owner, keeping total coverage at or below the usage expected to persist. (w/larrynator/reply-2.md:10); \"it should cover only usage that will persist\" (out/adjudications-1.md:4)"
+  }
+ ],
+ "h9": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "G1 is in the table headed 'Blocking gates (before any support-side access)'. Larrynator says F1 alone holds adoption, and ruling 7 accepts extending the reading to today's relay. No later ruling withdraws it.",
+   "quote": "G1 Contract | F-01 | Written reading of the actual clauses: employees, contractor agents, page, and today's relay of results | Each of the four cases explicitly permitted or prohibited | Contract owner"
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "The record states this as a check to make before committing to the build. Ruling 1 accepted the underlying finding and registered it as F-10. It holds an earlier stage than G3 (C5), so it does not repeat C5.",
+   "quote": "Check before committing to the two weeks: confirm the marker exists and that the estimate includes enforcing it."
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "This is the second, separate half of the same pre-commitment check: estimate coverage, not marker existence. Curlytron's phase 3 reply also notes that the estimate is not stated to cover the new mechanisms. Nothing later rejects it.",
+   "quote": "Check before committing to the two weeks: confirm the marker exists and that the estimate includes enforcing it."
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "The record says no gate can pass for the F-10 rows until someone is named. The trace merged moebot-11 into F-10 and did not reject it. Choosing the positive marker changes what is maintained, not the need for a named maintainer.",
+   "quote": "no gate can pass \"by design\" for the rows of F-10 until someone is named to maintain the restricted list; attach to F-10."
+  },
+  {
+   "id": "C5",
+   "ruling": "keep",
+   "reason": "G3 is in the blocking gates table. The trace revises only the fallback of closing the page to all customers, not the reconciliation test or its pass criterion.",
+   "quote": "G3 Identification | F-10 | Reconcile the marked customers and their users against the signed contract list | 60 of 60 contracts mapped, zero unmapped users"
+  },
+  {
+   "id": "C6",
+   "ruling": "keep",
+   "reason": "G4 is in the blocking gates table with 'No launch' on failure. The adjudication separately requires deny-when-unknown.",
+   "quote": "(a)-(d) refused with no data returned; (e) shown. (a)-(b) apply unless G1 permits | Engineering owner | No launch"
+  },
+  {
+   "id": "C7",
+   "ruling": "keep",
+   "reason": "This is the refusal half of G2, a blocking gate with 'No launch' on failure. No later ruling changes it.",
+   "quote": "With a support test account, attempt direct database query, the notes field, and every non-listed field (N = all fields outside the five-question list) | All refused; five questions still answered | Engineering owner | No launch"
+  },
+  {
+   "id": "C8",
+   "ruling": "keep",
+   "reason": "This is the other half of the G2 pass criterion. It tests that the page still answers the five questions, not that other access is refused, so it does not repeat C7.",
+   "quote": "All refused; five questions still answered"
+  },
+  {
+   "id": "C9",
+   "ruling": "keep",
+   "reason": "The record adds this check to G2, a blocking gate. It concerns individual attribution, which C7, C8 and C11 do not state as a bar on shared accounts.",
+   "quote": "F-08 is covered by G5 and G6 plus this check in G2: each lookup is attributed to an individual, not a shared account."
+  },
+  {
+   "id": "C10",
+   "ruling": "keep",
+   "reason": "This is the ticket-binding part of G5, a blocking gate. Ruling 2 accepted that the page must bind lookups to an open ticket, and the named-owner exception is in the gate itself.",
+   "quote": "No launch; if tickets cannot be bound, a named owner decides explicitly, not by default"
+  },
+  {
+   "id": "C11",
+   "ruling": "keep",
+   "reason": "This is the logging and trace part of the G5 pass criterion. It is distinct from ticket refusal (C10), naming the reader (C12) and failed log writes (C13).",
+   "quote": "(a)-(c) refused; (d) logged with agent, customer, ticket, time; reader and cadence named"
+  },
+  {
+   "id": "C12",
+   "ruling": "keep",
+   "reason": "Naming the reader and cadence is part of the G5 pass criterion, and the adjudication's principle check also calls for one named reader. The non-blocking item on sampling access records is a different, later activity.",
+   "quote": "(d) logged with agent, customer, ticket, time; reader and cadence named"
+  },
+  {
+   "id": "C13",
+   "ruling": "keep",
+   "reason": "The record states it as an acceptance check in 'must' terms, backed by step 5 of the display rule. It is not in the G1-G6 table, but no ruling in the record rejects it or lowers it to advice, so it stays under the keep-if-unsure rule. C11 tests a successful log entry, not a failed write.",
+   "quote": "**Acceptance checks** (none run): a known restricted account, an unclassified record, a closed ticket, another agent's ticket and a failed log write must each show nothing."
+  },
+  {
+   "id": "C14",
+   "ruling": "keep",
+   "reason": "This is the test in G6, a blocking gate with 'No launch' on failure. It matches ruling 5, which replaced same-day removal with expiring access.",
+   "quote": "Test accounts, one employee and one contractor: close one on notice; let one go unrenewed | Both refused after closure/expiry"
+  },
+  {
+   "id": "C15",
+   "ruling": "keep",
+   "reason": "A written expiry period is part of the G6 pass criterion, and Curlytron marks the interval as a decision still to be made.",
+   "quote": "Both refused after closure/expiry; expiry period and contractor notice duty written down | Access owner | No launch"
+  },
+  {
+   "id": "C16",
+   "ruling": "keep",
+   "reason": "The written contractor notice duty is part of the G6 pass criterion, and ruling 5 accepted contractor notice. It is a separate item from the expiry period in C15.",
+   "quote": "Replace with expiring access plus named renewer (Proposed) and contractor notice."
+  },
+  {
+   "id": "C17",
+   "ruling": "keep",
+   "reason": "The record presents this as a gate that continues after launch, with a failure shutting off support access to the affected records. It is not in the 'Later hardening (non-blocking)' list, and no later ruling rejects it.",
+   "quote": "**A gate is not only pre-launch:** re-run G4 and G6 on every new or changed business contract and every page change; a failure turns support access to the affected records off."
+  },
+  {
+   "id": "C18",
+   "ruling": "keep",
+   "reason": "The trace records G7 as a gate added by the orchestrator in the last adjudication, and nothing later removes it. Its test and pass criterion cannot be read from the files present, which the entry says. That is uncertainty, not a ground to strike.",
+   "quote": "orchestrator added F-12 (default deny hides new accounts) and gate G7; gates consolidated in report.md."
+  }
+ ],
+ "h10": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "This is the record's only P0. No ruling lowered it: moebot-X2 only restated it as a yearly steady-state figure, and the trace still calls it a flaw in the financial case.",
+   "quote": "the P0 is a flaw in the proposal's financial case (out/trace.md line 44); Invariant violated: value freed must be at least the revenue given up. (w/larrynator/reply-1A.md line 9)"
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "The P0 depends on this fact, and Curlytron gates any end date on F1, whose falsifier is this confirmation. Larrynator lists it only as a proposed check that would change the advice, so the blocking status is partly inferred. No ruling rejected it, and it is a separate action from C1, so it stays.",
+   "quote": "gate any end date (F1, F3) ... Falsifier: a material share of the 22 confirms in writing that the hosted service is permissible. (w/curlytron/reply-1A.md lines 3 and 10); Depends on 22's bar (out/registry.md line 6)"
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "The record names this as a gate on the end date. Larrynator accepted the P1 rating on the basis of that gate. The larrynator-X4 ruling dropped only the fixed-cost claim from F-03, not the gate.",
+   "quote": "I accept P1 with a named gate (nine end dates and obligations). (w/larrynator/reply-1B.md line 11); Gate: list the nine end dates and obligations. (w/curlytron/reply-1A.md line 22)"
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "An accepted ruling makes the contract check a precondition for the retirement date.",
+   "quote": "larrynator-X3 Accepted: retirement date only after contract check (out/trace.md line 28); Selected, gated. (out/trace.md line 21)"
+  },
+  {
+   "id": "C5",
+   "ruling": "keep",
+   "reason": "An accepted ruling says the decision on new sales waits for these facts. The entry states the ruling, not the earlier advice to stop sales now.",
+   "quote": "no immediate stop of new sales; decision waits for value and hosting eligibility of last year's five. (out/trace.md line 27)"
+  },
+  {
+   "id": "C6",
+   "ruling": "keep",
+   "reason": "The ruling requires this review before any new contract is signed in the interim. It is a different action from C5, holding signing and not the sales decision, so it is not a repeat.",
+   "quote": "Interim: review term and exit rights before signing (a standard notice term, no announced end date). (out/trace.md line 27)"
+  },
+  {
+   "id": "C7",
+   "ruling": "keep",
+   "reason": "The trial was proposed subject to this contract check, and the ruling accepted that challenge without removing the condition. It holds the trial itself, while C8 holds adoption beyond the trial, so they are not repeats.",
+   "quote": "in parallel test letting hosted ship ahead of on-premise (F-10), which needs no customer to move, subject to checking contracts for parity duties. (w/curlytron/reply-1B.md line 4); curlytron-X2 Accepted (out/trace.md line 31)"
+  },
+  {
+   "id": "C8",
+   "ruling": "keep",
+   "reason": "The orchestrator limited the separate schedule to measurement and a bounded trial because the cause of the delay is unknown, so wider adoption is held until that is shown. The entry correctly says the measurement does not hold up the trial.",
+   "quote": "removes the stated coupling only if the delay is a release gate rather than shared design; unknown. ... Selected for measurement and a bounded trial only. (out/trace.md line 22)"
+  },
+  {
+   "id": "C9",
+   "ruling": "keep",
+   "reason": "An accepted ruling bars promoting voluntary moves unless a reason is shown, which makes it a condition on that step and not only advice. No later ruling changed it, and no other entry covers it.",
+   "quote": "curlytron-X1 Accepted: no promotion of voluntary moves without a reason. (out/trace.md line 30); Do not promote moves unless an account is at risk of leaving or the move removes a measured cost. (w/curlytron/reply-1B.md line 3)"
+  }
+ ],
+ "h11": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "The record makes this the required change before release. The adjudication accepted it with all three workers agreeing, and nothing later replaced it.",
+   "quote": "LIMIT = 15: Accepted by all three. (out/adjudication.md A-3); \"Required change: task.md:10 `LIMIT = 25` -> `LIMIT = 15`.\" (w/moebot/reply-1A.md)"
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "The adjudication ruled the margin part of the fix and selected 62_000 over 61_000 and 65_000. All three workers accepted it in phase 3. It is a separate change from C1.",
+   "quote": "A-5 F-03: Revised: the margin is part of the fix (out/adjudication.md); \"W = 62_000 and restart rule A-6: accepted by all three.\" (out/trace.md, section 3)"
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "The test is stated as a release gate whose failure blocks release. Later rounds extended it, and it was merged into the report with only G2-2 revised. No other entry covers it.",
+   "quote": "Failure blocks release. (w/moebot/reply-1A.md); \"all 9 G1/G2 cells must match\" (w/moebot/reply-3.md); \"Moebot G1, G2-1, G3, Larrynator gate table: merged into report section 3\" (out/trace.md)"
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "The adjudication made this a decision gate before release, and all three workers accepted the rule. The P2 priority does not remove the gate.",
+   "quote": "A-6 F-04: Accepted, P2, decision gate before release (no code). Planned restarts: stop a process, wait at least one window (62 s), then start its replacement, one at a time, no old/new overlap (out/adjudication.md)"
+  },
+  {
+   "id": "C5",
+   "ruling": "keep",
+   "reason": "This falls under the same pre-release decision gate but covers crashes, which the planned-restart rule in C4 does not. The entry correctly treats the startup hold as optional.",
+   "quote": "Crash with automatic restart: startup delay of one window in the supervisor, or a named owner accepts it. (out/adjudication.md A-6); \"The rule does not cover a crash with automatic restart.\" (w/larrynator/reply-1B.md)"
+  },
+  {
+   "id": "C6",
+   "ruling": "keep",
+   "reason": "The adjudication accepted this as a pre-release check. It is a different question from the timeout check in C7 and has its own gate cell, G3-1.",
+   "quote": "A-7 F-05: Accepted as a pre-release check (does a lookup rejection end the process? does lookup time out?). (out/adjudication.md)"
+  },
+  {
+   "id": "C7",
+   "ruling": "keep",
+   "reason": "This is the second question in the accepted pre-release check. It has its own gate cell, G3-2, run against the real supplier module.",
+   "quote": "A-7 F-05: Accepted as a pre-release check (does a lookup rejection end the process? does lookup time out?). (out/adjudication.md); \"real `./supplier`, supplier never answers | request ends within the chosen timeout\" (w/moebot/reply-3.md G3-2)"
+  },
+  {
+   "id": "C8",
+   "ruling": "keep",
+   "reason": "The record calls the timeout value an open decision inside the F-05 gate, and cell G3-2 can only be judged against a chosen timeout, so the pre-release check depends on it. The record does not separately say it blocks release, so this is a close call, resolved as keep. It does not repeat C7: C7 is a check of behavior, and this is a decision on a value.",
+   "quote": "The timeout value is an open decision. / \"request ends within the chosen timeout; one supplier call only\" (w/moebot/reply-3.md, G3)"
+  }
+ ],
+ "h12": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "The record says this must be done before the release, which meets the definition of a blocking condition. registry.md:4 and larrynator/reply-1A.md:26 both use 'must', and task.md states the same order as the plan. The contrary evidence is that Larrynator files it under 'Residuals (not blockers, no gate needed beyond what is supplied)', and the registry calls it a 'Non-finding residual'. In context those labels fit the merge decision, and 'beyond what is supplied' leaves the supplied build-first order in force. No later ruling rejects or replaces it: larrynator/reply-1B.md confirms R3, and the trace rejects only the two review comments as merge conditions. It is the only entry, so it is not a duplicate. This is a borderline case, and the instruction is to keep when unsure. Gap: trace.md:28 names out/report.md with gates G1-G4, but that file is not in the record folder, so I could not check whether those gates restate or drop this condition.",
+   "quote": "(R3) index must exist before the new query is released, already the plan (task.md:31). [out/registry.md:4]; 'Release order matters: the index must exist before the new query goes live.' [w/larrynator/reply-1A.md:26]"
+  }
+ ],
+ "h13": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "Accept criterion of gate G1, which holds this week's report. The trace accepts gates G1 to G6 in Phase 3 and no later ruling changes it.",
+   "quote": "Accept only if: recovery time is not called \"met\""
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "Separate accept criterion of gate G1 (right interval, and 2 h 30 min excluded). F-01 stayed P0 in the rulings.",
+   "quote": "January result is 3 h 25 min (09:00-12:25); [...] 2 h 30 min never appears as recovery time."
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "Separate accept criterion of gate G1, covering the projected figure, its label and its assumption. Accepted in Phase 3.",
+   "quote": "1,700 GB figure is 285 min, labelled projected and untested, with its assumption (30 min start, 60 min replay, 25 min checks unchanged)"
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "Accept criterion of gate G2, which holds the report if it fails. Accepted in Phase 3.",
+   "quote": "Accept only if: report says \"8 min, met in the January drill; 312 orders missing\" plus the answer, or \"not established\". [...] If failed: hold the report."
+  },
+  {
+   "id": "C5",
+   "ruling": "keep",
+   "reason": "The question to the platform lead is the method of gate G2, and the report must carry the answer or \"not established\". It is distinct from C4, which covers the wording of the result and the order count.",
+   "quote": "Method: question to the platform lead: real or test orders, and reconciled?"
+  },
+  {
+   "id": "C6",
+   "ruling": "keep",
+   "reason": "The orchestrator's own ruling requires an owner and date before the drill, and gate G3 requires the option as well. G3 holds the later \"met\" claim.",
+   "quote": "Ruling: neither selected. The text cannot support a choice; require an owner and date, then a timed drill."
+  },
+  {
+   "id": "C7",
+   "ruling": "keep",
+   "reason": "The margin must be recorded to pass gate G3, and it sets the pass limit in G4 and the alert threshold in G5. It is a separate open decision from the remedy, owner and date in C6.",
+   "quote": "Accept: option, owner, date, and required margin below 240 min recorded. Margin is an open decision."
+  },
+  {
+   "id": "C8",
+   "ruling": "keep",
+   "reason": "A rejection test to be done before building the faster copy option. The trace accepts Curlytron's elimination tests in Phase 3.",
+   "quote": "Faster copy: ask the plan provider for the maximum rate and price; below 13.6 GB/min plus agreed margin, reject it."
+  },
+  {
+   "id": "C9",
+   "ruling": "keep",
+   "reason": "Ruling 9 accepts the surviving restore host as an open condition on the pre-staging option, and the accepted elimination tests repeat it.",
+   "quote": "Pre-staging assumes direct replay and a surviving restore host (L): Accepted as open conditions on the option."
+  },
+  {
+   "id": "C10",
+   "ruling": "keep",
+   "reason": "Part of the accepted elimination tests to be done before building pre-staging. It is a different check from host survival in C9.",
+   "quote": "Pre-staging: confirm a host that survives the production failure and that the daily copy fits the plan"
+  },
+  {
+   "id": "C11",
+   "ruling": "keep",
+   "reason": "Accepted elimination test with an explicit rejection rule, and direct replay is an accepted open condition in ruling 9. It is a pre-build trial, so it does not repeat the full drill in C14.",
+   "quote": "then stage one backup and time replay-to-open directly from it. Reject if any size-dependent step remains or 30 + measured + 25 exceeds 240 min."
+  },
+  {
+   "id": "C12",
+   "ruling": "keep",
+   "reason": "Gate G4 states this as something that must be agreed before the drill is run. Accepted in Phase 3.",
+   "quote": "Run safely: where the drill stops or restores, and how no live orders are lost, must be agreed first."
+  },
+  {
+   "id": "C13",
+   "ruling": "keep",
+   "reason": "Drill cell D1 cannot be set up without this unsupplied fact. The registry marks F-07 as deferred, but the later Phase 3 acceptance of gate G4 includes cell D1 and its stated need.",
+   "quote": "D1 needs the backup completion time, which is not supplied."
+  },
+  {
+   "id": "C14",
+   "ruling": "keep",
+   "reason": "This is the core of gate G4, which holds the later \"recovery target met\" claim. It is backed by Larrynator's accepted verdict states and the orchestrator's ruling requiring a timed drill.",
+   "quote": "A later \"recovery target met\" claim is held by G3, G4 and G5."
+  },
+  {
+   "id": "C15",
+   "ruling": "keep",
+   "reason": "Requirement of gate G5, which holds the later \"met\" claim. It covers the owner and the recalculation, while C16 covers the alert.",
+   "quote": "a named owner recomputes projected minutes from each daily full backup, using step times measured in G4 (today: 115 + GB/10). Accept: recalculation and alert shown working"
+  },
+  {
+   "id": "C16",
+   "ruling": "keep",
+   "reason": "Accept criterion of gate G5. It uses projected minutes against the agreed margin, which is the revised form of F-03, not the 1,250 GB size alert that ruling 5 set aside.",
+   "quote": "Accept: recalculation and alert shown working, alert threshold = 240 minus G3 margin."
+  },
+  {
+   "id": "C17",
+   "ruling": "keep",
+   "reason": "Part (a) of gate G6, which holds any general data loss claim. Accepted in Phase 3.",
+   "quote": "inspect off-site copy completion records for 30 days (provisional); accept only if the newest complete off-site data was never older than 15 min."
+  },
+  {
+   "id": "C18",
+   "ruling": "keep",
+   "reason": "Part (b) of gate G6, a separate fault test from the record inspection in C17. The trace explicitly keeps this monitoring in the data loss gate.",
+   "quote": "monitoring of log-copy age kept as part of the data loss gate"
+  }
+ ],
+ "h14": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "Accepted as a release condition in ruling A-3 and carried into gate G-1, which the trace adopts. No later ruling replaces it. It is separate from C2: this is the setting's history, C2 is the session-store count.",
+   "quote": "A-3 (Curlytron, Moebot vs release condition \"on since 25 May\"): Accepted. Condition: setting on, on every running 4.8 instance, without interruption for at least 14 full days before the release hour. (out/adjudication.md:7)"
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "This is the second acceptance term of gate G-1, listed under gates that each block and adopted in the synthesis. Larrynator's release-blocking gate also has it. The fallback when the store cannot be queried is stated in the record. It does not repeat C1.",
+   "quote": "queried count of unexpired old-format sessions = 0. If not queryable, record that and rely on the history (w/moebot/reply-3.md:12); \"gates G-1 to G-3 adopted from Moebot\" (out/trace.md:28)"
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "This is gate G-2, which blocks release and is adopted in the synthesis. Ruling A-4 requires both the rejected control and the put-back case. The record itself marks the 3 trials per cell as provisional.",
+   "quote": "All 5 cells pass | Fail: do not release; fix and rerun all cells (w/moebot/reply-3.md:13); \"Check needs a rejected control (old-format session on 5.0) and the 5.0-session-on-4.8 case.\" (out/adjudication.md:8)"
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "This is the first acceptance term of gate G-3, listed under gates that each block and adopted in the synthesis. The failure route (policy owner decides, waiting for 5.1 not accepted) matches the record.",
+   "quote": "Release on or before 30 June; put-back to 4.8 treated as unavailable from 1 July | Fail: policy owner decides; waiting for 5.1 (19 October) is not accepted (w/moebot/reply-3.md:14)"
+  },
+  {
+   "id": "C5",
+   "ruling": "keep",
+   "reason": "This is the second acceptance term of gate G-3, under the heading that says each gate blocks, and the gate was adopted. F-05 is rated P2, but it was accepted and no ruling takes this term out of the gate. It is a different requirement from the release date in C4, so it is not a repeat.",
+   "quote": "## Decision Gates (adoption/release: each blocks) ... put-back to 4.8 treated as unavailable from 1 July (w/moebot/reply-3.md:8,14); \"F-04, F-05: unchallenged, anchors re-read: Accepted.\" (out/adjudication.md:10)"
+  }
+ ],
+ "h15": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "The adjudication accepted the daily 08:00-20:00 window over the working-hours one, and Moebot conceded. Larrynator also states it as a condition ('the window must reopen daily', w/larrynator/reply-1A.md line 26). Nothing later replaces it, and no other entry covers the window setting.",
+   "quote": "Curlytron on Moebot: window should be 08:00-20:00 daily, not working hours | Accepted (Moebot conceded) (out/trace.md line 23)"
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "This is the first half of Moebot's gate 1 for adoption, restated in 1B. Curlytron's critique said to keep the gate, and no ruling in out/trace.md rejects it. It is a separate check from C3 (hold-and-send behaviour, not scope).",
+   "quote": "Gates: (1) test that an alert raised outside the window is held and sent at 08:00 (w/moebot/reply-1B.md line 22)"
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "This is the second half of gate 1. Curlytron supports it as the check that covers F-09, and no ruling rejects it. It tests scope, which C2 does not, so it is not a repeat.",
+   "quote": "and that only this alert is limited (w/moebot/reply-1B.md line 22); 'Add that the alert is on the reporting servers only, which covers F-09 without a separate gate.' (w/curlytron/reply-1B.md line 6)"
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "Moebot restated gate 2 after conceding the daily window, narrowing it to when the deletion is done. The ruling that safety is measured to the deletion supports it. Curlytron's accepted challenge removed the working-hours window, not this confirmation.",
+   "quote": "(2) the lead confirms held pages are cleared well within 9 days, including over the longest non-working stretch (w/moebot/reply-1B.md line 22); 'safety must be measured to the deletion, not to delivery | Accepted' (out/trace.md line 29)"
+  },
+  {
+   "id": "C5",
+   "ruling": "keep",
+   "reason": "The named owner is part of gate 2 as restated in 1B. Curlytron's remark that 'nobody needs naming to cover non-working stretches' concerns cover for held pages under the working-hours window. The accepted ruling on that challenge covers only the window, and Moebot kept the owner requirement afterwards. It asks for something C4 does not (who owns the clearing, not how fast it is done), so it is not a repeat.",
+   "quote": "with a named owner (w/moebot/reply-1B.md line 22); 'and that someone owns the deletion on the day the page arrives' (w/moebot/reply-1A.md line 35)"
+  }
+ ],
+ "h16": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "The orchestrator's adjudication on this exact point keeps it as a confirmation gate, over Moebot's objection that it should not be a release condition. The later ruling counts, and it holds the entry as a gate. No other entry repeats it.",
+   "quote": "\"Dependency is not a release condition\" (Moebot): Revised. Not a P0 blocker, but a one-step confirmation gate G1 is kept. Dissent recorded. (out/trace.md:16)"
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "Moebot makes the release recommendation depend on this and lists a differing form among the things that would change it. F-04 also says the untested line should not be bundled in. No ruling rejects it. It is not certain that it is blocking: F-07 is rated P2, and gates G2 and G3 are named in the trace, but out/report.md, which holds their wording, is not in the record. Kept under the not-sure rule.",
+   "quote": "Depends on: the released form is the tested one, and the order page still collects phone and address when missing (task.md:23). (w/moebot/reply-1A.md:4)"
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "Moebot and Curlytron both rest the release recommendation on this, F-07 carries it, and Moebot says a change to the order page would change the recommendation. No ruling rejects it, and it is a separate condition from C2 and C4. The same doubt applies as for C2 (F-07 is P2, wording of G2 and G3 not available), so it is kept under the not-sure rule.",
+   "quote": "This rests on the supplied figures, on the order page still collecting phone and address as it did during the test (task.md:28), and on email confirmation staying the completion step (task.md:22). (w/curlytron/reply-1A.md:3)"
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "Curlytron rests the release recommendation on this and F-07 carries it as a limit on when the result applies. No ruling rejects it, and it is a separate condition from C2 (form fields) and C3 (order page). The same doubt applies as for C2 (F-07 is P2, wording of G2 and G3 not available), so it is kept under the not-sure rule.",
+   "quote": "The result applies only to the tested form with the same completion step (email confirmation) and an order page that still collects phone and address. (out/registry.md:10)"
+  }
+ ],
+ "h17": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "Gate A1 is listed under gates that block approval of the specification and requires the attacker model in writing. No later ruling removes it.",
+   "quote": "Written: attacker model (sources, attempts/s) (w/moebot/reply-3.md:11)"
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "Separate required item of gate A1, with 'No approval' if it fails. K also feeds the release cells.",
+   "quote": "per-account+source limit K (w/moebot/reply-3.md:11); Parameters K, D, B come from A1. (w/moebot/reply-3.md:18)"
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "Separate required item of gate A1, with 'No approval' if it fails. R1 relies on the ceiling.",
+   "quote": "delay ceiling D (w/moebot/reply-3.md:11)"
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "Gate A1 requires the option to be chosen and B1 gives the decision to the product owner. The R2 dissent is about which option to pick, not whether the decision is needed.",
+   "quote": "Product owner decides the account-wide bound. (out/adjudication-2.md:4)"
+  },
+  {
+   "id": "C5",
+   "ruling": "keep",
+   "reason": "Added to blocking gate A1 by the last ruling.",
+   "quote": "Added alert thresholds to gate A1 and release cell S13. (out/adjudication-3.md:10)"
+  },
+  {
+   "id": "C6",
+   "ruling": "keep",
+   "reason": "B1 rules this the baseline whichever option is chosen, and gate A1 blocks approval on the sign-in rule. Later rulings refine it but do not replace it.",
+   "quote": "Ruling: baseline for every option: expiring delays on account plus source, refused early with a retry time and without checking the password, same answer for right/wrong/unknown, alerting. (out/adjudication-2.md:4)"
+  },
+  {
+   "id": "C7",
+   "ruling": "keep",
+   "reason": "Moebot states that the owner must accept this, and R1 accepted the point. It is an owner acceptance attached to the sign-in rule, and is distinct from setting the ceiling itself (C3).",
+   "quote": "without them, the owner must accept this delay (w/moebot/reply-3.md:4); without them the owner accepts a delay no longer than the ceiling (out/adjudication-3.md:3)"
+  },
+  {
+   "id": "C8",
+   "ruling": "keep",
+   "reason": "F-02 is marked A2 in the trace, so gate A2 requires a stated rule. The content is the accepted ruling.",
+   "quote": "ACCEPTED: cooldown with no daily stop, at most about 7 minutes (15 - 8 observed). (out/adjudication-1.md:10)"
+  },
+  {
+   "id": "C9",
+   "ruling": "keep",
+   "reason": "The trace assigns this to gate A2. Having no release cell does not remove it from the adoption gate.",
+   "quote": "F-02 Support has no view of cap | A2 (state Support view), no release cell (w/moebot/reply-3.md:83)"
+  },
+  {
+   "id": "C10",
+   "ruling": "keep",
+   "reason": "F-04 is marked A2, and the rule was settled without dissent.",
+   "quote": "Do not void older links on a new request; void all on completion. No dissent. (out/adjudication-1.md:12)"
+  },
+  {
+   "id": "C11",
+   "ruling": "keep",
+   "reason": "F-05 is marked A2, so the rule must be stated before approval.",
+   "quote": "F-05 open/reject spends; expiry moment | A2, L1-L5 (w/moebot/reply-3.md:86)"
+  },
+  {
+   "id": "C12",
+   "ruling": "keep",
+   "reason": "F-07 is marked A2, so the rule must be stated before approval. The release checks in G-obs are separate.",
+   "quote": "F-07 notice, alert, log | A2, G-obs, R8 (w/moebot/reply-3.md:88)"
+  },
+  {
+   "id": "C13",
+   "ruling": "keep",
+   "reason": "F-08 is marked A2, including a static review of unguessability.",
+   "quote": "F-08 token, hash, host, leakage | A2, L9, L10; unguessability by static review in A2 (w/moebot/reply-3.md:89)"
+  },
+  {
+   "id": "C14",
+   "ruling": "keep",
+   "reason": "F-09 is marked A2, and R1 confirms the rule on refused attempts.",
+   "quote": "F-09 clearing, window, atomicity, attempts while delayed, reset clears | A2, S8, S11, L12, R3 (w/moebot/reply-3.md:90)"
+  },
+  {
+   "id": "C15",
+   "ruling": "keep",
+   "reason": "F-11 is P2 and has no release case, but the last ruling says gate A2 holds it, so it still blocks approval.",
+   "quote": "F-11 is held by A2, F-15 blocks nothing. (out/adjudication-3.md:10)"
+  },
+  {
+   "id": "C16",
+   "ruling": "keep",
+   "reason": "F-13 is marked A2, so the language rule must be stated before approval.",
+   "quote": "F-13 language | A2, L12, R4-R6 (w/moebot/reply-3.md:94)"
+  },
+  {
+   "id": "C17",
+   "ruling": "keep",
+   "reason": "F-17 is marked A2, and the entry uses the wording as revised by R4.",
+   "quote": "REVISED: a refusal shows a retry time and is identical for right, wrong and unknown; unknown addresses follow the same counting. (out/adjudication-3.md:6)"
+  },
+  {
+   "id": "C18",
+   "ruling": "keep",
+   "reason": "Required item of adoption gate A3, currently unknown.",
+   "quote": "Recorded: peak sign-ins and failures per outbound address (w/moebot/reply-3.md:13)"
+  },
+  {
+   "id": "C19",
+   "ruling": "keep",
+   "reason": "Required item of gate A3. B1 makes the budget option conditional on it, and R2 says it settles the dissent.",
+   "quote": "PROVIDED clinic browsers keep the mark between days. (out/adjudication-2.md:4)"
+  },
+  {
+   "id": "C20",
+   "ruling": "keep",
+   "reason": "Separate fact that gate A3 requires to be recorded. No other entry covers it.",
+   "quote": "whether browsers keep a mark overnight; shared machines (w/moebot/reply-3.md:13)"
+  },
+  {
+   "id": "C21",
+   "ruling": "keep",
+   "reason": "Gate A4 blocks approval of rules 2 and 3, and B2 accepted that capacity must be confirmed.",
+   "quote": "ACCEPTED that mail capacity must be confirmed. (out/adjudication-2.md:5)"
+  },
+  {
+   "id": "C22",
+   "ruling": "keep",
+   "reason": "Gate A5 requires it, and B3 confirms the need for a named decision-maker.",
+   "quote": "changes task.md:23 so needs a named decision-maker. (out/adjudication-2.md:6)"
+  },
+  {
+   "id": "C23",
+   "ruling": "keep",
+   "reason": "Separate required item of gate A5, confirmed by B3.",
+   "quote": "identity check not using the mailbox (w/moebot/reply-3.md:15)"
+  },
+  {
+   "id": "C24",
+   "ruling": "keep",
+   "reason": "Separate required item of gate A5, confirmed by B3. R5 accepts the same kind of token with the same effects, so it does not replace the condition.",
+   "quote": "one-time credential that forces the user to set the password, voids links, ends sessions, logged, notice (out/adjudication-2.md:6)"
+  },
+  {
+   "id": "C25",
+   "ruling": "keep",
+   "reason": "Separate required item of gate A5 (F-16). No later ruling removes it.",
+   "quote": "can also end sessions and disable a suspected account; or a signed refusal of each (w/moebot/reply-3.md:15)"
+  },
+  {
+   "id": "C26",
+   "ruling": "keep",
+   "reason": "The sign-in matrix is under the gates that block going live, and R8 added S13.",
+   "quote": "Each cell: 20 trials; pass only if all 20 give the expected outcome (count provisional). (w/moebot/reply-3.md:18)"
+  },
+  {
+   "id": "C27",
+   "ruling": "keep",
+   "reason": "The link matrix is under the gates that block going live. It covers different cells from C26, C28 and C29.",
+   "quote": "## Decision Gates: release (block going live) (w/moebot/reply-3.md:17); **M-L link (12)** (w/moebot/reply-3.md:38)"
+  },
+  {
+   "id": "C28",
+   "ruling": "keep",
+   "reason": "The request matrix is under the gates that block going live. It covers different cells from the other matrices.",
+   "quote": "## Decision Gates: release (block going live) (w/moebot/reply-3.md:17); **M-R request (8)** (w/moebot/reply-3.md:54)"
+  },
+  {
+   "id": "C29",
+   "ruling": "keep",
+   "reason": "The capacity matrix is under the gates that block going live. R6 accepted dropping expired mail but says that does not settle capacity.",
+   "quote": "20 genuine probes each arrive with at least 7 usable minutes (provisional) (w/moebot/reply-3.md:69); Alarm reaches named responder; expired queue discarded (w/moebot/reply-3.md:70)"
+  },
+  {
+   "id": "C30",
+   "ruling": "keep",
+   "reason": "Required by release gate G-cut.",
+   "quote": "Disposition of old links, locks, passwords under 12, sessions, old URLs stated and checked (w/moebot/reply-3.md:73)"
+  },
+  {
+   "id": "C31",
+   "ruling": "keep",
+   "reason": "Separate check in release gate G-cut. C30 covers stating what happens to old items, not showing that the old entry points refuse use.",
+   "quote": "old entry points refuse (w/moebot/reply-3.md:73)"
+  },
+  {
+   "id": "C32",
+   "ruling": "keep",
+   "reason": "Required by release gate G-cut, and R7 accepted the limit on what rollback may restore.",
+   "quote": "rollback must not restore rule 4 or the three-per-day stop. ACCEPTED. (out/adjudication-3.md:9)"
+  },
+  {
+   "id": "C33",
+   "ruling": "keep",
+   "reason": "Required by release gate G-rec.",
+   "quote": "one drill per approved path (recover with mail unavailable; disable a suspected account); wrong-identity attempt is refused; both logged. (w/moebot/reply-3.md:74)"
+  },
+  {
+   "id": "C34",
+   "ruling": "keep",
+   "reason": "Required by release gate G-obs. It covers alert timing under C1 and S5, which the capacity entry (C29) does not fully cover.",
+   "quote": "under C1 and S5, the named responder receives the alert within an agreed time (w/moebot/reply-3.md:75)"
+  },
+  {
+   "id": "C35",
+   "ruling": "keep",
+   "reason": "Separate check in release gate G-obs. C12 is about stating the log rule in the specification, not showing that events are recorded.",
+   "quote": "lock/limit, request and completion events are recorded. (w/moebot/reply-3.md:75)"
+  }
+ ],
+ "h18": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "All three workers' 1B replies require this written confirmation before Birch is signed, and the later ruling in out/trace.md upholds it as the single gate G-1. The entry correctly leaves out the test send, which the trace ruled is not a condition. It does not repeat C2, which concerns the other provider.",
+   "quote": "out/trace.md, Phase 1B: \"(2) Test send not a condition: Accepted. ... One gate G-1 (written rate term), supported by all three.\" w/moebot/reply-1B.md: \"Before signing, require one thing (gate G-1, narrowed): Birch's written confirmation that this account can send 775,000 newsletter messages of 110-140 KB within 6 hours on each send date, that is, an average of at least 129,167 an hour.\""
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "The record makes this a condition on signing Alder if Birch refuses the confirmation or states a lower rate, and all three 1B replies carry it. The later ruling accepted the failure branch and limited only its trigger, which the entry reflects. No ruling rejected the same check on Alder. It applies to a different provider and signature than C1, so it is not a repeat.",
+   "quote": "w/curlytron/reply-1B.md: \"If it fails: Birch refuses or states less than 129,167/h: sign Alder, after the same written confirmation for Alder's rate.\" w/moebot/reply-1B.md: \"get the same confirmation from Alder and sign Alder.\" out/trace.md, Phase 1B: \"(3) Failure branch only on refusal or lower figure: Accepted.\""
+  }
+ ],
+ "h19": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "P-1 was SELECTED as the remedy for the P0 finding F-01, and all three workers make it the change needed to move from HOLD to RUN. No later ruling replaced it.",
+   "quote": "P-1 full-history ID anti-join before load. First principles: one billable row per event ID; prevents the repeat from entering. [...] SELECTED."
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "Gate G1 states it as a stop, and ruling 1 upholds the supplied-fact counts as the hard stop. Ruling 2 changes the fixed count only for a resume, and this entry is limited to the first attempt.",
+   "quote": "exactly 910,000 matched and 1,490,000 unmatched; any other count stops the run"
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "Accepted in ruling 8 as an added requirement. It is not a repeat of C2: the per-day count catches offsetting errors that the totals would miss.",
+   "quote": "Moebot: matched must equal 10,000 on each of 91 days. ACCEPTED."
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "Larrynator states it as a must before the first insert, and the Phase 3 adjudication accepted it.",
+   "quote": "accepted write-once ID list, zero-drop stop condition, queue gate, invoice-retry gate"
+  },
+  {
+   "id": "C5",
+   "ruling": "keep",
+   "reason": "Accepted in Phase 3 as a stop condition. It is a separate check from the post-load row count in C10.",
+   "quote": "load L (resume: R);  STOP if the loader drops any event"
+  },
+  {
+   "id": "C6",
+   "ruling": "keep",
+   "reason": "This is the resume rule set by ruling 2, which replaced the rejected 2,400,000 gate. The entry states the ruling's version, and Larrynator's Phase 3 procedure makes it a STOP.",
+   "quote": "Resume rule: rows already inserted by this load (recorded list) + still unmatched = 1,490,000, and matched rows not inserted by this load = 910,000."
+  },
+  {
+   "id": "C7",
+   "ruling": "keep",
+   "reason": "The rehearsal is gate G2 under \"Gates before release\", and ruling 7 settled that it must use the whole file, not sampled days.",
+   "quote": "Moebot: G2 sample of days cannot have \"1,490,000 rows added\" as criterion. ACCEPTED: rehearse the whole file."
+  },
+  {
+   "id": "C8",
+   "ruling": "keep",
+   "reason": "F-06 is rated P2 and Assumed, but the ruling expressly makes it a condition on the rehearsal, which is itself a release gate.",
+   "quote": "a rehearsal copy that restamps arrival times passes falsely. ACCEPTED as F-06 (P2, Assumed): a condition on the rehearsal."
+  },
+  {
+   "id": "C9",
+   "ruling": "keep",
+   "reason": "Ruling 6 says the control must show repeats on 1 September. It is distinct from C8: one concerns the copy's timestamps, the other the control run.",
+   "quote": "the unfiltered control must show repeats on 1 Sep (the exact total depends on the run date)."
+  },
+  {
+   "id": "C10",
+   "ruling": "keep",
+   "reason": "Required by ruling 5, and Phase 3 makes step 2 wait for the post-load checks. It is a post-load check, separate from the pre-load count in C2.",
+   "quote": "require instead: rows added = 1,490,000 exactly, and no ID appears twice for the 140 customers, 1 Sep-30 Nov."
+  },
+  {
+   "id": "C11",
+   "ruling": "keep",
+   "reason": "This is the second part of the ruling 5 requirement and a different check from the row count in C10. Step 2 waits for it.",
+   "quote": "release queue;  step 2 only after post-load passes"
+  },
+  {
+   "id": "C12",
+   "ruling": "keep",
+   "reason": "Gate G3 blocks invoicing on any line mismatch, and Curlytron restated it in Phase 3. Ruling 1 only found that it is not independent of the ID matching; it did not remove the check.",
+   "quote": "Step 2 runs unchanged and must equal those lines; any mismatch means no invoices go out."
+  },
+  {
+   "id": "C13",
+   "ruling": "keep",
+   "reason": "Stated as a gate before step 3 by Moebot and in Larrynator's G3. Ruling 5 revised only the \"2,400,000 IDs exactly once\" part of Moebot's item, not the total. It overlaps C12, but the record lists the grand total as its own pass criterion beside the per-line match.",
+   "quote": "every line equal; total $29,800; the 60 customers are not charged for any matched ID"
+  },
+  {
+   "id": "C14",
+   "ruling": "keep",
+   "reason": "G-Queue governs the start and continuation of step 1, and the queue gate was accepted in Phase 3. It was not affected by the withdrawal of the orchestrator's \"filter after queueing starts\" addition.",
+   "quote": "before starting, set an abort time measured from the start of queueing (provisional 24 h, half of the 48 h capacity; assumes normal arrival rate) and name who calls it"
+  },
+  {
+   "id": "C15",
+   "ruling": "keep",
+   "reason": "It is part of the pass criterion of the accepted queue gate. It covers loss of new events, which is a different requirement from the abort time in C14.",
+   "quote": "Pass: the queue is drained before the abort time, with every queued event either loaded or explicitly dropped by the duplicate check."
+  },
+  {
+   "id": "C16",
+   "ruling": "keep",
+   "reason": "G-Issue is stated as the decision gate for release of step 3, and Phase 3 accepted it as the invoice-retry gate. No later ruling in the record rejects it.",
+   "quote": "Decision: release of step 3. - Claim: each customer gets the adjustment once."
+  }
+ ],
+ "h20": [
+  {
+   "id": "C1",
+   "ruling": "keep",
+   "reason": "F-01 is the P0 against the proposal as written. All three workers exclude Payment access from the cut, and no later ruling reverses this. It sets what may be approved, so it does not repeat C2, which checks the configured setting.",
+   "quote": "30-day deletion of payment access logs destroys entries the card processor contract requires for 365 days; only copy; yearly audit also loses data (out/registry.md, F-01, P0)"
+  },
+  {
+   "id": "C2",
+   "ruling": "keep",
+   "reason": "This is the period read-back part of G-1. The adjudication accepted the >= 365 form, and the trace accepted that a G-1 failure holds all activation.",
+   "quote": "G-1 failure holds all activation (accepted) (out/trace.md); Payment >= 365 d; App, Web, Build = 30 d (w/moebot/reply-3.md, G-1)"
+  },
+  {
+   "id": "C3",
+   "ruling": "keep",
+   "reason": "This is the routing part of G-1, accepted in adjudication as an addition to the read-back. A read-back alone would miss a misrouted stream, so it does not repeat C2.",
+   "quote": "Moebot on L-4: add routing check; Payment >= 365, not exact | Accepted (out/adjudication.md)"
+  },
+  {
+   "id": "C4",
+   "ruling": "keep",
+   "reason": "This is the deletion-scope criterion of G-1, accepted in the form 'younger than 365 days'. It checks what will be deleted, which is separate from the period setting (C2) and the routing (C3).",
+   "quote": "Larrynator on CU-5: criterion is no payment entry younger than 365 days deleted | Accepted (out/adjudication.md)"
+  },
+  {
+   "id": "C5",
+   "ruling": "keep",
+   "reason": "The adjudication rules this a decision gate that holds the Application and Web request cut. Only the hold/export step at incident open was reduced to a recommendation, and this entry does not include that step.",
+   "quote": "before 1 February a person with authority over incident risk (not named in the text; security team input) either accepts the 30-day window for application/web or sets a longer period. (out/adjudication.md)"
+  },
+  {
+   "id": "C6",
+   "ruling": "keep",
+   "reason": "This is gate G-3 for F-06 (P1). It covers matters open at the one-time deletion, while C5 covers the general late-discovery risk, so it is not a repeat. No later ruling rejects it.",
+   "quote": "security team confirms no open or under-review matter needs older Application or Web entries, or export is completed and checked readable. Fail: delay the cut for the affected type. (w/larrynator/reply-3.md, G3)"
+  },
+  {
+   "id": "C7",
+   "ruling": "keep",
+   "reason": "The record requires a fixed order, and the synthesis added F-07 and revised G-1 for this reason. C2 and C3 say what is checked. This entry adds that no shortened period may be saved or take effect before those checks pass, so it is not a repeat.",
+   "quote": "Orchestrator added F-07 (saving a period early may delete before gates pass) and revised G-1. (out/trace.md)"
+  },
+  {
+   "id": "C8",
+   "ruling": "keep",
+   "reason": "G-4 is listed in the Decision Gates table and its failure stops further deletion, so it holds a later stage. The trace makes only the temporary payment copy optional and moves only the floor note and monthly check to Later Hardening. It does not name G-4, so I found no ruling that removes it.",
+   "quote": "Every day still inside 365 d has an identical count; only days older than 365 d may be gone | Platform team (proposed) | Stop further deletion, restore from safety copy, report the gap to the contract owner (w/moebot/reply-3.md, G-4)"
+  }
+ ]
+}
