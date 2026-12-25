@@ -123,7 +123,7 @@ The review is read-only unless you authorize changes. Checks that the agent prop
 
 **Mode A or Mode B.** In Mode A each persona runs in its own agent context, so the first round is independent. In Mode B one context applies the three viewpoints in turn, and the report must say that their agreement is not independent corroboration. An agent that can start workers is expected to choose Mode A unless you ask for Mode B.
 
-**Size.** MPDD reports are long, even for small inputs. Before it starts, the agent reads about 8,200 words of instructions (about 9,500 with Shempomatic). Recorded report sizes:
+**Size.** MPDD reports are long, even for small inputs. Before it starts, the agent reads about 8,600 words of instructions (about 9,900 with Shempomatic). Recorded report sizes:
 
 | Run | Input | Final report |
 | --- | --- | --- |
