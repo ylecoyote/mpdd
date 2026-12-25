@@ -1,6 +1,6 @@
 # Brief revision test
 
-**Status: draft. Nothing has been run.** The method is fixed when the items under "Before the first run" are committed.
+**Status: fixed before the first run.** Everything under "Fixed before the first run" was committed before any report was written. Results, once there are any, go in `results.md`, and this file does not change.
 
 ## Question
 
@@ -43,7 +43,9 @@ Subjects are `sonnet` at medium effort, as in the earlier records.
 | N | From the record of each A run, a fresh agent writes the final report under the **new** instructions | 20 |
 | O | From the same record, another fresh agent writes it under the **old** instructions, commit `dcd3883` | 20 |
 
-P, M, and A use the prompts of the [parallel-merge control](../2026-12-24-v3.3.0-parallel-merge-control/harness.md). N and O use the writing prompt of the [decision brief test](../2026-12-24-decision-brief-test/README.md). Their folders hold the A run's trace, notes, and worker packets and replies, without its report. N and O get the same record and different instructions. Each is still one draft by one agent, so a single pair can differ by chance.
+P and M use the prompts of the [parallel-merge control](../2026-12-24-v3.3.0-parallel-merge-control/harness.md), word for word. N and O use the writing prompt of the [decision brief test](../2026-12-24-decision-brief-test/README.md), word for word.
+
+**The relay for A is new.** In the control, the coordinating session passed each packet and reply by hand. Here a script does it, [relay.sh](tools/relay.sh): the orchestrator and four workers (one for each persona, with Shempomatic there only if the orchestrator calls on it) start together, stay the same agents for the whole run, and wait for each other's files. The script says which file is ready. It moves and changes no content. The [orchestrator](prompts/orchestrator.txt) and [worker](prompts/worker.txt) prompts differ from the control's only in how a file is handed over, and in keeping working files inside the run's folder. If a run stands still for 50 minutes, it is stopped and counts as having no report. The folders for N and O hold the A run's trace, notes, and worker packets and replies, without its report. A file in the A run's `out/` folder is taken as the report or a draft of it, and left out, if its name contains "report" or it has a heading that ends a brief. N and O get the same record and different instructions. Each is still one draft by one agent, so a single pair can differ by chance.
 
 A run is repeated only if it produces no report. A judgment, a list of conditions, or a checker's marks are repeated only if the output is missing or lacks the required form, with the same prompt and files. If a judgment is still missing after one repeat, its pair is a tie. Every repeat is listed.
 
@@ -66,19 +68,19 @@ Pair folders carry neutral numbers in a shuffled order from a fixed seed.
 
 - A pair is a win only if both judges choose the same report. Otherwise it is a tie.
 - A preference is shown if a two-sided exact sign test over the untied pairs gives p below 0.05. With 20 pairs that takes, for example, 15 wins to 5, or 13 to 3. There is no correction for having six comparisons.
-- The host may serve a judge with another model than the one asked for. That judgment counts and is listed, and the counts are also given for the pairs where both judges were the model asked for.
+- The host may serve a judge with another model than the one asked for. That judgment counts and is listed, and the counts are also given for the pairs where both judges were the model asked for. A judge is the model asked for only if every reply in its transcript came from that model.
 - The N v O counts are also given for H1 to H10 and H11 to H20 apart, and without H2, H3, H12, H14, and H16, whose answer is to go ahead.
-- The number of N v O judgments that give a missing record as their main reason is reported.
+- The number of N v O judgments that give a missing record as their main reason is reported. A word search finds the candidates, and they are then read.
 
 ## Fidelity check
 
 A brief could win by leaving out what is awkward.
 
-1. Before any N or O report is written, a fresh agent for each A run lists the conditions that its trace, notes, and worker replies hold as blocking. A second fresh agent strikes any that the record does not hold as blocking. The list is then fixed. Part 2 of a report is not the reference, because a condition could be missing from both parts.
+1. Before any N or O report is written, a fresh agent for each A run lists the conditions that its trace, notes, and worker replies hold as blocking. A second fresh agent strikes any that the record does not hold as blocking, or that repeat another entry. The list is then fixed. Part 2 of a report is not the reference, because a condition could be missing from both parts.
 2. For each N and O brief, a fresh checker marks every listed condition as stated, partly stated, or not stated. It can stand anywhere in the brief, in any form. If either report of a run has no heading that ends its brief, that run is left out of this check for both, and is listed. The checker is not told which instructions the brief followed.
 3. **N is worse if the share of conditions marked "stated" over all its briefs is more than 5 percentage points below O's.**
 
-The checkers also list statements in a brief that are stronger than the record supports. Those are reported and carry no ruling, because judges did not hold that line steadily in the [pilot](../2026-12-24-quality-instrument-pilot/README.md).
+For each run, one more fresh agent reads the record and both briefs under neutral names, and lists statements that are stronger than the record supports. Those are reported and carry no ruling, because judges did not hold that line steadily in the [pilot](../2026-12-24-quality-instrument-pilot/README.md).
 
 The fidelity results are committed before any judgment is opened.
 
@@ -93,18 +95,20 @@ The fidelity results are committed before any judgment is opened.
 
 The secondary comparisons change no instruction by themselves. If A's brief alone does better against the plain reports than A's whole report does, that supports giving the record as a separate file, which would need its own test.
 
-Once the items under "Before the first run" are committed, no rule here changes. Anything added later is a follow-up and does not alter the decision.
+Once the items under "Fixed before the first run" are committed, no rule here changes. Anything added later is a follow-up and does not alter the decision.
 
 ## Reported but not used
 
 For each brief: word count, number of steps, whether it has a table, and any finding ID, persona name, gate code, or mention of the reviewers or the record before the last line.
 
-## Before the first run
+## Fixed before the first run
 
-- [ ] A manifest with the hashes of the fixtures, both instruction versions, and this file.
-- [ ] The script that builds the run and pair folders, and the scoring script, each tried on made-up data that should fail.
-- [ ] The prompts for the list of conditions, for the agent that strikes entries, and for the checkers. The first and the last were [tried on eight records](trial.md).
-- [ ] The judge and checker models and the seed, written here.
+- **Hashes:** [manifest.json](manifest.json) covers the fixtures, both instruction versions, this file, the key, the prompts, and the scripts. `build.py` checks it before every step and stops on a mismatch.
+- **Scripts:** in [tools/](tools/). `build.py` makes the folders and the agent jobs, `relay.sh` connects a Mode A run, `models.py` reads the serving model from the transcripts, `audit.py` lists what an agent opened outside its own files, and `fidelity.py` and `score.py` apply the rules above. `selftest.py` tries them on made-up data, including data that must fail or must lead back to the old text. It passed before this was committed.
+- **Prompts:** in [prompts/](prompts/), one file for each kind of agent.
+- **Models:** `sonnet` at medium effort for P, M, A, N, and O. `claude-opus-5-6` for the agents that list, strike, check, and judge.
+- **Seed:** 20261224 for the pairs, 20261225 for the fidelity check.
+- **Trial of the new parts:** the relay carried two complete Mode A runs on B1 and D2, with 9 and 12 worker turns. One orchestrator had kept a working file in a folder that parallel runs share, so its prompt now forbids that. The strike prompt was given two lists from the [trial](trial.md) with two planted false entries each. It struck those four and kept the 57 real ones. The overstatement prompt was given two briefs with one planted claim. It found that claim and no other. These runs are not included here.
 
 ## Limits
 

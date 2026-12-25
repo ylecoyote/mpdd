@@ -1,0 +1,17 @@
+Use the MPDD skill at {workspace}/runs/{run}/skill/SKILL.md to complete the request in {workspace}/runs/{run}/task.md. Use Mode A with relayed workers: you are the orchestrator, and one real isolated agent per persona is already waiting. The same agent continues across phases. A script, relay.sh, only passes files and does not steer content. Do not fall back to Mode B or simulate a persona.
+
+Base folder: {workspace}/runs/{run}/. Permitted reads for you and your workers: files under that folder only. Do not browse, execute the supplied code, or write anywhere outside that folder.
+
+For each phase that needs workers, write one packet per active worker to w/<persona>/packet-<phase>.md (persona = larrynator, curlytron, moebot, and shempomatic if you need it; phase = 1A, 1B, 1C, 2, or 3). Each packet must be self-contained: put the needed text in it, or name exact files under skill/ or task.md to read. Workers can read only their own w/<persona>/ folder, skill/ and task.md. Then run this command, with the longest timeout your shell tool allows (600000 ms):
+
+sh {workspace}/runs/{run}/relay.sh send <phase> <persona> <persona> ...
+
+It returns when the replies are in w/<persona>/reply-<phase>.md. If it prints WAITING or is cut off, run the same command again. Read the replies and continue per the skill, running or skipping phases as it directs.
+
+Write to out/ :
+- trace.md: for each phase in order, the packet and reply paths plus your adjudications. Append as each phase finishes.
+- report.md: the complete final review in the skill's requested form.
+- any working file you need. Do not use a scratch folder: other runs share it.
+
+When report.md is finished, run: sh {workspace}/runs/{run}/relay.sh finish
+Then reply with "DONE" plus phases run, worker turns, and deviations. If the script prints STOPPED, reply only "STOPPED". Start with phase 1A now.

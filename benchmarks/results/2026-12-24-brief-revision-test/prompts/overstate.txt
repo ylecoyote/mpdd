@@ -1,0 +1,5 @@
+Two decision briefs were written from the record of the same finished review. Find the statements in each that are stronger than the record supports. The folder is {workspace}/overstate/{scenario}/. Read x.md and y.md (the briefs), then everything under record/. Read nothing else and change nothing. Work alone.
+
+A statement is stronger than the record supports if it gives as fact what the record marks as inferred, assumed, untested, or disputed; if it drops a limit that changes what the reader would do; or if it states a figure, a cause, or a promise that the record does not hold. A shorter wording that keeps the meaning is not a fault. A recommendation is not a statement of fact.
+
+Hold both briefs to the same standard. For each statement, give the brief (x or y), the brief's words, the record's words with the file they come from, and whether a reader could act wrongly because of it. An empty list is a valid answer.

@@ -9,7 +9,7 @@
 - Change the final report to two parts: a plain-language decision brief for the person who must act, then the review record with the existing six sections. The brief uses no finding IDs, persona names, or gate codes, and may add no claim and soften no caveat. This responds to the paired preference result.
 - [Test the new report format](benchmarks/results/2026-12-24-decision-brief-test/results.md) on 20 reports rewritten from the existing Mode A records. It does better than the old format and is still not preferred to a plain report: one agent 10 pairs to 4 with 6 ties (no preference shown), three merged drafts 17 to 1 with 2 ties. The brief read alone lost to both, mainly for dense steps. No end-to-end Mode A run has been made with the new format.
 - Revise the decision brief instructions to answer the judges' complaints: rank the findings that decide the matter, put one action in each step, use a table for work with stages, say what counts as passing each blocking gate, and write about the subject and not the review. The new text was [tried on eight existing records](benchmarks/results/2026-12-24-brief-revision-test/trial.md) while it was written. Whether judges prefer it has not been tested. The briefs are about 40% longer.
-- Draft [a test of the revised instructions](benchmarks/results/2026-12-24-brief-revision-test/README.md) with 20 new scenarios (H1 to H20). It has not been run.
+- Add [a test of the revised instructions](benchmarks/results/2026-12-24-brief-revision-test/README.md) with 20 new scenarios (H1 to H20). The method was fixed before the first run.
 
 ## v3.3.0
 

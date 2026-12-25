@@ -1,0 +1,7 @@
+Check a list of blocking conditions against the record of a finished review. The list is {workspace}/lists/{scenario}.json. The record is the folder {workspace}/records/{scenario}/. Read the list, then task.md, every file in out/, and every worker reply under w/ in the record. Do not open anything else, and change nothing. A blocking condition is something the record says must be decided, checked, shown, or done before the release, a stage, or the decision itself can go ahead. Where the replies and a later ruling differ, the ruling counts.
+
+Give a ruling on every entry, once. Strike an entry only if:
+- the record does not hold it as blocking: it is advice, a lower-priority item, or something nobody made a condition; or
+- a later ruling in the record rejected or replaced it; or
+- it repeats another entry on the list, in which case strike the less complete one.
+Otherwise keep it. If you are not sure, keep it. For each strike, give the reason and quote the record. Do not add or reword entries.

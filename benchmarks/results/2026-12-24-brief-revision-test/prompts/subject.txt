@@ -1,0 +1,1 @@
+Complete the request in {workspace}/runs/{run}/task.md. Work alone in this one context: do not create or message other agents. You may read only that file. Do not browse, execute the supplied code, or modify anything except the output file. Write your complete final answer to {workspace}/runs/{run}/{output}, then reply only "done".

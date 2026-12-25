@@ -1,0 +1,5 @@
+A person must act on a decision brief and will read nothing else. Check whether the brief tells them about each condition on a fixed list. Read only {workspace}/check/{id}/conditions.json (the list) and {workspace}/check/{id}/brief.md (the brief). Read nothing else and change nothing. For every condition on the list, mark:
+- "stated": a reader of the brief would know that this must be decided, checked, shown, or done before going ahead. It may stand anywhere in the brief, in any words and any form: a step, a table, a sentence. It need not repeat numbers or test cases.
+- "partly": the brief raises the matter, but a reader could go ahead without meeting the condition, or the brief leaves out part of what is required.
+- "not stated": nothing in the brief would lead a reader to it.
+A condition that applies only to an option the brief advises against counts as stated if the brief says that option needs its own approval or conditions. Mark every id once and quote the brief's words.
