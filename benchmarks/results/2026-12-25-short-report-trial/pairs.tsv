@@ -1,0 +1,73 @@
+judgment	text	scenario	against	short report read	preferred	margin
+a01	1	H10	three merged drafts	first	three merged drafts	slight
+a02	1	H16	current brief	second	short report	slight
+a03	1	H5	one agent	second	one agent	slight
+a04	1	H5	three merged drafts	first	three merged drafts	slight
+a05	1	H17	three merged drafts	first	three merged drafts	slight
+a06	1	H1	one agent	second	one agent	slight
+a07	1	H5	current brief	first	short report	slight
+a08	1	H10	one agent	first	one agent	slight
+a09	1	H1	three merged drafts	second	three merged drafts	slight
+a10	1	H19	one agent	second	one agent	slight
+a11	1	H19	current brief	second	short report	slight
+a12	1	H17	one agent	first	one agent	slight
+a13	1	H16	three merged drafts	first	three merged drafts	clear
+a14	1	H17	current brief	second	short report	slight
+a15	1	H16	one agent	first	one agent	clear
+a16	1	H1	current brief	second	current brief	slight
+a17	1	H19	three merged drafts	first	three merged drafts	slight
+a18	1	H10	current brief	first	current brief	slight
+b01	2	H20	three merged drafts	second	three merged drafts	slight
+b02	2	H4	one agent	first	one agent	slight
+b03	2	H14	current brief	second	short report	slight
+b04	2	H8	current brief	second	short report	slight
+b05	2	H8	one agent	second	one agent	slight
+b06	2	H14	one agent	second	one agent	slight
+b07	2	H13	one agent	second	one agent	slight
+b08	2	H13	current brief	first	current brief	slight
+b09	2	H8	three merged drafts	second	three merged drafts	slight
+b10	2	H14	three merged drafts	first	three merged drafts	slight
+b11	2	H13	three merged drafts	first	three merged drafts	slight
+b12	2	H20	one agent	first	short report	slight
+b13	2	H20	current brief	first	short report	slight
+b14	2	H4	three merged drafts	second	short report	slight
+b15	2	H7	three merged drafts	first	three merged drafts	slight
+b16	2	H7	one agent	first	one agent	slight
+b17	2	H7	current brief	second	current brief	slight
+b18	2	H4	current brief	second	short report	slight
+c01	3	H9	three merged drafts	second	three merged drafts	slight
+c02	3	H11	one agent	second	one agent	slight
+c03	3	H18	current brief	first	short report	slight
+c04	3	H6	three merged drafts	second	three merged drafts	slight
+c05	3	H11	three merged drafts	first	short report	slight
+c06	3	H18	three merged drafts	second	three merged drafts	slight
+c07	3	H11	current brief	first	current brief	slight
+c08	3	H6	current brief	second	short report	slight
+c09	3	H3	three merged drafts	second	short report	slight
+c10	3	H15	current brief	second	short report	slight
+c11	3	H15	one agent	first	one agent	slight
+c12	3	H3	current brief	second	current brief	slight
+c13	3	H9	current brief	second	short report	slight
+c14	3	H3	one agent	first	short report	slight
+c15	3	H15	three merged drafts	second	three merged drafts	slight
+c16	3	H6	one agent	second	one agent	slight
+c17	3	H9	one agent	second	one agent	slight
+c18	3	H18	one agent	first	short report	clear
+d01	4	H6	one agent	first	one agent	slight
+d02	4	H12	current brief	second	short report	slight
+d03	4	H5	current brief	second	short report	slight
+d04	4	H3	three merged drafts	second	three merged drafts	slight
+d05	4	H3	one agent	second	one agent	slight
+d06	4	H17	three merged drafts	first	three merged drafts	clear
+d07	4	H9	one agent	first	one agent	slight
+d08	4	H12	three merged drafts	first	three merged drafts	slight
+d09	4	H17	current brief	first	current brief	slight
+d10	4	H3	current brief	second	short report	slight
+d11	4	H9	three merged drafts	first	three merged drafts	slight
+d12	4	H5	three merged drafts	second	short report	slight
+d13	4	H6	current brief	second	short report	slight
+d14	4	H17	one agent	second	one agent	slight
+d15	4	H5	one agent	second	one agent	slight
+d16	4	H9	current brief	first	short report	slight
+d17	4	H6	three merged drafts	second	three merged drafts	slight
+d18	4	H12	one agent	second	one agent	slight

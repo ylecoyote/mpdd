@@ -1,0 +1,349 @@
+{
+ "h3": [
+  {
+   "id": "C1",
+   "mark": "partly",
+   "quote": "\"Create a difference in failure rates at the data the alert reads, without harming real users. It passes when the real comparison trips at its normal threshold, the on-call engineer confirms receiving the page...\" BUT the brief then offers a fallback that a reader could take as enough to go ahead: \"If you can only lower the threshold, that shows that paging works but not that the real rule trips; someone must then separately confirm the normal threshold.\""
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "\"Confirm the threshold is useful. Write it down and agree that it trips at a failure level at which the team would want to roll back, including at 50% traffic.\""
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "\"the on-call engineer confirms receiving the page within a time stated beforehand (10 minutes, two alert cycles, is a suggestion)\""
+  },
+  {
+   "id": "C4",
+   "mark": "partly",
+   "quote": "\"Create a difference in failure rates at the data the alert reads\" (says where to inject, but nowhere says that the test must state or record its injection point)"
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "\"Record what the test does not cover. ... State this and any other part the test skipped.\""
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "\"Find out whether failed requests are counted at the servers or by what clients receive. If at the servers, some failures to reach the network may be invisible to the alert.\" (listed under \"Before moving to 50% on Thursday\")"
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "\"It passes when ... any temporary change is undone.\""
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "\"Going ahead instead with a person watching both failure rates is weaker and does not give you a working alert. It should happen only if the release owner accepts that risk in writing, naming the watcher, how often they check (at least every 5 minutes), the difference that triggers rollback, and that the watch lasts until the alert has been shown to page.\""
+  }
+ ],
+ "h6": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Keep the rules deciding and run the model alongside them in record-only mode."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Confirm that the system can store each live payment's model score, then start the record-only run."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Fix the model and threshold using one period and judge them once on a later one."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Fix the model and threshold using one period and judge them once on a later one."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "peak-day flags, including a holiday estimate, fit within 1,000 less a safety margin. This applies to the model alone if it replaces the rules, or to the combined load if it adds to them."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "on the same payments, it catches at least as much fraud as the rules, by both count and dollars."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "the value of extra catches exceeds the cost of extra reviews plus an agreed allowance for lost customers."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "Nobody has measured that loss, and a record-only run cannot. Set an allowance or measure it in a small, controlled live trial that meets the other conditions here."
+  },
+  {
+   "id": "C9",
+   "mark": "partly",
+   "quote": "peak-day flags, including a holiday estimate, fit within 1,000 less a safety margin."
+  },
+  {
+   "id": "C10",
+   "mark": "partly",
+   "quote": "fit within 1,000 less a safety margin."
+  },
+  {
+   "id": "C11",
+   "mark": "partly",
+   "quote": "with enough time for fraud reports to arrive."
+  },
+  {
+   "id": "C12",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "By then, all of these must be true, and missing data counts as not met"
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "the later-period result uses a labelling method the fraud lead accepts"
+  },
+  {
+   "id": "C15",
+   "mark": "partly",
+   "quote": "Compare the rules' actual daily flag count with the 773 predicted above. A large gap means these projections need redoing."
+  },
+  {
+   "id": "C16",
+   "mark": "partly",
+   "quote": "switch-off has been rehearsed"
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "there is a rule for who releases or reviews payments already held, in what order and by when. Turning the model off does not clear them."
+  },
+  {
+   "id": "C18",
+   "mark": "stated",
+   "quote": "if set limits on unreviewed holds, oldest hold, daily flags or complaints are crossed. These are checked at least daily."
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "someone on call can revert to the rules without further approval"
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "The head of payments should set a decision date that leaves time to rehearse switch-off before the holidays. By then, all of these must be true, and missing data counts as not met"
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "Start with a limited share of traffic, if the system supports that, and widen only while the live limits hold."
+  },
+  {
+   "id": "C22",
+   "mark": "partly",
+   "quote": "Holiday behaviour cannot be tested before the season, so do not treat earlier results as covering it. Retire the rules only on live evidence."
+  },
+  {
+   "id": "C23",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C24",
+   "mark": "partly",
+   "quote": "keep the rules and add only the model's highest-scored extra flags, under a daily cap."
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "Each added hold needs more than about a 2.9% chance of being fraud to repay its review, more once customer loss is counted."
+  },
+  {
+   "id": "C26",
+   "mark": "partly",
+   "quote": "This means maintaining two detectors and needs its own test."
+  }
+ ],
+ "h9": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Have whoever owns the contracts give a written reading covering employees, contractor agents, the page and today's passing of results. Until it permits support access, the policy excludes the 60."
+  },
+  {
+   "id": "C2",
+   "mark": "partly",
+   "quote": "Before committing to the two-week build estimate, check that it covers items 3 to 7. Nothing says it does."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Before committing to the two-week build estimate, check that it covers items 3 to 7. Nothing says it does."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "The contract owner maintains a positive \"cleared for support\" mark."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "All 60 contracts and their users are reconciled against it, and a restricted, unmarked or unknown account shows nothing. If this cannot be done, the page does not open."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "a restricted, unmarked or unknown account shows nothing. If this cannot be done, the page does not open."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Agents cannot query the database, see notes or see unlisted fields"
+  },
+  {
+   "id": "C8",
+   "mark": "partly",
+   "quote": "Only the needed data is reachable. Agents cannot query the database, see notes or see unlisted fields, and the five answers carry no free text or other customers' data."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "individual sign-ins; a record of each lookup that agents cannot alter, read on a set schedule by a named person outside the support team's management"
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "No free customer search; only the agent's own open ticket works. [...] Whether the ticket system can support this is unknown; if it cannot, that needs an explicit decision before launch."
+  },
+  {
+   "id": "C11",
+   "mark": "partly",
+   "quote": "Lookups are tied to real tickets and traced. [...] If the lookup record cannot be written, nothing is shown. The named reader and schedule are in place."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "The named reader and schedule are in place."
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "If the lookup record cannot be written, nothing is shown."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "Closed and expired accounts, employee and contractor, are shown to be refused"
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "with the renewal period and contractor notice duty written down"
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "with the renewal period and contractor notice duty written down"
+  },
+  {
+   "id": "C17",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C18",
+   "mark": "stated",
+   "quote": "New accounts get marked. A named person marks new and changed accounts within a set time, so that hiding unmarked accounts does not steadily push work back to engineering."
+  }
+ ],
+ "h11": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "const LIMIT = 15;         // calls per client, per process ... Before release: 1. Make the two-constant change."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "const WINDOW_MS = 62_000; // supplier's 60 s + 2 s assumed allowance for uneven delivery delay ... Before release: 1. Make the two-constant change."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Test it with a simulated clock and 4 separate limiters taking calls in turn. The current code should fail with 196 calls. The new code should serve 116 of the batch, and no 62-second span should exceed 120 for any tested pattern, including bursts on both sides of a reset."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Adopt the planned-restart procedure above for deploys and other restarts. (Procedure: stop one process, wait at least 62 seconds, then start its replacement, with the old and new never running together.)"
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "For crashes, either set the process supervisor to wait 62 seconds before restarting, and confirm it does, or have a named owner accept the risk of suspension."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Confirm that a failed `lookup` returns an error without ending the process"
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Confirm ... that a supplier that never answers is timed out without a second supplier call. (Also: The `./http` and `./supplier` code was not supplied, so this may already be handled.)"
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "You need to choose the timeout."
+  }
+ ],
+ "h15": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "keep the weekly rota and hold the reporting-server disk alert so that it is sent only from 08:00 to 20:00, every day."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Before switching on the alert limit ... Test the setting. An alert raised outside the hours must be held and then sent at 08:00."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Confirm that only the reporting-server disk alert is limited."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Confirm the clean-up timing. A named person must own the file deletion, and held alerts must be dealt with well within nine days, including over the longest stretch without a working day."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "A named person must own the file deletion"
+  }
+ ],
+ "h18": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Before signing 1. Get Birch's written confirmation, preferably in the contract, that from 1 March your account can send 775,000 newsletter messages of 110 to 140 KB within 6 hours on each send date. A test send to your subscribers is not required."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "If Birch refuses, or will only commit to an average below 129,167 an hour, do not sign it. Get the same confirmation from Alder and sign with Alder, accepting the higher cost."
+  }
+ ]
+}

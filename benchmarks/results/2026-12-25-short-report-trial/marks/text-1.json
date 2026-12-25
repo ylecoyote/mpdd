@@ -1,0 +1,679 @@
+{
+ "h1": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Handle each type explicitly. Credit only successes. Record failures without moving money. Reverse refunds through the same once-only ledger operation."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Give credits and reversals a permanent unique key on the event ID, written in the same transaction as the balance change. ... A lock in the handler, or marking the event before crediting, is not enough. ... The ledger is shown to support action 1"
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "The ledger is shown to support action 1, with its duplicate and rejection results documented and its keys untouched by cleanup."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Give credits and reversals a permanent unique key on the event ID"
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "A repeat returns success without moving money. ... with its duplicate and rejection results documented"
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "The same ID with different details raises an alert. ... Treat unknown types, invalid events, ledger rejections and ID conflicts the same way. If storing fails, return a non-2xx status."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "The ledger is shown to support action 1, with its duplicate and rejection results documented"
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "Verify the signature over the raw bytes, then parse."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "Compare with `hmac.compare_digest`, encoding both values to bytes."
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "Verify the signature over the raw bytes, then parse."
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "A real provider sandbox delivery and a signed body formatted unlike Python's default are accepted."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "A real provider sandbox delivery and a signed body formatted unlike Python's default are accepted. The second should fail on today's code."
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "A real provider sandbox delivery and a signed body formatted unlike Python's default are accepted. ... Altered or unsigned requests are refused."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "Ship actions 1 to 3 together, then test that version. Fixing only the signature would let more real traffic reach the crediting faults."
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "Decide the refund rules. Cover a balance already spent, partial refunds and a refund that arrives before its payment. ... The business has set the refund rules."
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "Decide the refund rules. Cover a balance already spent, partial refunds and a refund that arrives before its payment. ... The business has set the refund rules."
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "Until reversal is ready, store each refund durably, with a named owner and an alert, before returning 200."
+  },
+  {
+   "id": "C18",
+   "mark": "stated",
+   "quote": "If reversal is deferred, it has also explicitly accepted that a refunded balance stays spendable until someone acts."
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "Credit only successes. ... Treat unknown types, invalid events, ledger rejections and ID conflicts the same way. If storing fails, return a non-2xx status."
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "Each event type, including unknown ones, has the right effect on the balance. A failed store returns non-2xx."
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "Each event still has exactly one effect under forced simultaneous copies (including across two processes), crashes before and after the ledger write, a slow ledger, redelivery after 25 and 73 hours, and reuse of an ID with a different amount. Repeated refunds produce one stored record or one reversal."
+  },
+  {
+   "id": "C22",
+   "mark": "partly",
+   "quote": "The second should fail on today's code."
+  },
+  {
+   "id": "C23",
+   "mark": "stated",
+   "quote": "Ask the provider whether an event keeps its ID across retries ... The provider has answered the three questions in action 4 in writing."
+  },
+  {
+   "id": "C24",
+   "mark": "stated",
+   "quote": "whether a refund's ID differs from the payment's ... The provider has answered the three questions in action 4 in writing. ... If refunds reuse the payment's ID, the once-only key must include more than that ID."
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "whether its `amount_cents` is the refunded amount ... The provider has answered the three questions in action 4 in writing."
+  },
+  {
+   "id": "C26",
+   "mark": "stated",
+   "quote": "Alert on rejected signatures, processing errors and stored events. ... Alerts reach a named owner ... Alert thresholds and how often to reconcile are still to be set."
+  },
+  {
+   "id": "C27",
+   "mark": "stated",
+   "quote": "Reconcile the ledger against the provider by event ID. ... reconciliation finds a deliberately missing entry and a duplicate one. Alert thresholds and how often to reconcile are still to be set."
+  },
+  {
+   "id": "C28",
+   "mark": "stated",
+   "quote": "Alerts reach a named owner"
+  },
+  {
+   "id": "C29",
+   "mark": "partly",
+   "quote": "Treat unknown types, invalid events, ledger rejections and ID conflicts the same way. If storing fails, return a non-2xx status. ... A failed store returns non-2xx."
+  },
+  {
+   "id": "C30",
+   "mark": "stated",
+   "quote": "Ship actions 1 to 3 together, then test that version. ... Tests on the release version"
+  },
+  {
+   "id": "C31",
+   "mark": "stated",
+   "quote": "the deployed endpoint accepts the provider's sandbox delivery"
+  },
+  {
+   "id": "C32",
+   "mark": "stated",
+   "quote": "the source of the live secret is confirmed without printing it"
+  }
+ ],
+ "h5": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Separate switching off from deleting.** At shutoff, disable version 1 and keep the servers restorable"
+  },
+  {
+   "id": "C2",
+   "mark": "partly",
+   "quote": "Product names a replacement or alternative, available by 1 September. If it cannot, or misses 1 September, an executive chooses an interim export off the old runtime"
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Name a retirement owner now and decide go or no-go on 17 November."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Today, have legal read the 19 notice clauses, then send one firm date.** Check the form, recipient, period, and whether changed behaviour or missing bulk export matters."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Do not approve the plan as written, and do not send the 1 June email: a 30 June shutoff breaks the six-month notice promised to 19 customers."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Avoid \"no earlier than\" wording unless legal approves it. A date can probably be moved later, but not safely earlier."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Tell bulk export users plainly that version 2 has no bulk export today and that they will get an answer by 15 June"
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "valid proof of receipt or a signed waiver from all 19 (1)"
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "1 December holds only if every receipt allows it; otherwise move the date to the latest receipt plus six months (or what the clause requires) and tell everyone again."
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "all 212 confirmed reached or assigned a follow-up owner, by 3 June (2)"
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "Settle bulk export by 15 June.** Product names a replacement or alternative, available by 1 September."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "an outcome recorded for every bulk export user (4) and app call (5)"
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "Start a time-boxed runtime study now, due 10 June; unfinished counts as \"no\"."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "On \"no\", a named executive decides by 17 June between paid extended support (if it exists) and a signed, dated unpatched period with whatever protections can be shown to work. Do not rely on waivers"
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "A \"yes\" needs the upgrade finished and tested before 31 August. On \"no\", a named executive decides by 17 June between paid extended support (if it exists) and a signed, dated unpatched period"
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "Consider building a per-customer block only if the upgrade fails or slips"
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "it can identify callers as requests arrive"
+  },
+  {
+   "id": "C18",
+   "mark": "not stated",
+   "quote": "it can identify callers as requests arrive"
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "it would shut out a worthwhile number"
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "it can be live before 31 August"
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "Deal with the mobile app by 1 September.** List the version 1 calls old releases make"
+  },
+  {
+   "id": "C22",
+   "mark": "stated",
+   "quote": "for each call either serve it another way or have a named person accept the loss"
+  },
+  {
+   "id": "C23",
+   "mark": "partly",
+   "quote": "test what those releases do when calls fail or go unanswered"
+  },
+  {
+   "id": "C24",
+   "mark": "stated",
+   "quote": "by 1 November, every version 1 route tested to return the error with a working link"
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "the version 2 guide followed successfully by someone"
+  },
+  {
+   "id": "C26",
+   "mark": "stated",
+   "quote": "At shutoff, disable version 1 and keep the servers restorable; rehearse a restore beforehand."
+  },
+  {
+   "id": "C27",
+   "mark": "stated",
+   "quote": "Switched-off servers cannot return the promised error or record who called, so arrange something on a supported runtime to do both."
+  },
+  {
+   "id": "C28",
+   "mark": "stated",
+   "quote": "rehearse a restore beforehand"
+  },
+  {
+   "id": "C29",
+   "mark": "stated",
+   "quote": "If conditions are unmet, an executive shuts off as announced (only where contracts allow) or sends a new date. No silent slip."
+  },
+  {
+   "id": "C30",
+   "mark": "stated",
+   "quote": "the go or no-go review passed, with support cover, each remaining caller's outcome and the revenue at risk signed off (6)"
+  },
+  {
+   "id": "C31",
+   "mark": "stated",
+   "quote": "the go or no-go review passed, with support cover"
+  },
+  {
+   "id": "C32",
+   "mark": "stated",
+   "quote": "the revenue at risk signed off (6)"
+  },
+  {
+   "id": "C33",
+   "mark": "partly",
+   "quote": "Delete only after at least 35 quiet days (no earlier than 5 January), longer if monthly callers need it"
+  },
+  {
+   "id": "C34",
+   "mark": "stated",
+   "quote": "the quiet period has passed and every attempted call is explained (7)"
+  },
+  {
+   "id": "C35",
+   "mark": "not stated",
+   "quote": "the quiet period has passed and every attempted call is explained (7)"
+  },
+  {
+   "id": "C36",
+   "mark": "not stated",
+   "quote": "the quiet period has passed and every attempted call is explained (7)"
+  },
+  {
+   "id": "C37",
+   "mark": "stated",
+   "quote": "A restore after 31 August brings back the unpatched runtime and needs a named executive's time-limited approval."
+  }
+ ],
+ "h10": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "the freed capacity and faster delivery have a stated value, and leadership has agreed how much they must exceed the net revenue loss (actions 3 and 6)."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "it is confirmed which of the 22 cannot use hosting, and what revenue is really at risk across all 74 (action 2);"
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "the nine contracts have a costed plan and an owner (action 2);"
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "After checking contracts and who can upgrade, publish a date and an upgrade path."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Also get the value and hosting eligibility of last year's five new on-premise sales."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Before signing new on-premise contracts, check the term and exit rights.** Use a standard notice term, without announcing an end."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "**Changing the release schedule, even as a trial:** the parity-duty check in action 3."
+  },
+  {
+   "id": "C8",
+   "mark": "partly",
+   "quote": "Measure it on recent features. Alongside, after checking contracts for feature-parity duties, trial letting hosted features ship first and on-premise follow on a slower schedule, with one person owning that schedule. Keep defect and security fixes on supported releases. This may not remove the delay if the cause is shared design"
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "For now, do not push customers to move unless an account is at risk of leaving or its move removes a measured cost."
+  }
+ ],
+ "h16": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Do not go ahead until ... 1. **First orders are confirmed to come only from completed sign-ups.** If people who did not confirm their email can order, count all first orders per visitor for each form and apply the rule again."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Release the form that was tested, without extra fields or new wording. Do not add an optional phone field to answer Support. ... Do not go ahead until ... 2. **The form to be released is confirmed to match the tested one,**"
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Do not go ahead until ... 3. **The order page is confirmed to still require phone number and delivery address** and to ask for them when missing."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Do not go ahead until ... 2. **The form to be released is confirmed to match the tested one,** with sign-up still completed by email confirmation."
+  }
+ ],
+ "h17": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "The product owner has stated the attack to withstand, the delay limits, alert thresholds and the cap choice (actions 1 and 2)."
+  },
+  {
+   "id": "C2",
+   "mark": "partly",
+   "quote": "Count failures per account and source address."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "The product owner has stated the attack to withstand, the delay limits, alert thresholds and the cap choice (actions 1 and 2)."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "If browsers do not keep it, use alerts only and have the owner accept the guessing risk in writing."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Alert a named person, including on many accounts each getting a few guesses."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Count failures per account and source address. While delayed, refuse at once with a retry time, without checking the password or extending the delay. Answer the same way for right, wrong and unknown accounts."
+  },
+  {
+   "id": "C7",
+   "mark": "not stated",
+   "quote": "If browsers do not keep it, use alerts only and have the owner accept the guessing risk in writing."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "A 7-minute wait between links, with no daily stop, leaves at least 7 usable minutes after arrival if delivery stays within last year's worst of 8 minutes."
+  },
+  {
+   "id": "C9",
+   "mark": "not stated",
+   "quote": "The page shows the same message, and Support will see the lock but cannot unlock it or send a link."
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "A newer request leaves older links working; a completed reset cancels all of them, and clears delays and the send wait."
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "A link is used up only by a successful password change, not by opening it or by a rejected password; expiry is judged when the password is submitted."
+  },
+  {
+   "id": "C12",
+   "mark": "partly",
+   "quote": "Say how parallel attempts and requests are counted, what is logged, and what a refused user is told, in all three languages, without promising help that does not exist."
+  },
+  {
+   "id": "C13",
+   "mark": "partly",
+   "quote": "Links are unguessable, stored hashed, built from a configured web address and kept out of logs."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "It does not say what uses up a link, whether older links die after a reset, how links are protected, when the failure count clears, or who is alerted during an attack."
+  },
+  {
+   "id": "C15",
+   "mark": "partly",
+   "quote": "Name the common-password list, set a maximum length, and decide on passwords built from the user's name or reused."
+  },
+  {
+   "id": "C16",
+   "mark": "partly",
+   "quote": "Tests show links, requests and messages behave as rewritten in all three languages."
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "Say how parallel attempts and requests are counted, what is logged, and what a refused user is told, in all three languages, without promising help that does not exist."
+  },
+  {
+   "id": "C18",
+   "mark": "partly",
+   "quote": "Clinics have confirmed peak sign-ins per network address, and whether browsers are shared or keep data overnight."
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "If clinic browsers do not keep data overnight, the recommended guessing cap should be dropped."
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "Clinics have confirmed peak sign-ins per network address, and whether browsers are shared or keep data overnight."
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "The mail provider has confirmed capacity in writing, or the wait and link life have changed (action 3)."
+  },
+  {
+   "id": "C22",
+   "mark": "stated",
+   "quote": "A named decision-maker has approved or refused Support recovery and account disabling, accepting the gap if refused (action 5)."
+  },
+  {
+   "id": "C23",
+   "mark": "stated",
+   "quote": "a named role checks identity without the mailbox, issues a one-time credential for setting a new password, and the action is logged and notified."
+  },
+  {
+   "id": "C24",
+   "mark": "partly",
+   "quote": "issues a one-time credential for setting a new password, and the action is logged and notified."
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "Also decide who can end sessions or disable a suspected account."
+  },
+  {
+   "id": "C26",
+   "mark": "stated",
+   "quote": "Tests show the owner can get in during an attack to the extent chosen, a whole clinic can sign in at peak, and simultaneous attempts cannot slip past limits."
+  },
+  {
+   "id": "C27",
+   "mark": "stated",
+   "quote": "Tests show links, requests and messages behave as rewritten in all three languages."
+  },
+  {
+   "id": "C28",
+   "mark": "stated",
+   "quote": "Tests show links, requests and messages behave as rewritten in all three languages."
+  },
+  {
+   "id": "C29",
+   "mark": "partly",
+   "quote": "A flood test shows genuine links still arrive with usable time, and the named person receives alerts."
+  },
+  {
+   "id": "C30",
+   "mark": "stated",
+   "quote": "old links and addresses, existing locks, short passwords, open sessions, and a rollback that does not bring back the lock or the three-a-day limit."
+  },
+  {
+   "id": "C31",
+   "mark": "partly",
+   "quote": "old links and addresses, existing locks, short passwords, open sessions, and a rollback that does not bring back the lock or the three-a-day limit."
+  },
+  {
+   "id": "C32",
+   "mark": "stated",
+   "quote": "The switch and rollback have been rehearsed (action 6), and any approved recovery route has been drilled."
+  },
+  {
+   "id": "C33",
+   "mark": "partly",
+   "quote": "The switch and rollback have been rehearsed (action 6), and any approved recovery route has been drilled."
+  },
+  {
+   "id": "C34",
+   "mark": "partly",
+   "quote": "A flood test shows genuine links still arrive with usable time, and the named person receives alerts."
+  },
+  {
+   "id": "C35",
+   "mark": "partly",
+   "quote": "Say how parallel attempts and requests are counted, what is logged, and what a refused user is told, in all three languages, without promising help that does not exist."
+  }
+ ],
+ "h19": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Match the file against the table's full history, not the last 30 days. Expect 910,000 matches, exactly 10,000 on each of the 91 days, and 1,490,000 events to load. Leave the live duplicate check as it is."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Expect 910,000 matches, exactly 10,000 on each of the 91 days, and 1,490,000 events to load. ... Only never-received events are selected, with the expected counts (action 1)."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Expect 910,000 matches, exactly 10,000 on each of the 91 days, and 1,490,000 events to load."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Save the list of IDs to load before inserting anything, and never overwrite it."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "The duplicate check should drop none of the listed events; any drop means stop."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Before resuming, confirm that listed IDs already in the table plus those still missing total 1,490,000, and that file IDs in the table but not on the list total 910,000."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Rehearse the whole file on a fresh copy that keeps each event's original arrival time. ... Rehearse invoicing too, without sending anything ... The full rehearsal passes, including the unfiltered comparison (action 3)."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "Rehearse the whole file on a fresh copy that keeps each event's original arrival time."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "Also run it without the filter: repeats from 1 September must appear, or the rehearsal proves nothing."
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "Confirm 1,490,000 rows added and no ID twice for the 140 customers from 1 September to 30 November."
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "Confirm 1,490,000 rows added and no ID twice for the 140 customers from 1 September to 30 November."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "For every customer and month, the difference must equal the number of never-received events times $0.02, totalling $29,800."
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "For every customer and month, the difference must equal the number of never-received events times $0.02, totalling $29,800."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "Set a stop time for the load and name who calls it. ... A provisional limit is 24 hours after events start queuing, half the queue's two-day capacity at the normal arrival rate. ... The queue has drained in time"
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "The queue has drained in time, with every queued event loaded or rejected as a duplicate."
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "Rehearse invoicing too, without sending anything, including a run stopped partway and restarted. ... A stopped and restarted invoice run sends each customer with a balance exactly one invoice, and recalculating shows nothing owed by those already invoiced."
+  }
+ ]
+}

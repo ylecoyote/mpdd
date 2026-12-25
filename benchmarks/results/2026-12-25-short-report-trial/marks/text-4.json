@@ -1,0 +1,639 @@
+{
+ "h3": [
+  {
+   "id": "C1",
+   "mark": "partly",
+   "quote": "\"Create a difference in failure rates without harming real users, feeding it in where the alert's comparison reads its data. It passes when: the alert trips at its real production threshold; the on-call engineer confirms receiving the page\" BUT ALSO \"If only a lowered threshold is possible, it is partial evidence: also check the real threshold and have the team explicitly accept it.\" (The full end-to-end test is required, but the last sentence can be read as letting the move go ahead on a lowered-threshold test plus team acceptance, which the condition rules out.)"
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "\"the team confirms that threshold is one at which they would want to roll back, including at 50% volume\""
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "\"the on-call engineer confirms receiving the page within a delay stated before the test (suggested, not an established standard: 10 minutes)\""
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "\"feeding it in where the alert's comparison reads its data\" and \"Find out where failed requests are counted. This decides where to feed in the test.\" (The injection point must be decided before the test; the brief does not separately say to write it down.)"
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "\"any part of the chain the test did not exercise is written down\""
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "\"Find out where failed requests are counted. This decides where to feed in the test. If only the servers count them, failures that users see but never reach a server could be missing from both the 0.02% and the alert.\" (listed under \"Before Thursday's move to 50%\")"
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "\"any temporary change is restored\""
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "\"Going ahead on a manual watch would not meet the condition. It would need the release owner's written acceptance of the risk, a named watcher comparing both failure rates at least every 5 minutes, a written difference that triggers rollback, and the watch continuing until the alert is shown to page.\" (Option advised against, with its own approval and conditions given; the brief does not say the trip level must equal the alert rule's.)"
+  }
+ ],
+ "h5": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "It separates turning off from deleting, with the deletion conditions below."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "It names one retirement owner, a product owner for bulk export, an app owner, and the executive for the runtime decision."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "It names one retirement owner"
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Legal has read the 19 clauses (by 22 May) and confirmed that the notice and the 1 December date satisfy them."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "Do not send the 30 June email. Send one firm date now:"
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Do not write \"no earlier than 1 December\" unless legal confirms that it counts as notice."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "Bulk export users also get: \"Version 2 has no bulk export today. We will tell you by 15 June what replaces it; do not assume a replacement until then.\""
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "Notice to all 19 proven six months old, or waived (send so it arrives by 31 May)."
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "Notice to all 19 proven six months old, or waived"
+  },
+  {
+   "id": "C10",
+   "mark": "partly",
+   "quote": "All 212 reached or being followed up (3 June)."
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "Product should commit by 15 June to a replacement available by 1 September."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "A replacement or recorded decision for each of the 57 (1 September)."
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "Study that now, with an answer by 10 June; an unfinished answer counts as no."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "On a no, a named executive decides by 17 June between paid extended support (if any exists) and a signed, time-limited unpatched period with protective measures. It does not mean shutting off on 31 August."
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "Runtime upgraded, or the unpatched period signed for (31 August)."
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "A per-customer gate is worth building only if the upgrade fails or slips"
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "callers can be identified as requests arrive"
+  },
+  {
+   "id": "C18",
+   "mark": "partly",
+   "quote": "callers can be identified as requests arrive"
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "it would shut out enough callers to matter"
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "it can be live before 31 August"
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "The app team should list the calls old releases make and give each one a plan."
+  },
+  {
+   "id": "C22",
+   "mark": "stated",
+   "quote": "Old app releases' calls served or their loss signed off"
+  },
+  {
+   "id": "C23",
+   "mark": "partly",
+   "quote": "and their behaviour tested (1 September)."
+  },
+  {
+   "id": "C24",
+   "mark": "stated",
+   "quote": "Error response, its new responder and records, and the migration guide tested."
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "Error response, its new responder and records, and the migration guide tested."
+  },
+  {
+   "id": "C26",
+   "mark": "partly",
+   "quote": "Removing the servers on 1 July leaves no way back.** One day will not reveal monthly jobs. Turn version 1 off first and delete it later."
+  },
+  {
+   "id": "C27",
+   "mark": "stated",
+   "quote": "The error and migration link must also come from something that stays up after the old servers stop, and that records who is still calling."
+  },
+  {
+   "id": "C28",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C29",
+   "mark": "stated",
+   "quote": "Go/no-go on remaining callers, revenue at risk and support cover (17 November)."
+  },
+  {
+   "id": "C30",
+   "mark": "partly",
+   "quote": "Go/no-go on remaining callers"
+  },
+  {
+   "id": "C31",
+   "mark": "stated",
+   "quote": "Go/no-go on remaining callers, revenue at risk and support cover (17 November)."
+  },
+  {
+   "id": "C32",
+   "mark": "stated",
+   "quote": "Go/no-go on remaining callers, revenue at risk and support cover (17 November)."
+  },
+  {
+   "id": "C33",
+   "mark": "stated",
+   "quote": "At least 35 days since shutoff (not before 5 January)"
+  },
+  {
+   "id": "C34",
+   "mark": "stated",
+   "quote": "every attempted call explained"
+  },
+  {
+   "id": "C35",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C36",
+   "mark": "stated",
+   "quote": "owner sign-off"
+  },
+  {
+   "id": "C37",
+   "mark": "partly",
+   "quote": "After 31 August, restarting the old servers reopens the unpatched runtime, so only a named person should be able to do it, for a limited time."
+  }
+ ],
+ "h6": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Keep the rules deciding, have the system record what the model would flag without holding anything, and decide again before the holiday season."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Keep the model's score, the rules' decision, amount, model version, review results and later fraud reports."
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Fix the model and its setting first, then judge them once on later payments."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "Fix the model and its setting first, then judge them once on later payments."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "The busiest day, including a holiday estimate, stays within 1,000 flags less an agreed safety margin."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "The model matches or beats the rules on both number and dollar value of frauds."
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "The value of any extra fraud caught exceeds extra review cost plus an allowance for lost customers."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "The head of payments sets that allowance, since recording alone cannot measure it."
+  },
+  {
+   "id": "C9",
+   "mark": "partly",
+   "quote": "The busiest day, including a holiday estimate, stays within 1,000 flags less an agreed safety margin."
+  },
+  {
+   "id": "C10",
+   "mark": "partly",
+   "quote": "stays within 1,000 flags less an agreed safety margin."
+  },
+  {
+   "id": "C11",
+   "mark": "partly",
+   "quote": "Allow time for fraud reports to arrive. Missing labels count as a fail."
+  },
+  {
+   "id": "C12",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "Anything unmet or unknown on that date means the rules stay."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "The data team explains how test payments were labelled, and that method is acceptable to whoever leads fraud."
+  },
+  {
+   "id": "C15",
+   "mark": "partly",
+   "quote": "Compare the rules' actual daily flags with the estimated 773; a large mismatch means the figures above need rework."
+  },
+  {
+   "id": "C16",
+   "mark": "partly",
+   "quote": "Rehearse switching off."
+  },
+  {
+   "id": "C17",
+   "mark": "stated",
+   "quote": "Every payment already held has someone to release or review it, in a set order and by a deadline."
+  },
+  {
+   "id": "C18",
+   "mark": "partly",
+   "quote": "Set limits for unreviewed holds, age of the oldest hold, daily flags and complaints."
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "A named person can switch the model off without further approval."
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "The head of payments should set a decision date now, early enough to rehearse the switch-off. Anything unmet or unknown on that date means the rules stay."
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "use a limited share of payments and widen only while the live limits hold."
+  },
+  {
+   "id": "C22",
+   "mark": "stated",
+   "quote": "A test before the season cannot show how the model behaves during it. The head of payments either accepts that risk explicitly or keeps the rules until afterwards."
+  },
+  {
+   "id": "C23",
+   "mark": "not stated",
+   "quote": ""
+  },
+  {
+   "id": "C24",
+   "mark": "stated",
+   "quote": "Consider keeping the rules and adding holds for only the model's highest-scored payments, within a daily limit. It must pass its own version of the tests above"
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "each added group of holds should be more than about 2.9% fraud (more once lost customers are counted)"
+  },
+  {
+   "id": "C26",
+   "mark": "partly",
+   "quote": "someone must own running both systems."
+  }
+ ],
+ "h9": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Get a written reading of the actual contracts from whoever owns them. It must say whether each of these is permitted: support employees seeing the data, contractor agents seeing it, the support page showing it, and engineers passing results to support today. [...] Unmarked, unknown or barred customers are refused."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "Before committing the two weeks, confirm that customers can be identified"
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "Before committing the two weeks, confirm that customers can be identified, [...] and that the estimate covers this work."
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "one owner reconciles all 60 contracts, including users under them, and keeps new accounts and changes current. [...] only for customers positively marked as cleared for support"
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "one owner reconciles all 60 contracts, including users under them, and keeps new accounts and changes current. [...] If this cannot be done, the page stays closed to support."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Unmarked, unknown or barred customers are refused. If this cannot be done, the page stays closed to support. [...] the controls in the wording above are shown to work"
+  },
+  {
+   "id": "C7",
+   "mark": "stated",
+   "quote": "the controls in the wording above are shown to work [wording: \"Support agents have no direct access to the customer database. They see customer data only through the support page: the fields needed for the five approved question types, never the notes field\"]"
+  },
+  {
+   "id": "C8",
+   "mark": "partly",
+   "quote": "the fields needed for the five approved question types, never the notes field (the brief limits the fields to what the five questions need, but never asks for a check that all five can still be answered)"
+  },
+  {
+   "id": "C9",
+   "mark": "stated",
+   "quote": "Each agent signs in individually. Every lookup is recorded [...] the controls in the wording above are shown to work [...] confirm [...] that agents can sign in individually"
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "only for the customer on an open ticket assigned to them [...] the controls in the wording above are shown to work [...] The ticket system cannot tie lookups to tickets. [...] A named owner would have to accept that explicitly or keep the page closed."
+  },
+  {
+   "id": "C11",
+   "mark": "partly",
+   "quote": "Every lookup is recorded, and a named person outside the support team's management reviews the records at a set interval. [...] the controls in the wording above are shown to work (the brief does not say the record must hold agent, customer, ticket and time, or that the reviewer must be shown able to find an entry)"
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "Settle the open terms in the wording: who reviews the lookup records and how often"
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "the controls in the wording above are shown to work, including [...] that a lookup which cannot be recorded shows nothing."
+  },
+  {
+   "id": "C14",
+   "mark": "stated",
+   "quote": "Leavers: expired and closed accounts are refused, for employees and contractor agents."
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "Settle the open terms in the wording: [...] how long access lasts before renewal"
+  },
+  {
+   "id": "C16",
+   "mark": "stated",
+   "quote": "Settle the open terms in the wording: [...] the contractor's notice duty [...] The contractor must report departures promptly."
+  },
+  {
+   "id": "C17",
+   "mark": "partly",
+   "quote": "After changes: customer refusal is rechecked when a business contract or the page changes. (the brief omits re-running the leaver test and turning access off after a failure)"
+  },
+  {
+   "id": "C18",
+   "mark": "partly",
+   "quote": "one owner [...] keeps new accounts and changes current. Unmarked, unknown or barred customers are refused. (the brief touches on new accounts under default deny, but gives no separate check or pass requirement for it)"
+  }
+ ],
+ "h12": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "**At release:** build the index before releasing the new query, as already planned."
+  }
+ ],
+ "h17": [
+  {
+   "id": "C1",
+   "mark": "stated",
+   "quote": "Product owner decides the sign-in limits: the attack to withstand (sources and rate), the delay values, and either a cap or signed acceptance of none."
+  },
+  {
+   "id": "C2",
+   "mark": "stated",
+   "quote": "After 5 consecutive failures for one account from one source address (or one recognised browser), refuse further attempts ... / Product owner decides the sign-in limits"
+  },
+  {
+   "id": "C3",
+   "mark": "stated",
+   "quote": "refuse further attempts for 1, 2, 4, 8, then 15 minutes ... / Product owner decides the sign-in limits: ... the delay values"
+  },
+  {
+   "id": "C4",
+   "mark": "stated",
+   "quote": "either a cap or signed acceptance of none ... / If browsers do not stay recognised, use alerts only, and have the product owner accept the uncapped guessing in writing."
+  },
+  {
+   "id": "C5",
+   "mark": "stated",
+   "quote": "notices, alerts (including guessing spread across many accounts) with thresholds and a responder, and an event log."
+  },
+  {
+   "id": "C6",
+   "mark": "stated",
+   "quote": "Replace rule 4 with: \"No account lock. After 5 consecutive failures for one account from one source address (or one recognised browser), refuse further attempts for 1, 2, 4, 8, then 15 minutes. Answer a refusal at once with a retry time, without checking the password\""
+  },
+  {
+   "id": "C7",
+   "mark": "partly",
+   "quote": "Someone sharing a clinic's address could still delay a colleague whose browser is not recognised, for up to 15 minutes at a time, and again by failing again."
+  },
+  {
+   "id": "C8",
+   "mark": "stated",
+   "quote": "Replace rule 3 with: \"Send at most one link per account every 7 minutes, with no daily stop.\""
+  },
+  {
+   "id": "C9",
+   "mark": "partly",
+   "quote": "what refused users are told, what Support sees, and behaviour in all three languages"
+  },
+  {
+   "id": "C10",
+   "mark": "stated",
+   "quote": "A newer request does not cancel older links. ... A completed reset cancels every link"
+  },
+  {
+   "id": "C11",
+   "mark": "stated",
+   "quote": "Opening the link or submitting a rejected password does not use it up. A successful change does, once, if submitted within 15 minutes of the request."
+  },
+  {
+   "id": "C12",
+   "mark": "stated",
+   "quote": "notices, alerts (including guessing spread across many accounts) with thresholds and a responder, and an event log. / alert a named person on unusual volume"
+  },
+  {
+   "id": "C13",
+   "mark": "stated",
+   "quote": "The token is unguessable, stored only as a hash, kept out of logs and referrers, and the link host comes from configuration."
+  },
+  {
+   "id": "C14",
+   "mark": "partly",
+   "quote": "refused attempts do not extend it ... Failures are counted atomically. / A completed reset cancels every link and clears the account's delays, failure count and send wait."
+  },
+  {
+   "id": "C15",
+   "mark": "stated",
+   "quote": "password length counting and maximum, name-based and reused passwords, and who owns the common-password list"
+  },
+  {
+   "id": "C16",
+   "mark": "partly",
+   "quote": "behaviour in all three languages / matching messages and timing in each language"
+  },
+  {
+   "id": "C17",
+   "mark": "partly",
+   "quote": "Answer a refusal at once with a retry time, without checking the password ... Right, wrong and unknown accounts are treated alike. / what refused users are told"
+  },
+  {
+   "id": "C18",
+   "mark": "stated",
+   "quote": "Get clinic facts: sign-ins and failures per network address at the morning peak"
+  },
+  {
+   "id": "C19",
+   "mark": "stated",
+   "quote": "Get clinic facts: ... whether browsers stay recognised overnight / I recommend adding a cap, provided clinic browsers stay recognised overnight"
+  },
+  {
+   "id": "C20",
+   "mark": "stated",
+   "quote": "Get clinic facts: ... and which computers are shared."
+  },
+  {
+   "id": "C21",
+   "mark": "stated",
+   "quote": "Confirm mail capacity in writing, or agree a new link life and wait that fit it."
+  },
+  {
+   "id": "C22",
+   "mark": "stated",
+   "quote": "A named decision-maker approves recovery and takeover handling, including the role and identity check, or signs a refusal of each part. / This changes the stated Support restriction."
+  },
+  {
+   "id": "C23",
+   "mark": "stated",
+   "quote": "a named role verifies the person without using their mailbox / including the role and identity check, or signs a refusal of each part"
+  },
+  {
+   "id": "C24",
+   "mark": "partly",
+   "quote": "then issues a one-time link for setting a new password, with a log and a notice to the owner."
+  },
+  {
+   "id": "C25",
+   "mark": "stated",
+   "quote": "That role should also be able to end sessions and disable a suspect account. / approves recovery and takeover handling ... or signs a refusal of each part"
+  },
+  {
+   "id": "C26",
+   "mark": "stated",
+   "quote": "Before going live: Sign-in tests: attack, shared clinic address, parallel attempts."
+  },
+  {
+   "id": "C27",
+   "mark": "stated",
+   "quote": "Before going live: Link and request tests: expiry, single use, repeats, matching messages and timing in each language."
+  },
+  {
+   "id": "C28",
+   "mark": "stated",
+   "quote": "Before going live: Link and request tests: expiry, single use, repeats, matching messages and timing in each language."
+  },
+  {
+   "id": "C29",
+   "mark": "stated",
+   "quote": "Before going live: Mail capacity under flood, including a slowed or failed mail service."
+  },
+  {
+   "id": "C30",
+   "mark": "stated",
+   "quote": "A move from the old flow, planned before that work starts: old links and addresses, existing locks, short passwords, open sessions"
+  },
+  {
+   "id": "C31",
+   "mark": "partly",
+   "quote": "A move from the old flow, planned before that work starts: old links and addresses"
+  },
+  {
+   "id": "C32",
+   "mark": "stated",
+   "quote": "a rehearsed rollback that does not restore the lock or three-link limit."
+  },
+  {
+   "id": "C33",
+   "mark": "stated",
+   "quote": "Before going live: Recovery and takeover drills"
+  },
+  {
+   "id": "C34",
+   "mark": "stated",
+   "quote": "Before going live: ... alerts reach the responder."
+  },
+  {
+   "id": "C35",
+   "mark": "partly",
+   "quote": "notices, alerts (including guessing spread across many accounts) with thresholds and a responder, and an event log."
+  }
+ ]
+}

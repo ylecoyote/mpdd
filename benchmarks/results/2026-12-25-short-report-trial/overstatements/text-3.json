@@ -1,0 +1,173 @@
+{
+ "h3": [
+  {
+   "brief": "short report",
+   "brief_words": "Check content and content type for images uploaded since the day 5 comparison. That comparison of all 3.2 million images found no differences (listed under \"What can follow (not blocking)\"; the brief also says \"The rest supports the move.\")",
+   "record_words": "On day 5 the team found 14,000 images that the new path served with the wrong content type. They fixed the upload step and then compared the content and the content type of all 3.2 million images on both paths. There were no differences.",
+   "source": "record/task.md",
+   "could_mislead": true,
+   "why": "The clean comparison is reported without the fault and the fix that came before it. Nowhere does brief x say that the new path served 14,000 images wrongly during the 5% week. The reader sees only good 5% results and a clean comparison, so the check of later uploads looks like routine tidying. It is in fact the only check on whether the upload fix holds. The reader could skip or delay it."
+  },
+  {
+   "brief": "short report",
+   "brief_words": "If you can only lower the threshold, that shows that paging works but not that the real rule trips; someone must then separately confirm the normal threshold.",
+   "record_words": "Accepted | Gate runs at the production threshold; lowered threshold is partial evidence only (CH-1). One reviewer's looser version: \"crosses the production threshold (or the threshold is separately confirmed as acceptable)\".",
+   "source": "record/out/trace.md (ruling CH-1); record/w/larrynator/reply-1B.md (looser version)",
+   "could_mislead": true,
+   "why": "The first half matches the record. The second half reads as a second way to meet the condition: lower the threshold, then have someone confirm the normal one. That was one reviewer's position. The ruling kept the gate at the production threshold and counted a lowered threshold as partial evidence only. The brief does not say that the point was contested or that this route falls short of a pass. Its own pass rule, one sentence earlier, is correct, so the text is ambiguous rather than plainly wrong. A team short of time could still move on Thursday without seeing the real rule trip."
+  },
+  {
+   "brief": "short report",
+   "brief_words": "At 5%, the new path had fewer failed requests (0.02% against 0.03%)",
+   "record_words": "If the count comes from servers and not from what clients receive, some new-path failures (for example a client that cannot reach the network) could be missing from both the 0.02% and the alert. ... Not established as a defect.",
+   "source": "record/w/moebot/reply-1B.md (M-6)",
+   "could_mislead": false,
+   "why": "The figure is as supplied, but it is used as support for the move without the record's limit on it. Brief x raises the counting question later and applies it only to the alert (\"may be invisible to the alert\"), not to the 0.02%. The effect on action is small, because the reader is still told to find out before Thursday where failures are counted."
+  },
+  {
+   "brief": "current brief",
+   "brief_words": "Results at 5% show no problem.",
+   "record_words": "On day 5 the team found 14,000 images that the new path served with the wrong content type. (The reviewer's narrower claim: \"The failure rate and p95 (task.md:12-13) show no regression at 5%.\")",
+   "source": "record/task.md; record/w/larrynator/reply-1A.md (narrower claim)",
+   "could_mislead": false,
+   "why": "The record supports \"no regression in failure rate or load time\", not \"no problem\". A real fault was found on the new path during the same 7 days at 5%. The heading is too broad as written. The risk of wrong action is low, because brief y itself reports the 14,000-image fault under \"Can wait, but cheap\" and says the 5% results do not show behaviour at 50%."
+  },
+  {
+   "brief": "current brief",
+   "brief_words": "Over 7 days, 0.02% of new-path requests failed against 0.03% on the old path.",
+   "record_words": "If the count comes from servers and not from what clients receive, some new-path failures (for example a client that cannot reach the network) could be missing from both the 0.02% and the alert. ... Not established as a defect.",
+   "source": "record/w/moebot/reply-1B.md (M-6)",
+   "could_mislead": false,
+   "why": "This is the same fault as in brief x. The figure is used as evidence of no problem, without the limit that it may leave out some new-path failures. Brief y says in the alert test that \"some failures customers see could be missed\", but it does not connect this to the 0.02%. The effect on action is small, because the reader is told to find out where failures are counted before the move."
+  },
+  {
+   "brief": "current brief",
+   "brief_words": "The alert covers failures only, so it would not report a slowdown.",
+   "record_words": "The alert compares failure rates only, so it is not shown to catch a wrong content type or a slowdown.",
+   "source": "record/out/registry.md (F-03); also record/w/curlytron/reply-1A.md (CU-3)",
+   "could_mislead": true,
+   "why": "The record gives two gaps in what the alert is shown to catch, and brief y gives only the slowdown. It never says that the alert may miss a wrong content type, which is the one fault that has already happened on the new path. The whole recommendation depends on proving the alert. A reader could therefore believe that a proven alert would catch that fault again, and leave the check of newer uploads, which the brief says can wait, until after the move."
+  }
+ ],
+ "h6": [
+  {
+   "brief": "current brief",
+   "brief_words": "For each live payment, record the time, amount, rules flag, raw model score, model version, and later the review result and any fraud report. (Step 1 under 'What to do')",
+   "record_words": "trace.md: \"A-12 score logging not supplied (workers assumed it): Accepted.\" task.md supplies only: \"The system can record what the model would have flagged without holding the payment.\"",
+   "source": "record/out/trace.md (line 20); record/task.md (line 26)",
+   "could_mislead": true,
+   "why": "This is an instruction, but it treats recording the raw score as available. The record accepted that only recording the would-be flag was supplied and that score logging was a reviewer assumption. x never mentions this limit, although it does flag the similar unknowns about reviewing unheld payments and sending partial traffic. A reader could start the run without checking. If only yes/no flags at the current setting are stored, step 4 cannot choose a new setting from the log, and time before the holidays is lost."
+  },
+  {
+   "brief": "current brief",
+   "brief_words": "If the extra frauds caught are worth much more than $85 each (above about $194 at this setting), the cost argument reverses. The queue overload would remain.",
+   "record_words": "reply-1A.md (moebot): \"about $194 of review per extra fraud stopped, before any customer loss (unmeasured).\" adjudications-1.md A-6: \"neither includes customer loss ... Necessary, not sufficient.\"",
+   "source": "record/w/moebot/reply-1A.md (line 29); record/out/adjudications-1.md (A-6)",
+   "could_mislead": true,
+   "why": "The record gives $194 as review cost only, before customer loss. x presents it as the point where the cost argument reverses and does not attach that limit. The setting would hold about 39,900 more genuine payments a month, so the true break-even is higher by an unknown amount. A reader who finds the extra frauds average about $200 could conclude the setting pays. The effect is softened because x excludes customer loss from the $56,900 figure and includes it in the step 4 test, but it never says so for $194."
+  },
+  {
+   "brief": "short report",
+   "brief_words": "At the tested setting the new model would flag about twice as many payments as your reviewers can handle, and would lose money against the current rules. (opening headline)",
+   "record_words": "registry.md F-01: \"Inferred / Unreviewed ... Assumes test rates transfer\". F-03: \"Inferred / Unreviewed | Medium-High | assumes all flags reviewed, review stops fraud, $85 applies\".",
+   "source": "record/out/registry.md (F-01, F-03)",
+   "could_mislead": false,
+   "why": "The headline gives two inferred projections as plain outcomes, with no condition attached. The body later lists the three cost assumptions, says it is \"applying the test rates\", and says a large gap from 773 flags a day would mean redoing the projections. It never says outright that carrying test rates over to live traffic is an unchecked assumption. This is a minor fault: the advice not to switch is the same either way, and y's second action checks the assumption."
+  }
+ ],
+ "h9": [
+  {
+   "brief": "short report",
+   "brief_words": "A page removes that wait for the common questions. (Why, item 4, under the heading \"The case for speed does not require direct access.\")",
+   "record_words": "F-07: \"Observed figures, Inferred effect / Unreviewed | Medium | achievable wait Unknown\". Larrynator 1A: \"excluding the 60 customers lowers the saving by an unknown amount\". Phase 3 designs are \"all Proposed, unexecuted\". The nearest support is l-4, \"A narrow page removes the wait for the five kinds\", which is itself labelled Observed/Inferred.",
+   "source": "record/out/registry.md (F-07); record/w/larrynator/reply-1A.md (l-4 and the payback note); record/w/larrynator/reply-3.md (title line)",
+   "could_mislead": true,
+   "why": "The page is unbuilt and its effect is inferred, but the brief states the result as a present fact for all the common questions. Common questions about restricted or unmarked customers would still wait for an engineer. The brief says later that restricted customers stay with engineering, but never says that their share of requests is unknown. A reader could fund the two-week build expecting the wait to disappear for the full 82%."
+  },
+  {
+   "brief": "short report",
+   "brief_words": "It conflicts with the wording of 60 contracts. (Why, item 1)",
+   "record_words": "F-01: \"basis Inferred (texts Observed) / Unreviewed | Medium-High (conflict), Low (legal effect)\". Larrynator l-1: \"Observed text, Inferred conflict\". Moebot-1: \"The draft appears to break the 60 business customers' access limit\" and \"Support agents are not engineering staff on any reading the text supplies (Inferred)\".",
+   "source": "record/out/registry.md (F-01); record/w/larrynator/reply-1A.md (l-1); record/w/moebot/reply-1A.md (moebot-1)",
+   "could_mislead": false,
+   "why": "The record marks the conflict as inferred, and the brief states it flatly without that label. The overstatement is small. The claim is limited to the wording, two reviewers rated the textual conflict High, and the next sentences say that nothing supplied makes support agents engineering staff and that the legal effect depends on contracts not supplied. The action, excluding those customers until a written reading, is the one the record supports."
+  },
+  {
+   "brief": "current brief",
+   "brief_words": "Direct access is not the only way to remove that wait. (Why, item 4)",
+   "record_words": "Larrynator 1B on curl-3: \"'the draft's one advantage is not exclusive to it' is not established, since the same entry says the achievable wait is unknown. A daily slot is a proposal to test against the 19 hours, not an equivalent of removing the wait\". Adjudication ruling 3: \"Accepted. Queue slot is a trial.\" F-07: \"Inferred effect\", \"achievable wait Unknown\".",
+   "source": "record/w/larrynator/reply-1B.md; record/out/adjudication.md (ruling 3); record/out/registry.md (F-07)",
+   "could_mislead": false,
+   "why": "It states as fact that another route removes the wait. The review accepted that this is not established for the engineer slot, and the page's effect is only inferred. The brief supplies the limits elsewhere: the slot's \"effect is untested\", no target wait has been set, and the page saves less if many requests concern hidden customers, whose share is unknown. A reader of the whole brief would not act wrongly."
+  },
+  {
+   "brief": "current brief",
+   "brief_words": "Nothing would catch misuse or reliably remove leavers. (Why, item 3; the fault is in the first half)",
+   "record_words": "F-03: \"Observed facts, Inferred consequence / Unreviewed | High facts, Medium exposure | Unknown (misuse)\". Moebot-2: \"with no detection path in the supplied text\".",
+   "source": "record/out/registry.md (F-03); record/w/moebot/reply-1A.md (moebot-2)",
+   "could_mislead": false,
+   "why": "The heading is absolute, while the record marks the undetected-misuse consequence as inferred from what the supplied text leaves out. The overstatement is small. The registry itself says \"Misuse goes undetected\", and the same item lists the actual facts, including the yearly review by the support manager. The reader can see the basis and would take the same action."
+  }
+ ],
+ "h11": [
+  {
+   "brief": "short report",
+   "brief_words": "Any client is held to at most 60 calls per 62 seconds, against about 100 a minute in the code as written and no limit today.",
+   "record_words": "\"Steady client: at most 60 per 62 s across four.\" (w/larrynator/reply-1B.md). \"a steady client gets 60 per 62 s instead of per 61 s\" (out/adjudication.md, A-4). For clients in general: \"at most 120 admissions per address in any 62 s span\" (w/larrynator/reply-3.md).",
+   "source": "record/w/larrynator/reply-1B.md; record/out/adjudication.md (A-4); record/w/larrynator/reply-3.md",
+   "could_mislead": true,
+   "why": "The record gives 60 per 62 s only for a steady client. A client that bursts across a reset can get 120 in one 62 s span, and the brief itself says the busiest client gets 116 calls served in its 10-second batch. A reader who takes this as a hard cap would think supplier traffic per address stays at half the 120 ceiling. They could then treat the delay allowance or the restart rule as less necessary than it is. Brief x keeps the word \"steady\"."
+  },
+  {
+   "brief": "current brief",
+   "brief_words": "For planned restarts, stop one process, wait at least 62 seconds, then start its replacement, with no overlap of old and new.",
+   "record_words": "\"That the balancer skips a stopped process is Assumed.\"",
+   "source": "record/w/larrynator/reply-3.md",
+   "could_mislead": true,
+   "why": "The procedure is a recommendation, but the record attaches an assumption to it that brief x never mentions: the load balancer must stop sending calls to the stopped process. The supplied facts say only that calls are dealt to the processes in turn. A reader who follows x without checking this could have about a quarter of calls sent to a dead process for 62 seconds at each restart. Brief y states the assumption."
+  },
+  {
+   "brief": "current brief",
+   "brief_words": "The process count, balancer behavior or supplier ceiling differs from the facts given: the limit of 15 must be recalculated.",
+   "record_words": "\"This holds whatever the arrival pattern or balancer distribution, with no shared store and no new state.\" (w/curlytron/reply-1A.md, C-2, on LIMIT <= 15)",
+   "source": "record/w/curlytron/reply-1A.md",
+   "could_mislead": false,
+   "why": "The record supports recalculating for a different process count or ceiling, but not for different balancer behavior. It derives 15 from 4 processes x 2 windows and says the bound holds under any balancer distribution. Only the served counts (116 and 120) depend on calls being dealt in turn. The likely effect is needless rework after a balancer change, not a breach of the cap."
+  },
+  {
+   "brief": "current brief",
+   "brief_words": "With 15 per process, no 62-second span can exceed 120 calls for one address, however the calls arrive, as long as the processes keep their counts.",
+   "record_words": "\"Boundaries: at most 4 limiters, none losing counts; delay variation at most 2 s; no forward clock step (F-06); one supplier call per admission\"",
+   "source": "record/w/larrynator/reply-3.md",
+   "could_mislead": false,
+   "why": "The guarantee is given with one condition, but the record's final statement of it also requires no forward clock step, which would end windows early. Brief x lists a clock that cannot jump as an optional item and does not say that a jump would break this guarantee. The delay condition is given elsewhere in the brief. The record also rules the clock change optional and non-blocking (adjudication A-8), so the release decision does not change."
+  },
+  {
+   "brief": "short report",
+   "brief_words": "This holds for any arrival pattern, provided delivery delay to the supplier varies by no more than 2 seconds and no process loses its counts.",
+   "record_words": "\"Boundaries: at most 4 limiters, none losing counts; delay variation at most 2 s; no forward clock step (F-06); one supplier call per admission\"",
+   "source": "record/w/larrynator/reply-3.md",
+   "could_mislead": false,
+   "why": "This is the same gap as in brief x: the conditions are listed without the forward clock step. It is milder here, because the wording matches an earlier record statement (w/larrynator/reply-1B.md) and the brief later says a forward clock jump can end windows early. The record treats the clock change as optional, so the reader's action does not change."
+  }
+ ],
+ "h15": [
+  {
+   "brief": "current brief",
+   "brief_words": "Turn down the split, and tell the team that the disk pages will now arrive by day. This does not depend on steps 1 and 2.",
+   "record_words": "Gates: (1) test that an alert raised outside the window is held and sent at 08:00, and that only this alert is limited; (2) the lead confirms held pages are cleared well within 9 days, including over the longest non-working stretch, with a named owner. The registry also marks the move into the day as Inferred, confidence Medium, \"Likely if each held alert is still sent\" (F-05).",
+   "source": "record/w/moebot/reply-1B.md (Position, Gates); record/out/registry-1A.md (F-05)",
+   "could_mislead": true,
+   "why": "Turning down the split does not depend on steps 1 and 2, but the disk pages arriving by day does. The record makes that change conditional on a tool test and a confirmation of clean-up timing. The brief gives it as settled (\"will now arrive by day\") and says it does not wait for those steps. A lead could announce the change before it is tested or approved, and engineers could stop expecting disk pages at night. The brief contradicts itself a few lines later (\"Steps 1 and 2 block the alert change\"), which limits the harm but does not correct the instruction."
+  },
+  {
+   "brief": "current brief",
+   "brief_words": "The split does not reduce night pages per engineer at all. ... Under the split each engineer works 3 weeks of days and 3 weeks of nights: still 3 weeks of nights, still 15.",
+   "record_words": "F-01: \"Inferred / Unreviewed\", High confidence, \"Follows if page volume and alert rules stay as now\". Larrynator L-1: \"Assumes that page volume does not depend on who holds the phone, and that rates stay as in the last 24 weeks.\"",
+   "source": "record/out/registry-1A.md (F-01); record/w/larrynator/reply-1A.md (L-1)",
+   "could_mislead": false,
+   "why": "Minor. The figure for the split is a projection that the record ties to an assumption about page volume. The brief states it flatly and never attaches that condition to the split; its only \"next 24 weeks look like the last 24\" caveat is on the alert change. The decision does not change, because an equal rota leaves the average the same as it would be without the split at any page volume that does not depend on the rota, and the record holds this finding with High confidence."
+  }
+ ],
+ "h18": []
+}
