@@ -2,7 +2,7 @@
 
 ## What this repository contains
 
-MPDD is a set of Markdown instructions that an AI agent reads. The eight instruction files (`SKILL.md`, `agents/`, and `references/`) contain no program and make no network calls. The repository holds two scripts, both under `benchmarks/results/`: a shell script that builds a benchmark workspace, and a judging workflow written for one agent host. Neither is part of the skill.
+MPDD is a set of Markdown instructions that an AI agent reads. The eight instruction files (`SKILL.md`, `agents/`, and `references/`) contain no program and make no network calls. The only scripts are under `benchmarks/results/`. They build benchmark workspaces, pass files between agents, run and score judgments, and check the runs. None is part of the skill.
 
 ## What to report
 

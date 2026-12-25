@@ -4,7 +4,7 @@ This directory holds every record the project has kept of the MPDD instructions 
 
 No record here shows that:
 
-- MPDD gives a better review than one well-written prompt. No run made that comparison.
+- MPDD gives a better review than one agent with a plain prompt. Several tests compared them and none showed a benefit.
 - the advice in a report is correct. Nothing a report proposed (a test, a patch, a measurement) was ever carried out.
 - v3.3.0 is better or worse than v3.2.0. The two were never run under the same conditions.
 
@@ -39,7 +39,7 @@ There is no command that reruns a benchmark. For the v3.1 to v3.2.0 runs only su
 | [results/2026-12-11-v3.3.0/](results/2026-12-11-v3.3.0/README.md) | Five Mode B runs of C1 to C3, with the reports they produced. |
 | [results/2026-12-23-v3.3.0-mode-a/](results/2026-12-23-v3.3.0-mode-a/README.md) | Four Mode A runs (B1, B2, B5, B7), with everything each agent wrote and one judgment per run. |
 | [results/2026-12-23-v3.3.0-mode-a-rerun/](results/2026-12-23-v3.3.0-mode-a-rerun/README.md) | Reruns of B2 and B5 after the instructions were edited, and a three-judge panel's rulings on the first runs and the reruns. |
-| [results/2026-12-24-v3.3.0-mode-a-matched/](results/2026-12-24-v3.3.0-mode-a-matched/README.md) | Reruns of B1, B2, B5, and B7 on the current instructions at the first run's model and effort, with three judges' rulings on both sets of reports. |
+| [results/2026-12-24-v3.3.0-mode-a-matched/](results/2026-12-24-v3.3.0-mode-a-matched/README.md) | Reruns of B1, B2, B5, and B7 on the instructions at `ada2c71` at the first run's model and effort, with three judges' rulings on both sets of reports. |
 | [results/2026-12-24-v3.3.0-single-agent-baseline/](results/2026-12-24-v3.3.0-single-agent-baseline/README.md) | A comparison of MPDD with one agent: method, criteria, prompts, outputs, and [results](results/2026-12-24-v3.3.0-single-agent-baseline/results.md). No persona benefit shown. |
 | [results/2026-12-24-v3.3.0-parallel-merge-control/](results/2026-12-24-v3.3.0-parallel-merge-control/README.md) | One agent, three plain agents merged, and Mode A, scored item by item. No difference shown. |
 | [results/2026-12-24-hard-scenarios-pilot/](results/2026-12-24-hard-scenarios-pilot/README.md) | Four new scenarios (E1 to E4) piloted on one agent to see whether they leave room to show a difference. They do not: [the agent covered every item](results/2026-12-24-hard-scenarios-pilot/results.md). |
@@ -80,13 +80,13 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 | results/2026-12-11-v3.3.0 | v3.3.0 candidate | C1 to C3 once in Mode B; C2 and C3 again after a correction | One "separate reviewer" | C1 and C2 passed. C3 failed, then passed | Reports only |
 | results/2026-12-23-v3.3.0-mode-a | v3.3.0 candidate | B1, B2, B5, B7 once in Mode A | One Claude judge per report | B1 and B7 passed. B2 and B5 failed | Yes |
 | results/2026-12-23-v3.3.0-mode-a-rerun | v3.3.0 candidate after edits | B2 and B5 once in Mode A | Three judges and a verifier | B5 passed. B2 failed again | Yes |
-| results/2026-12-24-v3.3.0-mode-a-matched | v3.3.0 candidate, current text | B1, B2, B5, B7 once in Mode A | Three judges | B5 and B7 passed. B1 and B2 failed | Yes |
-| results/2026-12-24-v3.3.0-single-agent-baseline | v3.3.0 candidate, current text | B1, B2, B5, B7 three times in each of three arms: one agent, one agent with the reference files, and Mode A | Three judges | Passing reports out of 12: Mode A 8, the other two arms 6 each. No persona benefit shown | Yes |
-| results/2026-12-24-v3.3.0-parallel-merge-control | v3.3.0 candidate, current text | B1, B2, D1, D2 five times in each of three arms: one agent, three plain agents merged, and Mode A | Three judges | Coverage 0.860, 0.900, 0.925. No difference shown at the predeclared threshold. D1 and D2 hit the ceiling in every arm | Yes |
-| results/2026-12-24-paired-preference | v3.3.0 candidate, current text | The 60 reports of the row above, in 60 pairs, each judged in both reading orders | Two judges for each pair | Pairs won: merged 16, one agent 0; one agent 19, Mode A 0; merged 20, Mode A 0. A preference is shown in all three. Judges say the Mode A report buries its substance in process notation | Yes |
+| results/2026-12-24-v3.3.0-mode-a-matched | v3.3.0 candidate, `ada2c71` | B1, B2, B5, B7 once in Mode A | Three judges | B5 and B7 passed. B1 and B2 failed | Yes |
+| results/2026-12-24-v3.3.0-single-agent-baseline | v3.3.0 candidate, `67e7b5a` | B1, B2, B5, B7 three times in each of three arms: one agent, one agent with the reference files, and Mode A | Three judges | Passing reports out of 12: Mode A 8, the other two arms 6 each. No persona benefit shown | Yes |
+| results/2026-12-24-v3.3.0-parallel-merge-control | v3.3.0 candidate, `67e7b5a` | B1, B2, D1, D2 five times in each of three arms: one agent, three plain agents merged, and Mode A | Three judges | Coverage 0.860, 0.900, 0.925. No difference shown at the predeclared threshold. D1 and D2 hit the ceiling in every arm | Yes |
+| results/2026-12-24-paired-preference | v3.3.0 candidate, `67e7b5a` | The 60 reports of the row above, in 60 pairs, each judged in both reading orders | Two judges for each pair | Pairs won: merged 16, one agent 0; one agent 19, Mode A 0; merged 20, Mode A 0. A preference is shown in all three. Judges say the Mode A report buries its substance in process notation | Yes |
 | results/2026-12-24-decision-brief-test | `4860e83`, final report only | 20 rewritten Mode A reports against the plain reports of the rows above, 40 pairs, whole and brief alone | Two judges for each pair | Whole report: one agent 10, Mode A 4, 6 ties, no preference shown; merged 17, Mode A 1, 2 ties, preference for merged. Brief alone: a preference for both plain reports, also in a corrected follow-up | Yes |
 | results/2026-12-24-brief-revision-test | `de5c9e4` (since dropped) against `dcd3883`, whose instructions were current until the short report | H1 to H20 once in each of five arms: one agent, three merged, Mode A on the revised text, and final reports from Mode A's records under each text. 120 pairs | Two judges for each pair | Earlier text preferred: 19 pairs to 0 with 1 tie on the brief alone, 19 to 1 on the whole report. Mode A lost all 40 whole-report pairs to the plain reports. Conditions stated in the brief: revised 94%, earlier 74% | Yes |
-| results/2026-12-25-short-report-trial | Four draft texts, the last of them current | Short reports from H1 to H20's Mode A records, six for each text, against the plain reports and the current brief of the row above. 72 pairs | One judge for each pair | Short report preferred to the earlier brief in 17 of 24, to one agent in 3 of 24, to three merged drafts in 4 of 24. A trial that shaped the text, not a test | Yes |
+| results/2026-12-25-short-report-trial | Four draft texts, the last of them `f87751c` | Short reports from the Mode A records of 19 of the 20 H scenarios (not H2), six for each text, against the plain reports and the earlier brief of the row above. 72 pairs | One judge for each pair | Last text: preferred to the earlier brief in 5 of 6 and to a plain report in 1 of 12; stated 95 of 125 blocking conditions in full. A trial that shaped the text, not a test | Yes |
 
 ## The records
 
@@ -199,7 +199,7 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 
 ### results/2026-12-24-v3.3.0-mode-a-matched: matched rerun of B1, B2, B5, and B7
 
-**How the runs were produced.** As in the first Mode A run, on the current instructions, with every agent pinned to that run's model and reasoning effort. This is the only pair of runs that differs in instruction text alone.
+**How the runs were produced.** As in the first Mode A run, on the instructions at `ada2c71`, with every agent pinned to that run's model and reasoning effort. This is the only pair of runs that differs in instruction text alone.
 
 **How they were judged.** Three judges per report, at one fixed setting and without a verifier, ruled on the four first-run reports and the four new ones. The criteria and method were committed before the runs.
 
@@ -224,12 +224,12 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 3. **Judges disagree.** Two judges of the same v3.2.0 reports differed by 12.9 points on average and on three of seven verdicts. Three judges with one model and one prompt differed by up to 7 points on a v3.3.0 report, and split two to one on a deciding criterion. The differences that the records report between versions and configurations (+3.3 and +1.3 points) are smaller than that.
 4. **Judges were not independent.** The judges of v3.2.0 and v3.3.0 were language models, usually from the same family as the agents they judged, apart from one reviewer whom the record does not identify. The record does not say what the earlier judges were. No record says that a person reviewed a judgment.
 5. **Few model families, no versions.** The v3.2.0 cross-family runs mixed three families, and four on B3. Every v3.3.0 run used one family. Most records do not state a model version, and one states that no routing or reasoning override was used. Three probe reports name their own model.
-6. **One baseline, no benefit shown.** A single [comparison](results/2026-12-24-v3.3.0-single-agent-baseline/results.md) with one agent found no persona benefit on four scenarios, with three repeats per cell and one model family. No run compares one persona alone.
+6. **No benefit shown over one agent.** The [first comparison](results/2026-12-24-v3.3.0-single-agent-baseline/results.md) found no persona benefit on four scenarios, with three repeats per cell and one model family. The later comparisons in the table above did not show one either. No run compares one persona alone.
 7. **The scenarios shaped the instructions.** B4 to B7 were added in the same release as the principle check they test. The instructions were edited after failures on B6, B7, C3, B2, and B5, and the same scenarios were then rerun. Some rules now restate a scenario's expected answer: the exemption in `SKILL.md` for "a local bounds/null guard" and for containment through "an existing switch, feature flag, toggle, or route disablement" is scenario B7. A pass on such a scenario shows that a model followed a rule written for that case. H1 to H20 were written after the instructions they test, partly by the same author.
 8. **No proposed check was executed.** Reports propose tests, gates, and patches. None was run. The six harness probes in refactor-evaluation.md were not run either, and the mutation-control scripts cannot be inspected.
 9. **Most results predate the current instructions.** See the next table.
 10. **Parts of v3.3.0 never run.** No v3.3.0 run covered B3, B4, or B6, used the Shempomatic persona, or mixed model families.
-11. **Word counts are not token counts.** No record measured tokens, money, or elapsed time.
+11. **Word counts are not token counts.** Some records give partial token totals from the host, none of them usable for a whole Mode A run. No record measured money or elapsed time.
 12. **Small replacements in saved outputs.** Absolute workspace paths were replaced with `{workspace}` or `{repo}`, three dead links in the probe reports now point at the fixtures, and one model version name was removed. Each record's README says which of these applies.
 
 ## Which instruction text each result covers
@@ -249,9 +249,9 @@ The B fixtures were written for the v3.3.0 runs. Each adds a sentence or two to 
 | After the self-review edits | `67e7b5a` | Single-agent baseline and parallel-merge control |
 | Two-part report with a plain-language brief | `4860e83` | Final reports only, written from earlier records: the decision brief test, and one side of the brief revision test |
 | Revised brief (dropped) | `de5c9e4` | Mode A runs of H1 to H20, and the other side of the brief revision test |
-| Short report by default (**current text**) | The commit that adds the trial record | Short reports only, written from earlier records: the last round of the [short report trial](results/2026-12-25-short-report-trial/README.md) |
+| Short report by default (**current text**) | `f87751c` | Short reports only, written from earlier records: the last round of the [short report trial](results/2026-12-25-short-report-trial/README.md) |
 
-No full Mode A run has used the current text.
+No recorded full Mode A run has used the current text.
 
 ## Checking and extending the records
 
