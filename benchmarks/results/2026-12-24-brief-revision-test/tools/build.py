@@ -332,26 +332,29 @@ def cmd_lists(ws, output):
     for s in SCEN:
         c = got[s]["conditions"]
         ids = [x["id"] for x in c]
-        if not c or len(set(ids)) != len(ids):
-            die(f"{s}: empty list or repeated ids")
+        if len(set(ids)) != len(ids):
+            die(f"{s}: repeated ids")
         write(f"{ws}/lists/{s}.json", json.dumps(c, indent=1, ensure_ascii=False) + "\n")
-        jobs.append({"label": s, "prompt": prompt("strike", ws, scenario=s)})
+        if c:
+            jobs.append({"label": s, "prompt": prompt("strike", ws, scenario=s)})
+        else:
+            print(f"{s}: the record holds no blocking condition; nothing to strike or check")
     workflow(ws, "strike", "Strike listed conditions that the record does not hold as blocking", STRUCTURED, jobs,
              model=JUDGE, schema=STRIKE_SCHEMA)
 
 
 def cmd_struck(ws, output):
-    got = returned(output, SCEN)
+    lists = {s: json.loads(read(f"{ws}/lists/{s}.json")) for s in SCEN}
+    got = returned(output, [s for s in SCEN if lists[s]])
     jobs, total, struck = [], 0, 0
     for s in SCEN:
-        c = json.loads(read(f"{ws}/lists/{s}.json"))
+        c = lists[s]
+        got.setdefault(s, {"rulings": []})
         rulings = {r["id"]: r for r in got[s]["rulings"]}
         if set(rulings) != {x["id"] for x in c} or len(got[s]["rulings"]) != len(c):
             die(f"{s}: rulings do not match the list")
         write(f"{ws}/lists/{s}-rulings.json", json.dumps(got[s]["rulings"], indent=1, ensure_ascii=False) + "\n")
         keep = [x for x in c if rulings[x["id"]]["ruling"] == "keep"]
-        if not keep:
-            die(f"{s}: nothing left on the list")
         total, struck = total + len(c), struck + len(c) - len(keep)
         write(f"{ws}/lists/{s}-final.json", json.dumps(keep, indent=1, ensure_ascii=False) + "\n")
     for s in SCEN:
@@ -387,6 +390,8 @@ def cmd_checks(ws):
         cid, s = f"c{i:02d}", run[2:]
         items = [{k: c[k] for k in ("id", "holds", "condition", "quote")}
                  for c in json.loads(read(f"{ws}/lists/{s}-final.json"))]
+        if not items:
+            continue
         write(f"{ws}/check/{cid}/conditions.json", json.dumps(items, indent=1, ensure_ascii=False) + "\n")
         write(f"{ws}/check/{cid}/brief.md", brief(ws, run))
         key.append(f"{cid}\t{run}\t{len(items)}")

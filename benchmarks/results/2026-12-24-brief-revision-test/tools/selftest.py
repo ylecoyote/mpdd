@@ -261,16 +261,18 @@ def test_build(tmp):
     ok("build: records hold no report, draft, skill or relay file",
        code is None and not any(re.search(r"report|draft|skill|relay", f[len(ws):]) for f in files) and len(files) == 60, files[:5])
     cond = [{"id": f"C{i}", "holds": "h", "condition": "c", "quote": "q", "source": "s"} for i in (1, 2, 3)]
+    lists = {s: [] if s == "h2" else cond[1:2] if s == "h3" else cond for s in build.SCEN}
     put(f"{tmp}/l0.json", json.dumps({"returned": [{"label": s, "conditions": cond} for s in build.SCEN[1:]]}))
     ok("build: an incomplete set of lists is refused", "does not cover" in str(run(build.cmd_lists, ws, f"{tmp}/l0.json")[0]))
-    put(f"{tmp}/l.json", json.dumps({"result": {"returned": [{"label": s, "conditions": cond} for s in build.SCEN]}}))
-    run(build.cmd_lists, ws, f"{tmp}/l.json")
+    put(f"{tmp}/l.json", json.dumps({"result": {"returned": [{"label": s, "conditions": lists[s]} for s in build.SCEN]}}))
+    code, out = run(build.cmd_lists, ws, f"{tmp}/l.json")
+    ok("build: an empty list needs no strike job", "h2: the record holds no" in out and [j["label"] for j in jobs_of(ws, "strike")] == [s for s in build.SCEN if s != "h2"], out)
     rul = lambda ids: [{"id": i, "ruling": "strike" if i == "C2" else "keep", "reason": "", "quote": ""} for i in ids]
-    put(f"{tmp}/r0.json", json.dumps({"returned": [{"label": s, "rulings": rul(["C1", "C2"])} for s in build.SCEN]}))
+    put(f"{tmp}/r0.json", json.dumps({"returned": [{"label": s, "rulings": rul(["C1", "C2"])} for s in build.SCEN if s != "h2"]}))
     ok("build: rulings that skip an entry are refused", "do not match" in str(run(build.cmd_struck, ws, f"{tmp}/r0.json")[0]))
-    put(f"{tmp}/r.json", json.dumps({"returned": [{"label": s, "rulings": rul(["C1", "C2", "C3"])} for s in build.SCEN]}))
+    put(f"{tmp}/r.json", json.dumps({"returned": [{"label": s, "rulings": rul([c["id"] for c in lists[s]])} for s in build.SCEN if s != "h2"]}))
     code, out = run(build.cmd_struck, ws, f"{tmp}/r.json")
-    ok("build: struck entries are gone", "60 listed, 20 struck, 40 kept" in out, out)
+    ok("build: struck entries are gone", "55 listed, 19 struck, 36 kept" in out, out)
     rep = lambda arm, c: open(f"{ws}/runs/{arm}-h1/skill/references/reporting.md", "rb").read() == build.at(c, "references/reporting.md")
     ok("build: N has the new text and O the old", rep("n", build.NEW) and rep("o", build.OLD) and not rep("n", build.OLD))
     same = lambda x: sorted(os.path.relpath(os.path.join(r, f), x) for r, _, fs in os.walk(x) for f in fs if "/skill" not in r)
@@ -281,7 +283,7 @@ def test_build(tmp):
             end = "\n## Appendix\n" if (arm, s) == ("o", "h7") else "\n### **Part 2 - record**\n"
             put(f"{ws}/runs/{arm}-{s}/out/report.md", title + f"BRIEF {arm}-{s}\n{end}RECORD {arm}-{s}\n")
     code, out = run(build.cmd_checks, ws)
-    ok("build: a run without a brief heading is left out of the check", "h7: no heading" in out and len(jobs_of(ws, "check")) == 38, out)
+    ok("build: a run without a brief heading is left out of the check", "h7: no heading" in out and len(jobs_of(ws, "check")) == 34 and len(jobs_of(ws, "overstate")) == 19, out)
     b = open(f"{ws}/check/c01/brief.md").read()
     ok("build: a brief keeps its title and loses its record", b.startswith(title) and "BRIEF" in b and "RECORD" not in b, b)
     ok("build: a check folder does not name the arm", not re.search(r"\b[no]-h\d", json.dumps(jobs_of(ws, "check"))))

@@ -38,13 +38,13 @@
     "benchmarks/results/2026-12-24-brief-revision-test/prompts/overstate.txt": "94a95370b03e9a01360100bc362b7e955edc924d141db97c7c7a304d533ab7f2",
     "benchmarks/results/2026-12-24-brief-revision-test/prompts/judge-whole.txt": "3633c6faedc487dca74ba421c93e0e09e05eb02e4f94771080d36a61ad4474a9",
     "benchmarks/results/2026-12-24-brief-revision-test/prompts/judge-brief.txt": "c3d4c9be08513664d3933bf538c8ab10cff470ef5d7acd879edb5d21d766cd07",
-    "benchmarks/results/2026-12-24-brief-revision-test/tools/build.py": "039b1fae651908fb02f51c09dba2c9f651eafd13425579b408600863226b549a",
+    "benchmarks/results/2026-12-24-brief-revision-test/tools/build.py": "ce10b5ee4c2340e3a63f942bd3ae2fc4010bf979aaf4a847b519247570f74f5b",
     "benchmarks/results/2026-12-24-brief-revision-test/tools/relay.sh": "508e8b5bdfc94f0ab1c5eef55f4bf53fddb0b3f0235520f6c40acd8d8fbb5342",
     "benchmarks/results/2026-12-24-brief-revision-test/tools/score.py": "073647094ba0e27986ca77c401372c1d63f26b97d9e92b248d7f57b035192629",
     "benchmarks/results/2026-12-24-brief-revision-test/tools/fidelity.py": "28ce6d66ca8ef620b1d2178dfdfc53a9b6be658d9e94d54c266a37ff508535ff",
     "benchmarks/results/2026-12-24-brief-revision-test/tools/models.py": "79651d64e94d8c9635c876f61166766ba865da5957ea7948a73c079e385d8665",
     "benchmarks/results/2026-12-24-brief-revision-test/tools/audit.py": "4bd8d12cdb41078d8c407bf7efb06222a3dac4c7d0f2879973f7497e16b9bd35",
-    "benchmarks/results/2026-12-24-brief-revision-test/tools/selftest.py": "35f5c4776d859d1be1f4d3dc141d40e68d635897cab9c01f4f8ad67d88a46bab"
+    "benchmarks/results/2026-12-24-brief-revision-test/tools/selftest.py": "cd774037f41ce3b31bcd55b4fe064e6fef4b6bdf1c026bbca6ae7bcf9d3e1f4a"
   },
   "derived_tasks": {
     "benchmarks/fixtures/h1-payment-webhook.md": "bb850c14ac446ada949f003c5fe617c20800aed374580f8f80791a55e8665654",
